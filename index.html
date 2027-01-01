@@ -661,6 +661,10 @@
               >
                 <option value="tr" selected>Türkçe (TR)</option>
                 <option value="en">English (EN)</option>
+                <option value="zh">中文 (ZH)</option>
+                <option value="ko">한국어 (KO)</option>
+                <option value="ru">Русский (RU)</option>
+                <option value="de">Deutsch (DE)</option>
               </select>
             </div>
 
@@ -898,10 +902,11 @@
           simPaused: 'DURAKLATILDI',
           signalCaught: '● SİNYAL YAKALANDI',
           langToast: 'Dil: Türkçe (TR)',
+          brandTitle: 'CreativeVision+',
           seriesMeta: {
-            puzzlevision: { badge: 'Dizi', desc: 'Puzzlevision yayın serisi (Bölüm 1-4).' },
-            cav: { badge: 'Dizi', desc: 'Mr. Puzzles ve kötü karakterlerin özel yarışması.' },
-            wotfi: { badge: 'Film Serisi', desc: 'War of the Fat Italians film serisi.' },
+            puzzlevision: { title: 'Puzzlevision', badge: 'Dizi', desc: 'Puzzlevision yayın serisi (Bölüm 1-4).' },
+            cav: { title: 'Calling All Villains', badge: 'Dizi', desc: 'Mr. Puzzles ve kötü karakterlerin özel yarışması.' },
+            wotfi: { title: 'SMG4: War of the Fat Italians (WOTFI)', badge: 'Film Serisi', desc: 'War of the Fat Italians film serisi.' },
             movies: { title: 'Filmler', badge: 'Film', desc: 'Özel uzun metraj yayınlar ve sinema filmleri.' }
           },
           episodeText: {
@@ -915,8 +920,8 @@
             'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 özel yayını — YouTube yayını.' },
             'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 özel yayını — YouTube yayını.' },
             'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 özel yayını — YouTube yayını.' },
-            'movie-pv': { title: 'Puzzlevision Movie', description: 'Puzzlevision uzun metraj filmi — YouTube yayını.' },
-            'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END özel filmi — YouTube yayını.' }
+            'movie-pv': { title: 'Puzzlevision 电影', description: 'Puzzlevision uzun metraj filmi — YouTube yayını.' },
+            'movie-smg4-end': { title: 'SMG4 : SON', description: 'SMG4 : THE END özel filmi — YouTube yayını.' }
           }
         },
         en: {
@@ -980,10 +985,11 @@
           simPaused: 'PAUSED',
           signalCaught: '● SIGNAL CAUGHT',
           langToast: 'Language: English (EN)',
+          brandTitle: 'CreativeVision+',
           seriesMeta: {
-            puzzlevision: { badge: 'Series', desc: 'Puzzlevision broadcast series (Episodes 1-4).' },
-            cav: { badge: 'Series', desc: 'Special competition featuring Mr. Puzzles and villains.' },
-            wotfi: { badge: 'Film Series', desc: 'War of the Fat Italians film series.' },
+            puzzlevision: { title: 'Puzzlevision', badge: 'Series', desc: 'Puzzlevision broadcast series (Episodes 1-4).' },
+            cav: { title: 'Calling All Villains', badge: 'Series', desc: 'Special competition featuring Mr. Puzzles and villains.' },
+            wotfi: { title: 'SMG4: War of the Fat Italians (WOTFI)', badge: 'Film Series', desc: 'War of the Fat Italians film series.' },
             movies: { title: 'Movies', badge: 'Movie', desc: 'Special feature broadcasts and cinema movies.' }
           },
           episodeText: {
@@ -999,6 +1005,338 @@
             'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 special — YouTube broadcast.' },
             'movie-pv': { title: 'Puzzlevision Movie', description: 'Puzzlevision feature film — YouTube broadcast.' },
             'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END special movie — YouTube broadcast.' }
+          }
+        },
+        zh: {
+          navSeries: '剧集',
+          navMovies: '电影',
+          settingsBtn: '⚙ 设置',
+          settingsTitle: '设置',
+          settingsAria: '设置菜单',
+          crtLabel: 'CRT 特效',
+          crtDesc: '扫描线与暗角',
+          crtOn: '开启',
+          crtOff: '关闭',
+          crtStatusOn: 'CRT：开启',
+          crtStatusOff: 'CRT：关闭',
+          langLabel: '语言选项',
+          langDesc: '界面语言（本地保存）',
+          futureTitle: '即将推出',
+          futureSubtitles: '• 字幕 (SRT) 样式与大小',
+          futureAudio: '• 音频配置与播放器画质',
+          heroDesc: '通过复古 4:3 CRT 体验，在一个屏幕中畅享 Puzzlevision 宇宙、特别系列与影院播映。',
+          exploreCta: '探索剧集',
+          catalogStats: '2 部剧集 • 5 部电影',
+          tvLive: '直播中 • 预览',
+          tvThumbAlt: '播出预览画面',
+          catalogHeading: '片库',
+          backToSeries: '← 返回剧集',
+          backToSeasons: '← 返回季',
+          closePanel: '关闭 ✕',
+          seasonBadge: '第 1 季',
+          seasonEpisodes: '{count} 集',
+          seasonDesc: '{title} 第 1 季剧集。',
+          openEpisodes: '打开剧集',
+          seriesSeasonSub: '选择季',
+          itemsListing: '显示 {count} 个{unit}',
+          unitMovie: '电影',
+          unitEpisode: '剧集',
+          liveBadge: '● 正在播出',
+          introMenuCta: '导览菜单',
+          openAction: '打开 →',
+          preparing: '准备中',
+          seasonTag: '第 {season} 季',
+          watchBtn: '▶ 观看',
+          backToEpisodes: '← 返回剧集',
+          backToMenu: '← 返回导览',
+          pauseBtn: '暂停',
+          playBtn: '播放',
+          seekAria: '进度条',
+          muteAria: '静音/取消静音',
+          muteTitleOn: '静音 (M)',
+          muteTitleOff: '取消静音 (M)',
+          volAria: '音量',
+          fsAria: '全屏',
+          fsEnter: '⛶ 全屏',
+          fsExit: '⛶ 退出',
+          fsUnsupported: '当前浏览器不支持全屏模式。',
+          audioUnmuted: '已取消静音',
+          audioMuted: '已静音',
+          clickToUnmute: '点击取消静音 / M',
+          embedBlocked: '播放受限 — 正在启动模拟。',
+          simLive: '模拟播映中',
+          simPaused: '已暂停',
+          signalCaught: '● 捕获信号',
+          langToast: '语言：中文 (ZH)',
+          brandTitle: '创意视界+',
+          seriesMeta: {
+            puzzlevision: { title: '谜题视界', badge: '剧集', desc: 'Puzzlevision 播映系列（第 1-4 集）。' },
+            cav: { title: '召集所有反派', badge: '剧集', desc: 'Mr. Puzzles 与反派角色的特别竞赛。' },
+            wotfi: { title: 'SMG4：胖意大利人战争 (WOTFI)', badge: '电影系列', desc: 'War of the Fat Italians 电影系列。' },
+            movies: { title: '电影', badge: '电影', desc: '特别长片播映与影院电影。' }
+          },
+          episodeText: {
+            'pv-1': { title: '谜题视界 — 第 1 集', description: 'Puzzlevision 剧集第 1 集 — YouTube 播映。' },
+            'pv-2': { title: '谜题视界 — 第 2 集', description: 'Puzzlevision 剧集第 2 集 — YouTube 播映。' },
+            'pv-3': { title: '谜题视界 — 第 3 集', description: 'Puzzlevision 剧集第 3 集 — YouTube 播映。' },
+            'pv-4': { title: '谜题视界 — 第 4 集', description: 'Puzzlevision 剧集第 4 集 — YouTube 播映。' },
+            'cav-1': { title: '召集所有反派 — 第 1 集', description: 'Calling All Villains 讲述 Mr. Puzzles 参加竞赛以争夺反派首领的故事。' },
+            'wotfi-1': { title: '胖意大利人战争 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 特别播映 — YouTube 播映。' },
+            'wotfi-2': { title: '胖意大利人战争 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 特别播映 — YouTube 播映。' },
+            'wotfi-3': { title: '胖意大利人战争 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 特别播映 — YouTube 播映。' },
+            'wotfi-4': { title: '胖意大利人战争 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 特别播映 — YouTube 播映。' },
+            'wotfi-5': { title: '胖意大利人战争 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 特别播映 — YouTube 播映。' },
+            'movie-pv': { title: '谜题视界电影版', description: 'Puzzlevision 长片电影 — YouTube 播映。' },
+            'movie-smg4-end': { title: 'SMG4：终章', description: 'SMG4 : THE END 特别电影 — YouTube 播映。' }
+          }
+        },
+        ko: {
+          navSeries: '시리즈',
+          navMovies: '영화',
+          settingsBtn: '⚙ 설정',
+          settingsTitle: '설정',
+          settingsAria: '설정 메뉴',
+          crtLabel: 'CRT 효과',
+          crtDesc: '스캔라인 및 비네트',
+          crtOn: '켜짐',
+          crtOff: '꺼짐',
+          crtStatusOn: 'CRT: 켜짐',
+          crtStatusOff: 'CRT: 꺼짐',
+          langLabel: '언어 선택',
+          langDesc: '인터페이스 언어 (로컬 저장)',
+          futureTitle: '출시 예정',
+          futureSubtitles: '• 자막 (SRT) 스타일 및 크기',
+          futureAudio: '• 오디오 프로필 및 플레이어 품질',
+          heroDesc: '레트로 4:3 CRT 감성으로 Puzzlevision 세계관, 특별 시리즈, 극장 상영을 한 화면에서 만나보세요.',
+          exploreCta: '시리즈 둘러보기',
+          catalogStats: '시리즈 2편 • 영화 5편',
+          tvLive: '방송 중 • 미리보기',
+          tvThumbAlt: '방송 미리보기 화면',
+          catalogHeading: '카탈로그',
+          backToSeries: '← 시리즈로 돌아가기',
+          backToSeasons: '← 시즌으로 돌아가기',
+          closePanel: '닫기 ✕',
+          seasonBadge: '시즌 1',
+          seasonEpisodes: '에피소드 {count}개',
+          seasonDesc: '{title} 시즌 1 에피소드입니다.',
+          openEpisodes: '에피소드 열기',
+          seriesSeasonSub: '시즌 선택',
+          itemsListing: '{unit} {count}개 표시 중',
+          unitMovie: '영화',
+          unitEpisode: '에피소드',
+          liveBadge: '● 방송 중',
+          introMenuCta: '인트로 메뉴',
+          openAction: '열기 →',
+          preparing: '준비 중',
+          seasonTag: '시즌 {season}',
+          watchBtn: '▶ 시청',
+          backToEpisodes: '← 에피소드로 돌아가기',
+          backToMenu: '← 인트로 메뉴',
+          pauseBtn: '일시정지',
+          playBtn: '재생',
+          seekAria: '탐색 막대',
+          muteAria: '음소거 전환',
+          muteTitleOn: '음소거 (M)',
+          muteTitleOff: '음소거 해제 (M)',
+          volAria: '볼륨',
+          fsAria: '전체 화면',
+          fsEnter: '⛶ 전체 화면',
+          fsExit: '⛶ 나가기',
+          fsUnsupported: '이 브라우저에서는 전체 화면이 지원되지 않습니다.',
+          audioUnmuted: '음소거 해제됨',
+          audioMuted: '음소거됨',
+          clickToUnmute: '클릭하여 음소거 해제 / M',
+          embedBlocked: '재생이 차단됨 — 시뮬레이션을 시작합니다.',
+          simLive: '시뮬레이션 방송',
+          simPaused: '일시정지됨',
+          signalCaught: '● 신호 포착됨',
+          langToast: '언어: 한국어 (KO)',
+          brandTitle: '크리에이티브비전+',
+          seriesMeta: {
+            puzzlevision: { title: '퍼즐비전', badge: '시리즈', desc: 'Puzzlevision 방송 시리즈 (1-4화).' },
+            cav: { title: '빌런 총집합', badge: '시리즈', desc: 'Mr. Puzzles와 빌런들의 특별 대결.' },
+            wotfi: { title: 'SMG4: 뚱보 이탈리아인 전쟁 (WOTFI)', badge: '영화 시리즈', desc: 'War of the Fat Italians 영화 시리즈.' },
+            movies: { title: '영화', badge: '영화', desc: '특별 장편 방송 및 극장판 영화.' }
+          },
+          episodeText: {
+            'pv-1': { title: '퍼즐비전 — 1화', description: 'Puzzlevision 시리즈 1화 — YouTube 방송.' },
+            'pv-2': { title: '퍼즐비전 — 2화', description: 'Puzzlevision 시리즈 2화 — YouTube 방송.' },
+            'pv-3': { title: '퍼즐비전 — 3화', description: 'Puzzlevision 시리즈 3화 — YouTube 방송.' },
+            'pv-4': { title: '퍼즐비전 — 4화', description: 'Puzzlevision 시리즈 4화 — YouTube 방송.' },
+            'cav-1': { title: '빌런 총집합 — 1화', description: 'Calling All Villains는 빌런들의 리더가 되기 위한 대회에 참가한 Mr. Puzzles의 이야기입니다.' },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 특집 — YouTube 방송.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 특집 — YouTube 방송.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 특집 — YouTube 방송.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 특집 — YouTube 방송.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 특집 — YouTube 방송.' },
+            'movie-pv': { title: '퍼즐비전 영화', description: 'Puzzlevision 장편 영화 — YouTube 방송.' },
+            'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END 특별 영화 — YouTube 방송.' }
+          }
+        },
+        ru: {
+          navSeries: 'Сериалы',
+          navMovies: 'Фильмы',
+          settingsBtn: '⚙ Настройки',
+          settingsTitle: 'Настройки',
+          settingsAria: 'Меню настроек',
+          crtLabel: 'Эффект CRT',
+          crtDesc: 'Строки развёртки и виньетка',
+          crtOn: 'Вкл.',
+          crtOff: 'Выкл.',
+          crtStatusOn: 'CRT: Вкл.',
+          crtStatusOff: 'CRT: Выкл.',
+          langLabel: 'Язык',
+          langDesc: 'Язык интерфейса (сохраняется локально)',
+          futureTitle: 'Скоро',
+          futureSubtitles: '• Стиль и размер субтитров (SRT)',
+          futureAudio: '• Аудиопрофили и качество плеера',
+          heroDesc: 'Вселенная Puzzlevision, спецсерии и кинопоказы в ретро-формате 4:3 CRT на одном экране.',
+          exploreCta: 'Открыть сериалы',
+          catalogStats: '2 сериала • 5 фильмов',
+          tvLive: 'ЭФИР • ПРЕВЬЮ',
+          tvThumbAlt: 'Кадр предпросмотра эфира',
+          catalogHeading: 'Каталог',
+          backToSeries: '← К сериалам',
+          backToSeasons: '← К сезонам',
+          closePanel: 'Закрыть ✕',
+          seasonBadge: '1 сезон',
+          seasonEpisodes: '{count} эп.',
+          seasonDesc: 'Эпизоды 1 сезона: {title}.',
+          openEpisodes: 'Открыть эпизоды',
+          seriesSeasonSub: 'Выберите сезон',
+          itemsListing: 'Показано: {count} ({unit})',
+          unitMovie: 'фильмов',
+          unitEpisode: 'эпизодов',
+          liveBadge: '● В эфире',
+          introMenuCta: 'Меню интро',
+          openAction: 'Открыть →',
+          preparing: 'Подготовка',
+          seasonTag: '{season} сезон',
+          watchBtn: '▶ Смотреть',
+          backToEpisodes: '← К эпизодам',
+          backToMenu: '← Меню интро',
+          pauseBtn: 'Пауза',
+          playBtn: 'Играть',
+          seekAria: 'Шкала времени',
+          muteAria: 'Звук вкл/выкл',
+          muteTitleOn: 'Выключить звук (M)',
+          muteTitleOff: 'Включить звук (M)',
+          volAria: 'Громкость',
+          fsAria: 'Полный экран',
+          fsEnter: '⛶ Полный экран',
+          fsExit: '⛶ Выход',
+          fsUnsupported: 'Полноэкранный режим не поддерживается этим браузером.',
+          audioUnmuted: 'Звук включён',
+          audioMuted: 'Звук выключен',
+          clickToUnmute: 'Нажмите для звука / M',
+          embedBlocked: 'Показ заблокирован — запуск симуляции.',
+          simLive: 'СИМУЛЯЦИЯ ЭФИРА',
+          simPaused: 'ПАУЗА',
+          signalCaught: '● СИГНАЛ ПОЙМАН',
+          langToast: 'Язык: Русский (RU)',
+          brandTitle: 'КреативВижн+',
+          seriesMeta: {
+            puzzlevision: { title: 'ПазлВижн', badge: 'Сериал', desc: 'Серия выпусков Puzzlevision (1–4).' },
+            cav: { title: 'Сбор всех злодеев', badge: 'Сериал', desc: 'Особый турнир Мистера Паззлза и злодеев.' },
+            wotfi: { title: 'SMG4: Война толстых итальянцев (WOTFI)', badge: 'Киносерия', desc: 'Серия фильмов War of the Fat Italians.' },
+            movies: { title: 'Фильмы', badge: 'Фильм', desc: 'Полнометражные спецвыпуски и кинопоказы.' }
+          },
+          episodeText: {
+            'pv-1': { title: 'ПазлВижн — Эпизод 1', description: '1 эпизод сериала Puzzlevision — трансляция YouTube.' },
+            'pv-2': { title: 'ПазлВижн — Эпизод 2', description: '2 эпизод сериала Puzzlevision — трансляция YouTube.' },
+            'pv-3': { title: 'ПазлВижн — Эпизод 3', description: '3 эпизод сериала Puzzlevision — трансляция YouTube.' },
+            'pv-4': { title: 'ПазлВижн — Эпизод 4', description: '4 эпизод сериала Puzzlevision — трансляция YouTube.' },
+            'cav-1': { title: 'Сбор всех злодеев — Эпизод 1', description: 'Мистер Паззлз участвует в соревновании за звание лидера злодеев.' },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'Спецвыпуск SMG4: War of the Fat Italians (WOTFI) 2020 — YouTube.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'Спецвыпуск SMG4: War of the Fat Italians (WOTFI) 2021 — YouTube.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'Спецвыпуск SMG4: War of the Fat Italians (WOTFI) 2022 — YouTube.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'Спецвыпуск SMG4: War of the Fat Italians (WOTFI) 2023 — YouTube.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'Спецвыпуск SMG4: War of the Fat Italians (WOTFI) 2024 — YouTube.' },
+            'movie-pv': { title: 'Фильм ПазлВижн', description: 'Полнометражный фильм Puzzlevision — YouTube.' },
+            'movie-smg4-end': { title: 'SMG4 : ФИНАЛ', description: 'Специальный фильм SMG4 : THE END — YouTube.' }
+          }
+        },
+        de: {
+          navSeries: 'Serien',
+          navMovies: 'Filme',
+          settingsBtn: '⚙ Einstellungen',
+          settingsTitle: 'Einstellungen',
+          settingsAria: 'Einstellungsmenü',
+          crtLabel: 'CRT-Effekt',
+          crtDesc: 'Scanlines und Vignette',
+          crtOn: 'An',
+          crtOff: 'Aus',
+          crtStatusOn: 'CRT: An',
+          crtStatusOff: 'CRT: Aus',
+          langLabel: 'Sprache',
+          langDesc: 'Oberflächensprache (lokal gespeichert)',
+          futureTitle: 'Demnächst',
+          futureSubtitles: '• Untertitel-Stil (SRT) und Größe',
+          futureAudio: '• Audioprofile und Player-Qualität',
+          heroDesc: 'Das Puzzlevision-Universum, Sonderreihen und Kinofilme im Retro-4:3-CRT-Erlebnis auf einem Bildschirm.',
+          exploreCta: 'Serien entdecken',
+          catalogStats: '2 Serien • 5 Filme',
+          tvLive: 'LIVE • VORSCHAU',
+          tvThumbAlt: 'Vorschaubild der Sendung',
+          catalogHeading: 'Katalog',
+          backToSeries: '← Zu den Serien',
+          backToSeasons: '← Zu den Staffeln',
+          closePanel: 'Schließen ✕',
+          seasonBadge: 'Staffel 1',
+          seasonEpisodes: '{count} Folgen',
+          seasonDesc: 'Folgen aus Staffel 1 von {title}.',
+          openEpisodes: 'Folgen öffnen',
+          seriesSeasonSub: 'Staffel wählen',
+          itemsListing: '{count} {unit} angezeigt',
+          unitMovie: 'Filme',
+          unitEpisode: 'Folgen',
+          liveBadge: '● Live-Sendung',
+          introMenuCta: 'Intro-Menü',
+          openAction: 'Öffnen →',
+          preparing: 'Wird vorbereitet',
+          seasonTag: 'Staffel {season}',
+          watchBtn: '▶ Ansehen',
+          backToEpisodes: '← Zu den Folgen',
+          backToMenu: '← Intro-Menü',
+          pauseBtn: 'Pause',
+          playBtn: 'Abspielen',
+          seekAria: 'Zeitleiste',
+          muteAria: 'Stummschalten',
+          muteTitleOn: 'Stummschalten (M)',
+          muteTitleOff: 'Ton an (M)',
+          volAria: 'Lautstärke',
+          fsAria: 'Vollbild',
+          fsEnter: '⛶ Vollbild',
+          fsExit: '⛶ Beenden',
+          fsUnsupported: 'Vollbild wird von diesem Browser nicht unterstützt.',
+          audioUnmuted: 'Ton aktiviert',
+          audioMuted: 'Stummgeschaltet',
+          clickToUnmute: 'Klicken für Ton / M',
+          embedBlocked: 'Sendung blockiert — Simulation startet.',
+          simLive: 'SIMULATIONS-STREAM',
+          simPaused: 'PAUSIERT',
+          signalCaught: '● SIGNAL EMPFANGEN',
+          langToast: 'Sprache: Deutsch (DE)',
+          brandTitle: 'CreativeVision+',
+          seriesMeta: {
+            puzzlevision: { title: 'Puzzlevision', badge: 'Serie', desc: 'Puzzlevision-Sendereihe (Folge 1–4).' },
+            cav: { title: 'Ruf aller Schurken', badge: 'Serie', desc: 'Spezialwettbewerb mit Mr. Puzzles und Schurken.' },
+            wotfi: { title: 'SMG4: Krieg der dicken Italiener (WOTFI)', badge: 'Filmreihe', desc: 'War of the Fat Italians Filmreihe.' },
+            movies: { title: 'Filme', badge: 'Film', desc: 'Sonderfilme und Kinoprogramm.' }
+          },
+          episodeText: {
+            'pv-1': { title: 'Puzzlevision — Folge 1', description: 'Puzzlevision-Serie Folge 1 — YouTube-Stream.' },
+            'pv-2': { title: 'Puzzlevision — Folge 2', description: 'Puzzlevision-Serie Folge 2 — YouTube-Stream.' },
+            'pv-3': { title: 'Puzzlevision — Folge 3', description: 'Puzzlevision-Serie Folge 3 — YouTube-Stream.' },
+            'pv-4': { title: 'Puzzlevision — Folge 4', description: 'Puzzlevision-Serie Folge 4 — YouTube-Stream.' },
+            'cav-1': { title: 'Ruf aller Schurken — Folge 1', description: 'Mr. Puzzles tritt an, um Anführer der Schurken zu werden.' },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 Spezial — YouTube.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 Spezial — YouTube.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 Spezial — YouTube.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 Spezial — YouTube.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 Spezial — YouTube.' },
+            'movie-pv': { title: 'Puzzlevision-Film', description: 'Puzzlevision-Spielfilm — YouTube.' },
+            'movie-smg4-end': { title: 'SMG4 : DAS ENDE', description: 'SMG4 : THE END Spezialfilm — YouTube.' }
           }
         }
       };
@@ -1092,6 +1430,8 @@
       let easterEggHideTimer = null;
       let tvSliceToken = 0;
       let introLoadToken = 0;
+      let stickyFullscreen = false;
+      let fullscreenReenterTimer = null;
       const thumbCache = new Map();
       const THUMB_QUALITIES = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault', 'default'];
 
@@ -1954,333 +2294,338 @@
             sendYtCommand('seekTo', [resumeTime, true], targetIframe);
           }
 
-          if (muted && !userAudioUnlocked) {
-            try { if (window.cvYtPlayer && typeof window.cvYtPlayer.mute === 'function') window.cvYtPlayer.mute(); } catch (_) {}
+          if (muted) {
             sendYtCommand('mute', [], targetIframe);
           } else {
-            applyVolumeToPlayer(desiredVol > 0 ? desiredVol : 100, false);
+            sendYtCommand('unMute', [], targetIframe);
+            sendYtCommand('setVolume', [desiredVol], targetIframe);
           }
-
-          try { if (window.cvYtPlayer && typeof window.cvYtPlayer.playVideo === 'function') window.cvYtPlayer.playVideo(); } catch (_) {}
           sendYtCommand('playVideo', [], targetIframe);
+
+          try {
+            const p = window.cvYtPlayer;
+            if (p && isPlayerReady) {
+              if (muted && typeof p.mute === 'function') p.mute();
+              else if (!muted) {
+                if (typeof p.unMute === 'function') p.unMute();
+                if (typeof p.setVolume === 'function') p.setVolume(desiredVol);
+              }
+              if (typeof p.playVideo === 'function') p.playVideo();
+            }
+          } catch (_) {}
+
           if (playBtn) playBtn.textContent = 'Duraklat';
         };
 
-        attemptPlay(false);
-        if (!isPlayerReady) playbackRetryTimers.push(setTimeout(() => attemptPlay(false), 550));
+        const shouldTryUnmutedFirst = userAudioUnlocked || (document.getElementById('volumeBar') && Number(document.getElementById('volumeBar').value) > 0);
+        attemptPlay(!shouldTryUnmutedFirst);
+
+        [350, 900, 1800].forEach((delay) => {
+          const id = setTimeout(() => {
+            if (token !== playbackTriggerToken) return;
+            if (isPlayerActuallyPlaying()) {
+              clearPlaybackTimers();
+              return;
+            }
+            attemptPlay(true);
+          }, delay);
+          playbackRetryTimers.push(id);
+        });
+
         playbackFallbackTimer = setTimeout(() => {
           if (token !== playbackTriggerToken) return;
-          if (!isPlayerActuallyPlaying() && !userAudioUnlocked) {
-            attemptPlay(true);
-            showToast(t('clickToUnmute'));
-          } else if (isPlayerMuted()) {
-            showToast(t('clickToUnmute'));
+          if (isPlayerActuallyPlaying()) return;
+          const simCanvas = document.getElementById('watchSimCanvas');
+          if (simCanvas && simCanvas.classList.contains('hidden')) {
+            showToast(t('embedBlocked'));
+            destroyYtPlayer();
+            startWatchSimulation(currentWatchEpisode || EPISODES[0]);
           }
-          syncMuteButtonState();
-        }, 1250);
+        }, 5500);
+      }
+
+      function mountYtPlayer(ytId) {
+        const host = document.getElementById('ytPlayerHost');
+        const simCanvas = document.getElementById('watchSimCanvas');
+        if (!host) return;
+        if (simCanvas) simCanvas.classList.add('hidden');
+        host.innerHTML = '';
+
+        const buildFallbackIframe = () => {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=0&origin=${encodeURIComponent(window.location.origin)}`;
+          iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+          iframe.allowFullscreen = true;
+          host.appendChild(iframe);
+          iframe.addEventListener('load', () => startPlaybackController(iframe, false, lastKnownYtTime), { once: true });
+        };
+
+        ensureYouTubeApiScript();
+        if (window.YT && typeof window.YT.Player === 'function') {
+          try {
+            window.cvYtPlayer = new window.YT.Player(host, {
+              videoId: ytId,
+              playerVars: {
+                autoplay: 1,
+                controls: 0,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                origin: window.location.origin
+              },
+              events: {
+                onReady: (ev) => {
+                  const iframe = host.querySelector('iframe');
+                  try {
+                    const volBar = document.getElementById('volumeBar');
+                    const vol = volBar ? Number(volBar.value) : 100;
+                    if (vol > 0) {
+                      ev.target.unMute();
+                      ev.target.setVolume(vol);
+                    }
+                    ev.target.playVideo();
+                  } catch (_) {}
+                  syncMuteButtonState();
+                  startPlaybackController(iframe, true, lastKnownYtTime);
+                },
+                onStateChange: (ev) => {
+                  const playBtn = document.getElementById('togglePlayBtn');
+                  if (ev.data === window.YT.PlayerState.PLAYING) {
+                    lastKnownYtState = 1;
+                    clearPlaybackTimers();
+                    if (playBtn) playBtn.textContent = t('pauseBtn');
+                  } else if (ev.data === window.YT.PlayerState.PAUSED) {
+                    lastKnownYtState = 2;
+                    if (playBtn) playBtn.textContent = t('playBtn');
+                  }
+                },
+                onError: () => {
+                  showToast(t('embedBlocked'));
+                  destroyYtPlayer();
+                  startWatchSimulation(currentWatchEpisode || EPISODES[0]);
+                }
+              }
+            });
+            return;
+          } catch (_) {}
+        }
+        buildFallbackIframe();
       }
 
       function destroyYtPlayer() {
         clearPlaybackTimers();
-        try { if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') window.cvYtPlayer.destroy(); } catch (_) {}
+        playbackTriggerToken += 1;
+        try {
+          if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') {
+            window.cvYtPlayer.destroy();
+          }
+        } catch (_) {}
         window.cvYtPlayer = null;
         const host = document.getElementById('ytPlayerHost');
         if (host) host.innerHTML = '';
       }
 
+      function startWatchSimulation(ep) {
+        const simCanvas = document.getElementById('watchSimCanvas');
+        if (!simCanvas) return;
+        simCanvas.classList.remove('hidden');
+        const ctx = simCanvas.getContext('2d');
+        if (!ctx) return;
+        watchSimPlaying = true;
+        watchSimTime = 0;
+        const playBtn = document.getElementById('togglePlayBtn');
+        if (playBtn) playBtn.textContent = t('pauseBtn');
+
+        let lastTs = performance.now();
+        const draw = (now) => {
+          const dt = Math.min(0.2, (now - lastTs) / 1000);
+          lastTs = now;
+          if (watchSimPlaying) watchSimTime = (watchSimTime + dt) % WATCH_SIM_DURATION;
+
+          const w = (simCanvas.width = 960);
+          const h = (simCanvas.height = 540);
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#140e29');
+          grad.addColorStop(0.5, '#091b2b');
+          grad.addColorStop(1, '#06070c');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#22d3ee';
+          ctx.font = '700 18px "JetBrains Mono", monospace';
+          ctx.fillText(watchSimPlaying ? t('simLive') : t('simPaused'), 42, 74);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 36px Inter, sans-serif';
+          const epText = ep ? getEpisodeText(ep) : { title: 'CreativeVision+' };
+          ctx.fillText(epText.title, 42, 130);
+
+          watchSimRaf = requestAnimationFrame(draw);
+        };
+        if (watchSimRaf) cancelAnimationFrame(watchSimRaf);
+        watchSimRaf = requestAnimationFrame(draw);
+      }
+
       function stopWatchSimulation() {
         watchSimPlaying = false;
         if (watchSimRaf) { cancelAnimationFrame(watchSimRaf); watchSimRaf = null; }
-      }
-
-      function startWatchSimulation(ep) {
-        stopWatchSimulation();
-        const host = document.getElementById('ytPlayerHost');
-        const canvas = document.getElementById('watchSimCanvas');
-        host.classList.add('hidden');
-        canvas.classList.remove('hidden');
-        document.getElementById('togglePlayBtn').textContent = 'Duraklat';
-        watchSimPlaying = true;
-        watchSimTime = 0;
-        let lastTs = performance.now();
-        const epText = getEpisodeText(ep);
-        function frame(now) {
-          const dt = (now - lastTs) / 1000;
-          lastTs = now;
-          if (watchSimPlaying) watchSimTime = (watchSimTime + dt) % WATCH_SIM_DURATION;
-          const rect = canvas.getBoundingClientRect();
-          const w = Math.max(320, Math.floor(rect.width || window.innerWidth));
-          const h = Math.max(200, Math.floor(rect.height || window.innerHeight));
-          if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            ctx.fillStyle = '#090a14';
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 28px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(epText.title, w / 2, h / 2 - 12);
-            ctx.fillStyle = '#22d3ee';
-            ctx.font = '600 13px "JetBrains Mono", monospace';
-            const stateLabel = watchSimPlaying ? t('simLive') : t('simPaused');
-            ctx.fillText(`${stateLabel} • ${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)}`, w / 2, h / 2 + 20);
-          }
-          watchSimRaf = requestAnimationFrame(frame);
-        }
-        watchSimRaf = requestAnimationFrame(frame);
-      }
-
-      function mountYtPlayer(ytId) {
-        destroyYtPlayer();
-        const host = document.getElementById('ytPlayerHost');
-        const canvas = document.getElementById('watchSimCanvas');
-        canvas.classList.add('hidden');
-        host.classList.remove('hidden');
-        host.innerHTML = '<div id="ytInnerNode" style="width:100%;height:100%;"></div>';
-
-        const isFileOrNullOrigin = !window.location.origin || window.location.origin === 'null' || window.location.protocol === 'file:';
-        const originParam = !isFileOrNullOrigin ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
-        const embedParams = `autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1${originParam}`;
-
-        let settled = false;
-        const mountFallbackIframe = () => {
-          if (settled) return;
-          settled = true;
-          try { if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') window.cvYtPlayer.destroy(); } catch (_) {}
-          window.cvYtPlayer = null;
-          host.innerHTML = `<iframe id="ytFallbackFrame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?${embedParams}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-          const fallbackFrame = document.getElementById('ytFallbackFrame');
-          if (fallbackFrame) fallbackFrame.addEventListener('load', () => startPlaybackController(fallbackFrame, false), { once: true });
-        };
-
-        if (!ytApiReady || !window.YT || !window.YT.Player || isFileOrNullOrigin) {
-          mountFallbackIframe();
-          if (!isFileOrNullOrigin) ensureYouTubeApiScript();
-          return;
-        }
-
-        const readyWatchdog = setTimeout(() => {
-          if (!settled && !isPlayerActuallyPlaying()) mountFallbackIframe();
-        }, 3200);
-
-        try {
-          window.cvYtPlayer = new window.YT.Player('ytInnerNode', {
-            width: '100%',
-            height: '100%',
-            videoId: ytId,
-            playerVars: {
-              autoplay: 1,
-              mute: 0,
-              controls: 0,
-              modestbranding: 1,
-              rel: 0,
-              iv_load_policy: 3,
-              disablekb: 1,
-              fs: 0,
-              playsinline: 1,
-              enablejsapi: 1,
-              ...(!isFileOrNullOrigin ? { origin: window.location.origin } : {})
-            },
-            events: {
-              onReady: (ev) => {
-                settled = true;
-                clearTimeout(readyWatchdog);
-                const iframe = typeof ev.target.getIframe === 'function' ? ev.target.getIframe() : host.querySelector('iframe');
-                if (iframe) iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-                try {
-                  if (typeof ev.target.unMute === 'function') ev.target.unMute();
-                  if (typeof ev.target.setVolume === 'function') ev.target.setVolume(100);
-                } catch (_) {}
-                startPlaybackController(iframe, true);
-                syncMuteButtonState();
-              },
-              onStateChange: (ev) => {
-                const btn = document.getElementById('togglePlayBtn');
-                if (btn && window.YT) {
-                  const playing = ev.data === window.YT.PlayerState.PLAYING;
-                  btn.textContent = playing ? 'Duraklat' : 'Oynat';
-                  if (playing) {
-                    settled = true;
-                    clearTimeout(readyWatchdog);
-                    clearPlaybackTimers();
-                    try {
-                      if (userAudioUnlocked && ev.target) {
-                        if (typeof ev.target.unMute === 'function') ev.target.unMute();
-                        if (typeof ev.target.setVolume === 'function') ev.target.setVolume(100);
-                      }
-                    } catch (_) {}
-                    syncMuteButtonState();
-                    if (isPlayerMuted()) showToast('Sesi açmak için tıkla / M');
-                  }
-                }
-              },
-              onError: () => {
-                clearTimeout(readyWatchdog);
-                if (!settled) { mountFallbackIframe(); return; }
-                showToast('Yayın engellendi — simülasyon açılıyor.');
-                if (currentWatchEpisode) startWatchSimulation(currentWatchEpisode);
-              }
-            }
-          });
-        } catch (_) {
-          clearTimeout(readyWatchdog);
-          mountFallbackIframe();
-        }
-      }
-
-      function closeWatchToIntro() {
-        const prev = currentWatchEpisode;
-        stopWatchSimulation();
-        destroyYtPlayer();
-        clearHudTimer();
-        currentWatchEpisode = null;
-        const shell = document.getElementById('watchShell');
-        shell.classList.remove('is-open', 'is-entered', 'is-hud-hidden');
-        if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-        if (prev) openIntro(prev.id);
+        const simCanvas = document.getElementById('watchSimCanvas');
+        if (simCanvas) simCanvas.classList.add('hidden');
       }
 
       function togglePlayState() {
-        const btn = document.getElementById('togglePlayBtn');
-        const player = window.cvYtPlayer;
         const simCanvas = document.getElementById('watchSimCanvas');
-        const isSimActive = simCanvas && !simCanvas.classList.contains('hidden');
-
-        if (isSimActive) {
+        const isSim = simCanvas && !simCanvas.classList.contains('hidden');
+        const playBtn = document.getElementById('togglePlayBtn');
+        if (isSim) {
           watchSimPlaying = !watchSimPlaying;
-          if (btn) btn.textContent = watchSimPlaying ? 'Duraklat' : 'Oynat';
+          if (playBtn) playBtn.textContent = watchSimPlaying ? t('pauseBtn') : t('playBtn');
           return;
         }
-
-        if (isPlayerActuallyPlaying()) {
-          try {
-            if (player && typeof player.getCurrentTime === 'function') {
-              lastKnownYtTime = Number(player.getCurrentTime()) || lastKnownYtTime;
-              player.pauseVideo();
-            }
-          } catch (_) {}
-          sendYtCommand('pauseVideo');
-          if (btn) btn.textContent = 'Oynat';
-          return;
-        }
-
-        const resumeAt = lastKnownYtTime;
-        const iframe = document.querySelector('#ytPlayerHost iframe');
-        const volBar = document.getElementById('volumeBar');
-        const desiredVol = volBar ? Math.max(1, Math.min(100, Number(volBar.value) || 100)) : 100;
-
-        userAudioUnlocked = true;
-        startPlaybackController(iframe, Boolean(player), resumeAt);
-        triggerYtUnmute(desiredVol);
-        if (btn) btn.textContent = 'Duraklat';
-      }
-
-      function seekRelative(deltaSeconds) {
         const player = window.cvYtPlayer;
-        if (player && typeof player.getCurrentTime === 'function' && typeof player.seekTo === 'function') {
-          const cur = Number(player.getCurrentTime()) || 0;
-          const dur = typeof player.getDuration === 'function' ? Number(player.getDuration()) || 0 : 0;
-          const next = dur > 0 ? Math.min(Math.max(cur + deltaSeconds, 0), Math.max(dur - 0.5, 0)) : Math.max(cur + deltaSeconds, 0);
-          player.seekTo(next, true);
-          showSeekBadge(deltaSeconds);
-          return;
+        if (isPlayerActuallyPlaying()) {
+          try { if (player && typeof player.pauseVideo === 'function') player.pauseVideo(); } catch (_) {}
+          sendYtCommand('pauseVideo');
+          lastKnownYtState = 2;
+          if (playBtn) playBtn.textContent = t('playBtn');
+        } else {
+          try { if (player && typeof player.playVideo === 'function') player.playVideo(); } catch (_) {}
+          sendYtCommand('playVideo');
+          lastKnownYtState = 1;
+          if (playBtn) playBtn.textContent = t('pauseBtn');
         }
-        watchSimTime = Math.max(0, Math.min(WATCH_SIM_DURATION, watchSimTime + deltaSeconds));
-        showSeekBadge(deltaSeconds);
       }
 
-      function toggleFullscreen() {
-        const shell = document.getElementById('watchShell');
-        if (!shell) return;
-        if (!document.fullscreenElement) {
-          shell.requestFullscreen?.().catch(() => showToast(t('fsUnsupported')));
-        } else {
-          document.exitFullscreen?.().catch(() => {});
+      function isAnyFullscreenActive() {
+        return Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement
+        );
+      }
+
+      function requestElementFullscreen(el) {
+        if (!el) return Promise.resolve(false);
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+        if (typeof fn !== 'function') return Promise.resolve(false);
+        try {
+          const res = fn.call(el);
+          if (res && typeof res.catch === 'function') return res.then(() => true).catch(() => false);
+          return Promise.resolve(true);
+        } catch (_) {
+          return Promise.resolve(false);
         }
       }
 
       function syncHomeFullscreenButton() {
         const btn = document.getElementById('homeFullscreenBtn');
         if (!btn) return;
-        const isFs = Boolean(document.fullscreenElement);
-        const label = isFs ? t('fsExit') : t('fsEnter');
-        btn.textContent = label;
-        btn.setAttribute('aria-pressed', isFs ? 'true' : 'false');
-        btn.title = label;
+        const active = isAnyFullscreenActive();
+        btn.textContent = active ? t('fsExit') : t('fsEnter');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       }
 
       function toggleHomeFullscreen() {
-        closeSettingsPopover();
-        const shell = document.getElementById('watchShell');
-        if (shell && shell.classList.contains('is-open')) {
-          toggleFullscreen();
+        if (isAnyFullscreenActive()) {
+          stickyFullscreen = false;
+          const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+          if (typeof exitFn === 'function') {
+            try {
+              const res = exitFn.call(document);
+              if (res && typeof res.catch === 'function') res.catch(() => {});
+            } catch (_) {}
+          }
+          syncHomeFullscreenButton();
           return;
         }
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.()
-            .then(() => syncHomeFullscreenButton())
-            .catch(() => showToast(t('fsUnsupported')));
-        } else {
-          document.exitFullscreen?.()
-            .then(() => syncHomeFullscreenButton())
-            .catch(() => {});
-        }
+        stickyFullscreen = true;
+        requestElementFullscreen(document.documentElement).then((ok) => {
+          if (!ok) {
+            stickyFullscreen = false;
+            showToast(t('fsUnsupported'));
+          }
+          syncHomeFullscreenButton();
+        });
       }
 
-      document.addEventListener('fullscreenchange', syncHomeFullscreenButton);
+      function toggleFullscreen() {
+        toggleHomeFullscreen();
+      }
+
+      function closeWatchToIntro() {
+        clearHudTimer();
+        destroyYtPlayer();
+        stopWatchSimulation();
+        const shell = document.getElementById('watchShell');
+        if (shell) {
+          shell.classList.remove('is-entered', 'is-hud-hidden');
+          shell.classList.remove('is-open');
+        }
+        const epToReopen = currentWatchEpisode || currentIntroEpisode;
+        currentWatchEpisode = null;
+        if (stickyFullscreen && !isAnyFullscreenActive()) {
+          clearTimeout(fullscreenReenterTimer);
+          fullscreenReenterTimer = setTimeout(() => {
+            if (stickyFullscreen && !isAnyFullscreenActive()) {
+              requestElementFullscreen(document.documentElement).then(syncHomeFullscreenButton);
+            }
+          }, 120);
+        }
+        if (epToReopen) openIntro(epToReopen.id);
+      }
+
+      function openSettingsPopover() {
+        const popover = document.getElementById('settingsPopover');
+        const btn = document.getElementById('settingsBtn');
+        if (!popover) return;
+        if (settingsCloseTimer) { clearTimeout(settingsCloseTimer); settingsCloseTimer = null; }
+        popover.classList.remove('hidden', 'is-genie-closing');
+        void popover.offsetWidth;
+        popover.classList.add('is-genie-open');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
 
       function closeSettingsPopover() {
         const popover = document.getElementById('settingsPopover');
         const btn = document.getElementById('settingsBtn');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
         if (!popover) return;
-
-        const isVisible = !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing');
-        if (!isVisible) return;
-
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (popover.classList.contains('hidden')) return;
+        if (settingsCloseTimer) { clearTimeout(settingsCloseTimer); settingsCloseTimer = null; }
         popover.classList.remove('is-genie-open');
         popover.classList.add('is-genie-closing');
-
-        if (settingsCloseTimer) clearTimeout(settingsCloseTimer);
         settingsCloseTimer = setTimeout(() => {
           settingsCloseTimer = null;
-          popover.classList.remove('is-genie-closing', 'is-genie-open');
+          popover.classList.remove('is-genie-closing');
           popover.classList.add('hidden');
-        }, 290);
+        }, 280);
       }
 
       function toggleSettingsPopover() {
         const popover = document.getElementById('settingsPopover');
-        const btn = document.getElementById('settingsBtn');
-        if (!popover || !btn) return;
-
+        if (!popover) return;
         const isOpen = !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing');
         if (isOpen) {
+          playXmbSound('back');
           closeSettingsPopover();
-          return;
+        } else {
+          playXmbSound('select');
+          openSettingsPopover();
         }
-
-        if (settingsCloseTimer) {
-          clearTimeout(settingsCloseTimer);
-          settingsCloseTimer = null;
-        }
-
-        popover.classList.remove('hidden', 'is-genie-closing', 'is-genie-open');
-        void popover.offsetWidth;
-        popover.classList.add('is-genie-open');
-        btn.setAttribute('aria-expanded', 'true');
       }
 
-      function syncCrtUi() {
+      function setCrtEnabled(enabled) {
+        crtEnabled = Boolean(enabled);
         document.body.classList.toggle('crt-off', !crtEnabled);
-        const btn = document.getElementById('crtToggleBtn');
-        const status = document.getElementById('settingsCrtStatus');
-        if (btn) {
-          btn.textContent = crtEnabled ? t('crtOn') : t('crtOff');
-          btn.setAttribute('aria-pressed', crtEnabled ? 'true' : 'false');
+        const toggleBtn = document.getElementById('crtToggleBtn');
+        const statusEl = document.getElementById('settingsCrtStatus');
+        if (toggleBtn) {
+          toggleBtn.textContent = crtEnabled ? t('crtOn') : t('crtOff');
+          toggleBtn.setAttribute('aria-pressed', crtEnabled ? 'true' : 'false');
         }
-        if (status) {
-          status.textContent = crtEnabled ? t('crtStatusOn') : t('crtStatusOff');
+        if (statusEl) {
+          statusEl.textContent = crtEnabled ? t('crtStatusOn') : t('crtStatusOff');
         }
       }
 
@@ -2289,299 +2634,345 @@
         document.documentElement.lang = currentLang;
         try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
 
-        const langSelect = document.getElementById('langSelect');
-        if (langSelect && langSelect.value !== currentLang) langSelect.value = currentLang;
+        const brandTitle = t('brandTitle');
+        document.title = brandTitle;
+        const brandLogoBtn = document.getElementById('brandLogoBtn');
+        if (brandLogoBtn) {
+          brandLogoBtn.innerHTML = `<span data-text="${brandTitle}" class="glitch-title brand-glitch">${brandTitle.replace(/\+$/, '')}<span class="text-cyan-400">+</span></span>`;
+        }
+        const heroTitle = document.getElementById('heroTitle');
+        if (heroTitle) {
+          heroTitle.setAttribute('data-text', brandTitle);
+          heroTitle.textContent = brandTitle;
+        }
 
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
           if (key) el.textContent = t(key);
         });
 
-        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-          const key = el.getAttribute('data-i18n-aria');
-          if (key) el.setAttribute('aria-label', t(key));
-        });
-
-        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
           const key = el.getAttribute('data-i18n-alt');
           if (key) el.setAttribute('alt', t(key));
         });
 
-        const settingsPopover = document.getElementById('settingsPopover');
-        if (settingsPopover) settingsPopover.setAttribute('aria-label', t('settingsAria'));
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+          const key = el.getAttribute('data-i18n-aria');
+          if (key) el.setAttribute('aria-label', t(key));
+        });
 
-        syncCrtUi();
+        const popover = document.getElementById('settingsPopover');
+        if (popover) popover.setAttribute('aria-label', t('settingsAria'));
+
+        setCrtEnabled(crtEnabled);
         syncHomeFullscreenButton();
         syncMuteButtonState();
         renderSeriesCards();
 
-        if (activeSeriesId && activeSeason) {
-          selectSeason(activeSeason, false);
-        } else if (activeSeriesId) {
-          selectSeries(activeSeriesId, false);
+        if (activeSeriesId) {
+          if (activeSeason !== null || isMovieLikeSeries(activeSeriesId)) {
+            selectSeason(activeSeason || 1, false);
+          } else {
+            selectSeries(activeSeriesId, false);
+          }
         }
 
         if (currentTvEpisode) {
-          const tvSeries = getSeriesById(currentTvEpisode.seriesId);
-          const tvTitleEl = document.getElementById('tvPreviewTitle');
-          const tvMetaEl = document.getElementById('tvPreviewMeta');
-          if (tvTitleEl) tvTitleEl.textContent = getEpisodeText(currentTvEpisode).title;
-          if (tvMetaEl) tvMetaEl.textContent = getSeriesText(tvSeries).title;
+          const series = getSeriesById(currentTvEpisode.seriesId);
+          const sText = getSeriesText(series);
+          const epText = getEpisodeText(currentTvEpisode);
+          const titleEl = document.getElementById('tvPreviewTitle');
+          const metaEl = document.getElementById('tvPreviewMeta');
+          if (titleEl) titleEl.textContent = epText.title;
+          if (metaEl) metaEl.textContent = sText.title;
         }
 
         if (currentIntroEpisode) {
-          const introOverlay = document.getElementById('introView');
-          if (introOverlay && introOverlay.classList.contains('is-open')) {
-            const s = getSeriesById(currentIntroEpisode.seriesId);
-            const sText = getSeriesText(s);
-            const epText = getEpisodeText(currentIntroEpisode);
-            const movieLike = isMovieLikeSeries(currentIntroEpisode.seriesId);
-            document.getElementById('introSeriesBadge').textContent = movieLike ? sText.title : `${sText.title} • ${t('seasonTag', { season: currentIntroEpisode.season || 1 })}`;
-            document.getElementById('introTitle').textContent = epText.title;
-            document.getElementById('introDesc').textContent = epText.description;
-          }
+          const ep = currentIntroEpisode;
+          const series = getSeriesById(ep.seriesId);
+          const sText = getSeriesText(series);
+          const epText = getEpisodeText(ep);
+          const movieLike = isMovieLikeSeries(ep.seriesId);
+          const sBadge = document.getElementById('introSeriesBadge');
+          const iTitle = document.getElementById('introTitle');
+          const iDesc = document.getElementById('introDesc');
+          if (sBadge) sBadge.textContent = movieLike ? sText.title : `${sText.title} • ${t('seasonTag', { season: ep.season || 1 })}`;
+          if (iTitle) iTitle.textContent = epText.title;
+          if (iDesc) iDesc.textContent = epText.description;
         }
 
         if (currentWatchEpisode) {
           const epText = getEpisodeText(currentWatchEpisode);
-          const watchTitleEl = document.getElementById('watchEpisodeTitle');
-          if (watchTitleEl) watchTitleEl.textContent = `${currentWatchEpisode.code} — ${epText.title}`;
-          const playBtn = document.getElementById('togglePlayBtn');
-          if (playBtn) {
-            const simCanvas = document.getElementById('watchSimCanvas');
-            const isSimActive = simCanvas && !simCanvas.classList.contains('hidden');
-            const isPlaying = isSimActive ? watchSimPlaying : isPlayerActuallyPlaying();
-            playBtn.textContent = isPlaying ? t('pauseBtn') : t('playBtn');
-          }
+          const wTitle = document.getElementById('watchEpisodeTitle');
+          if (wTitle) wTitle.textContent = `${currentWatchEpisode.code} — ${epText.title}`;
         }
 
         if (notify) showToast(t('langToast'));
       }
 
-      function spawnRipple(target, event) {
-        if (!target) return;
-        const rect = target.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+      function spawnRipple(el, event) {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
         const size = Math.max(rect.width, rect.height);
         const ripple = document.createElement('span');
         ripple.className = 'cv-ripple';
         ripple.style.width = `${size}px`;
         ripple.style.height = `${size}px`;
-        const cx = typeof event.clientX === 'number' && event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
-        const cy = typeof event.clientY === 'number' && event.clientY > 0 ? event.clientY : rect.top + rect.height / 2;
-        ripple.style.left = `${cx - rect.left - size / 2}px`;
-        ripple.style.top = `${cy - rect.top - size / 2}px`;
-        target.appendChild(ripple);
+        const x = (event && typeof event.clientX === 'number' && event.clientX > 0) ? event.clientX - rect.left : rect.width / 2;
+        const y = (event && typeof event.clientY === 'number' && event.clientY > 0) ? event.clientY - rect.top : rect.height / 2;
+        ripple.style.left = `${x - size / 2}px`;
+        ripple.style.top = `${y - size / 2}px`;
+        el.appendChild(ripple);
         setTimeout(() => ripple.remove(), 520);
       }
 
-      function triggerDeckLaunch(card, cb) {
-        if (!card) return cb();
-        card.classList.remove('deck-launch');
-        void card.offsetWidth;
-        card.classList.add('deck-launch');
-        setTimeout(() => { card.classList.remove('deck-launch'); cb(); }, 150);
-      }
-
       function bindWatchControls() {
-        document.getElementById('backToIntroBtn')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          closeWatchToIntro();
-        });
+        if (window.__cvDelegatedBound) return;
+        window.__cvDelegatedBound = true;
 
-        document.getElementById('togglePlayBtn')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          bumpHudActivity();
-          togglePlayState();
-        });
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          if (!target) return;
 
-        document.getElementById('toggleMuteBtn')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          bumpHudActivity();
-          toggleMuteState();
-        });
-
-        document.getElementById('fullscreenBtn')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          bumpHudActivity();
-          toggleFullscreen();
-        });
-
-        document.getElementById('seekBar')?.addEventListener('input', (e) => {
-          bumpHudActivity();
-          const ratio = Number(e.target.value) / 100;
-          const player = window.cvYtPlayer;
-          if (player && typeof player.getDuration === 'function' && typeof player.seekTo === 'function') {
-            const dur = Number(player.getDuration()) || 0;
-            if (dur > 0) player.seekTo(ratio * dur, true);
-            return;
+          const popover = document.getElementById('settingsPopover');
+          const settingsBtn = document.getElementById('settingsBtn');
+          if (popover && !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing')) {
+            if (!popover.contains(target) && !(settingsBtn && settingsBtn.contains(target))) {
+              closeSettingsPopover();
+            }
           }
-          watchSimTime = ratio * WATCH_SIM_DURATION;
+
+          const actionEl = target.closest('[data-action]');
+          if (actionEl) {
+            const action = actionEl.getAttribute('data-action');
+            spawnRipple(actionEl, event);
+
+            if (actionEl.id === 'brandLogoBtn') {
+              registerBrandLogoClick();
+            }
+
+            if (action === 'toggle-settings') {
+              toggleSettingsPopover();
+              return;
+            }
+            if (action === 'toggle-crt') {
+              playXmbSound('select');
+              setCrtEnabled(!crtEnabled);
+              return;
+            }
+            if (action === 'toggle-home-fullscreen') {
+              playXmbSound('select');
+              toggleHomeFullscreen();
+              return;
+            }
+            if (action === 'clear-series') {
+              playXmbSound('back');
+              clearSeriesSelection();
+              return;
+            }
+            if (action === 'select-series') {
+              const sid = actionEl.getAttribute('data-series');
+              if (sid) {
+                playXmbSound('select');
+                selectSeries(sid, true);
+              }
+              return;
+            }
+            if (action === 'select-season') {
+              const seasonNum = Number(actionEl.getAttribute('data-season')) || 1;
+              playXmbSound('select');
+              selectSeason(seasonNum, true);
+              return;
+            }
+            if (action === 'back-to-seasons') {
+              playXmbSound('back');
+              if (activeSeriesId) selectSeries(activeSeriesId, true);
+              return;
+            }
+            if (action === 'open-catalog') {
+              playXmbSound('select');
+              const sec = document.getElementById('catalogSection');
+              if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+            if (action === 'open-intro') {
+              const epId = actionEl.getAttribute('data-ep-id');
+              if (epId) {
+                playXmbSound('select');
+                openIntro(epId);
+              }
+              return;
+            }
+            if (action === 'watch-intro-episode') {
+              if (currentIntroEpisode) openWatch(currentIntroEpisode);
+              return;
+            }
+            if (action === 'close-intro') {
+              playXmbSound('back');
+              closeIntro();
+              return;
+            }
+          }
         });
 
-        document.getElementById('volumeBar')?.addEventListener('input', (e) => {
-          bumpHudActivity();
-          const vol = Math.max(0, Math.min(100, Number(e.target.value) || 0));
-          applyVolumeToPlayer(vol, vol > 0);
-          if (vol > 0) userAudioUnlocked = true;
-          syncMuteButtonState();
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            const popover = document.getElementById('settingsPopover');
+            if (popover && !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing')) {
+              closeSettingsPopover();
+              return;
+            }
+            const shell = document.getElementById('watchShell');
+            if (shell && shell.classList.contains('is-open')) {
+              closeWatchToIntro();
+              return;
+            }
+            const intro = document.getElementById('introView');
+            if (intro && intro.classList.contains('is-open')) {
+              closeIntro();
+            }
+          } else if (event.key.toLowerCase() === 'm') {
+            const shell = document.getElementById('watchShell');
+            if (shell && shell.classList.contains('is-open')) toggleMuteState();
+          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            const shell = document.getElementById('watchShell');
+            if (!shell || !shell.classList.contains('is-open')) return;
+            const delta = event.key === 'ArrowLeft' ? -SEEK_STEP_SECONDS : SEEK_STEP_SECONDS;
+            const player = window.cvYtPlayer;
+            if (player && typeof player.getCurrentTime === 'function' && typeof player.seekTo === 'function') {
+              const cur = Number(player.getCurrentTime()) || lastKnownYtTime || 0;
+              player.seekTo(Math.max(0, cur + delta), true);
+            } else {
+              watchSimTime = Math.max(0, Math.min(WATCH_SIM_DURATION, watchSimTime + delta));
+            }
+            showSeekBadge(delta);
+            bumpHudActivity();
+          }
         });
 
-        document.getElementById('ytShield')?.addEventListener('pointermove', bumpHudActivity);
-        document.getElementById('ytShield')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          bumpHudActivity();
-          const volBar = document.getElementById('volumeBar');
-          const v = volBar ? Number(volBar.value) : 100;
-          triggerYtUnmute(v > 0 ? v : 100);
+        ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((evt) => {
+          document.addEventListener(evt, () => {
+            syncHomeFullscreenButton();
+            if (stickyFullscreen && !isAnyFullscreenActive()) {
+              clearTimeout(fullscreenReenterTimer);
+              fullscreenReenterTimer = setTimeout(() => {
+                const shell = document.getElementById('watchShell');
+                if (stickyFullscreen && shell && shell.classList.contains('is-open') && !isAnyFullscreenActive()) {
+                  requestElementFullscreen(document.documentElement).then(syncHomeFullscreenButton);
+                }
+              }, 200);
+            }
+          });
         });
+
+        const backToIntroBtn = document.getElementById('backToIntroBtn');
+        if (backToIntroBtn) {
+          backToIntroBtn.addEventListener('click', () => {
+            playXmbSound('back');
+            closeWatchToIntro();
+          });
+        }
+
+        const togglePlayBtn = document.getElementById('togglePlayBtn');
+        if (togglePlayBtn) {
+          togglePlayBtn.addEventListener('click', () => {
+            bumpHudActivity();
+            togglePlayState();
+          });
+        }
+
+        const toggleMuteBtn = document.getElementById('toggleMuteBtn');
+        if (toggleMuteBtn) {
+          toggleMuteBtn.addEventListener('click', () => {
+            bumpHudActivity();
+            toggleMuteState();
+          });
+        }
+
+        const volumeBar = document.getElementById('volumeBar');
+        if (volumeBar) {
+          volumeBar.addEventListener('input', (ev) => {
+            bumpHudActivity();
+            const val = Number(ev.target.value);
+            userAudioUnlocked = val > 0;
+            applyVolumeToPlayer(val, false);
+          });
+        }
+
+        const seekBar = document.getElementById('seekBar');
+        if (seekBar) {
+          seekBar.addEventListener('input', (ev) => {
+            bumpHudActivity();
+            const pct = Number(ev.target.value) || 0;
+            const player = window.cvYtPlayer;
+            if (player && typeof player.getDuration === 'function' && typeof player.seekTo === 'function') {
+              const dur = Number(player.getDuration()) || lastKnownYtDuration || 0;
+              if (dur > 0) {
+                player.seekTo((pct / 100) * dur, true);
+                return;
+              }
+            }
+            watchSimTime = (pct / 100) * WATCH_SIM_DURATION;
+          });
+        }
+
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        if (fullscreenBtn) {
+          fullscreenBtn.addEventListener('click', () => {
+            bumpHudActivity();
+            toggleFullscreen();
+          });
+        }
+
+        const watchShell = document.getElementById('watchShell');
+        if (watchShell) {
+          watchShell.addEventListener('pointermove', bumpHudActivity, { passive: true });
+          watchShell.addEventListener('touchstart', bumpHudActivity, { passive: true });
+        }
+
+        const ytShield = document.getElementById('ytShield');
+        if (ytShield) {
+          ytShield.addEventListener('click', () => {
+            bumpHudActivity();
+            togglePlayState();
+          });
+        }
 
         if (timelineTimer) clearInterval(timelineTimer);
         timelineTimer = setInterval(() => {
           const shell = document.getElementById('watchShell');
           if (!shell || !shell.classList.contains('is-open')) return;
-          const seekBar = document.getElementById('seekBar');
+          const bar = document.getElementById('seekBar');
           const readout = document.getElementById('timeReadout');
-          const player = window.cvYtPlayer;
-          let cur = watchSimTime;
-          let dur = WATCH_SIM_DURATION;
-          if (player && typeof player.getCurrentTime === 'function') {
-            const pCur = Number(player.getCurrentTime()) || 0;
-            if (pCur > 0) lastKnownYtTime = pCur;
-            cur = lastKnownYtTime;
-            const ytDur = typeof player.getDuration === 'function' ? Number(player.getDuration()) || 0 : 0;
-            if (ytDur > 0) lastKnownYtDuration = ytDur;
-            if (lastKnownYtDuration > 0) dur = lastKnownYtDuration;
-          } else if (lastKnownYtDuration > 0) {
-            cur = lastKnownYtTime;
-            dur = lastKnownYtDuration;
-          }
-          if (readout) readout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-          if (seekBar && dur > 0 && document.activeElement !== seekBar) {
-            seekBar.value = String((cur / dur) * 100);
-          }
-        }, 400);
-      }
+          const simCanvas = document.getElementById('watchSimCanvas');
+          const isSim = simCanvas && !simCanvas.classList.contains('hidden');
 
-      document.addEventListener('pointerdown', (e) => {
-        const btn = e.target.closest('button, a, [role="button"], .cv-btn, .series-card, .season-card, .episode-card, [data-action]');
-        if (!btn) return;
-        const action = btn.getAttribute('data-action') || '';
-        const soundAttr = btn.getAttribute('data-sound') || '';
-        const isExplicitBack =
-          soundAttr === 'back' ||
-          btn.classList.contains('btn-back') ||
-          btn.id === 'backToIntroBtn' ||
-          btn.id === 'closeIntroBtn' ||
-          btn.id === 'closeWatchBtn' ||
-          btn.id === 'panelBackBtn' ||
-          btn.id === 'backToAllSeriesBtn' ||
-          action === 'back-to-seasons' ||
-          action === 'close-intro' ||
-          action === 'clear-series';
-
-        playXmbSound(isExplicitBack ? 'back' : 'select');
-        if (btn.classList.contains('cv-btn')) spawnRipple(btn, e);
-      });
-
-      document.addEventListener('pointerover', (e) => {
-        const target = e.target.closest('.cv-btn, .series-card, .season-card, .episode-card, button, [data-action]');
-        if (!target) return;
-        const related = e.relatedTarget;
-        if (related && target.contains(related)) return;
-        playXmbSound('focus');
-      });
-
-      document.addEventListener('click', (e) => {
-        const popover = document.getElementById('settingsPopover');
-        const settingsBtn = document.getElementById('settingsBtn');
-        if (popover && !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing')) {
-          const inside = popover.contains(e.target) || (settingsBtn && settingsBtn.contains(e.target));
-          if (!inside) closeSettingsPopover();
-        }
-
-        const target = e.target.closest('[data-action]');
-        if (!target) return;
-        const action = target.getAttribute('data-action');
-        const deckCard = target.closest('.series-card, .season-card, .episode-card');
-
-        switch (action) {
-          case 'toggle-home-fullscreen':
-            toggleHomeFullscreen();
-            break;
-          case 'toggle-settings':
-            toggleSettingsPopover();
-            break;
-          case 'toggle-crt':
-            crtEnabled = !crtEnabled;
-            syncCrtUi();
-            break;
-          case 'open-catalog':
-            closeSettingsPopover();
-            document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            break;
-          case 'select-series': {
-            closeSettingsPopover();
-            const id = target.getAttribute('data-series');
-            if (id) triggerDeckLaunch(deckCard, () => selectSeries(id, true));
-            break;
-          }
-          case 'select-season': {
-            const num = target.getAttribute('data-season');
-            if (num) triggerDeckLaunch(deckCard, () => selectSeason(num, true));
-            break;
-          }
-          case 'back-to-seasons':
-            if (activeSeriesId) selectSeries(activeSeriesId, true);
-            break;
-          case 'clear-series':
-            closeSettingsPopover();
-            if (target.id === 'brandLogoBtn') registerBrandLogoClick();
-            clearSeriesSelection();
-            break;
-          case 'open-intro': {
-            const epId = target.getAttribute('data-ep-id');
-            if (epId) triggerDeckLaunch(deckCard, () => openIntro(epId));
-            break;
-          }
-          case 'close-intro':
-            closeIntro();
-            break;
-          case 'watch-intro-episode':
-            if (currentIntroEpisode) openWatch(currentIntroEpisode);
-            break;
-          default:
-            break;
-        }
-      });
-
-      if (window.__cvKeyHandler) document.removeEventListener('keydown', window.__cvKeyHandler, true);
-      window.__cvKeyHandler = (event) => {
-        if (event.repeat) return;
-        const tEl = event.target;
-        if (tEl instanceof Element && /^(INPUT|TEXTAREA|SELECT)$/.test(tEl.tagName)) return;
-
-        if (event.code === 'Escape') {
-          const popover = document.getElementById('settingsPopover');
-          if (popover && !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing')) {
-            event.preventDefault();
-            playXmbSound('back');
-            closeSettingsPopover();
+          if (isSim) {
+            if (bar && document.activeElement !== bar) bar.value = String((watchSimTime / WATCH_SIM_DURATION) * 100);
+            if (readout) readout.textContent = `${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)}`;
             return;
           }
-        }
 
-        const shell = document.getElementById('watchShell');
-        if (!shell || !shell.classList.contains('is-open')) return;
+          let cur = lastKnownYtTime;
+          let dur = lastKnownYtDuration;
+          try {
+            const p = window.cvYtPlayer;
+            if (p && typeof p.getCurrentTime === 'function') {
+              const c = Number(p.getCurrentTime());
+              if (Number.isFinite(c) && c >= 0) { cur = c; lastKnownYtTime = c; }
+            }
+            if (p && typeof p.getDuration === 'function') {
+              const d = Number(p.getDuration());
+              if (Number.isFinite(d) && d > 0) { dur = d; lastKnownYtDuration = d; }
+            }
+          } catch (_) {}
 
-        if (event.code === 'Escape') { event.preventDefault(); playXmbSound('back'); closeWatchToIntro(); return; }
-        if (event.code === 'Space') { event.preventDefault(); bumpHudActivity(); togglePlayState(); return; }
-        if (event.code === 'KeyM') { event.preventDefault(); bumpHudActivity(); toggleMuteState(); return; }
-        if (event.code === 'ArrowLeft') { event.preventDefault(); bumpHudActivity(); seekRelative(-SEEK_STEP_SECONDS); return; }
-        if (event.code === 'ArrowRight') { event.preventDefault(); bumpHudActivity(); seekRelative(SEEK_STEP_SECONDS); }
-      };
-      document.addEventListener('keydown', window.__cvKeyHandler, true);
+          if (bar && document.activeElement !== bar && dur > 0) {
+            bar.value = String(Math.min(100, Math.max(0, (cur / dur) * 100)));
+          }
+          if (readout) readout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+        }, 500);
+      }
 
       window.addEventListener('load', () => {
         brandClickCount = 0;
