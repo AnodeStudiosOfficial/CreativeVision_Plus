@@ -360,6 +360,17 @@
       -webkit-user-select: none;
     }
 
+    /* Slight overscan clip to keep YouTube's share/end-screen chrome out of view */
+    .cv-watch-stage.is-yt-framed #ytPlayerHost,
+    .cv-watch-stage.is-yt-framed #ytPlayerHost iframe {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 108%;
+      height: 116%;
+      transform: translate(-50%, -50%);
+    }
+
     .cv-yt-shield {
       position: absolute;
       inset: 0;
@@ -2695,14 +2706,21 @@
 
       function mountYtPlayer(ytId) {
         const host = document.getElementById('ytPlayerHost');
+        const stage = document.getElementById('watchStage');
         const simCanvas = document.getElementById('watchSimCanvas');
         if (!host) return;
+        if (stage) stage.classList.add('is-yt-framed');
         if (simCanvas) simCanvas.classList.add('hidden');
         host.innerHTML = '';
 
+        const safeOrigin = (window.location.origin && window.location.origin !== 'null')
+          ? window.location.origin
+          : '';
+        const originParam = safeOrigin ? `&origin=${encodeURIComponent(safeOrigin)}` : '';
+
         const buildFallbackIframe = () => {
           const iframe = document.createElement('iframe');
-          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=0&cc_load_policy=0&iv_load_policy=3&origin=${encodeURIComponent(window.location.origin)}`;
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=0&fs=0&disablekb=1&iv_load_policy=3&cc_load_policy=0${originParam}`;
           iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
           iframe.allowFullscreen = true;
           host.appendChild(iframe);
@@ -2715,18 +2733,21 @@
         ensureYouTubeApiScript();
         if (window.YT && typeof window.YT.Player === 'function') {
           try {
+            const playerVars = {
+              autoplay: 1,
+              controls: 0,
+              fs: 0,
+              disablekb: 1,
+              rel: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              cc_load_policy: 0,
+              iv_load_policy: 3
+            };
+            if (safeOrigin) playerVars.origin = safeOrigin;
             window.cvYtPlayer = new window.YT.Player(host, {
               videoId: ytId,
-              playerVars: {
-                autoplay: 1,
-                controls: 0,
-                rel: 0,
-                modestbranding: 1,
-                playsinline: 1,
-                cc_load_policy: 0,
-                iv_load_policy: 3,
-                origin: window.location.origin
-              },
+              playerVars,
               events: {
                 onReady: (ev) => {
                   const iframe = host.querySelector('iframe');
@@ -2787,6 +2808,8 @@
         clearPlaybackTimers();
         clearCaptionGuardTimers();
         playbackTriggerToken += 1;
+        const stage = document.getElementById('watchStage');
+        if (stage) stage.classList.remove('is-yt-framed');
         try {
           if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') {
             window.cvYtPlayer.destroy();
