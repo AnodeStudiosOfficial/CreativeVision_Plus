@@ -33,16 +33,17 @@
       color: #f4f4ff;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      max-width: 100vw;
       min-height: 100vh;
     }
 
     .font-mono-tv { font-family: 'JetBrains Mono', monospace; }
 
-    /* Non-blocking Global CRT Scanline & Vignette */
+    /* Non-blocking Global CRT Scanline & Vignette (kept below header z-50 and popover z-60) */
     .global-crt-overlay {
       position: fixed;
       inset: 0;
-      z-index: 40;
+      z-index: 35;
       pointer-events: none !important;
       background:
         repeating-linear-gradient(
@@ -327,7 +328,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 70;
       background: #06070c;
       overflow: hidden;
       opacity: 0;
@@ -368,6 +369,7 @@
       touch-action: manipulation;
     }
 
+    /* Top & Bottom HUD */
     .cv-top-hud,
     .cv-bottom-hud {
       transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
@@ -453,7 +455,7 @@
       left: 0;
       right: 0;
       bottom: clamp(1.25rem, 4.5vh, 3rem);
-      z-index: 65;
+      z-index: 80;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -517,6 +519,72 @@
       76% { opacity: 0.3; transform: translate(8px, -8px) scale(1.08) skewX(24deg); filter: blur(5px); }
       100% { opacity: 0; transform: translate(0, 0) scale(0.88) skewX(0deg); filter: blur(8px); }
     }
+
+    /* macOS Monterey Genie (Cin) Transition for Settings Popover */
+    .cv-settings-popover {
+      transform-origin: top right;
+      will-change: transform, opacity, filter, clip-path;
+    }
+
+    .cv-settings-popover.is-genie-open {
+      display: block;
+      animation: cv-genie-in 0.38s cubic-bezier(0.18, 0.9, 0.22, 1.04) both;
+    }
+
+    .cv-settings-popover.is-genie-closing {
+      display: block;
+      pointer-events: none;
+      animation: cv-genie-out 0.28s cubic-bezier(0.4, 0, 0.85, 0.35) both;
+    }
+
+    @keyframes cv-genie-in {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translate3d(28px, -16px, 0) scale3d(0.24, 0.08, 1) skewX(-14deg);
+        clip-path: polygon(82% 0%, 100% 0%, 100% 18%, 74% 12%);
+      }
+      58% {
+        opacity: 0.98;
+        filter: blur(0.5px);
+        transform: translate3d(-2px, 2px, 0) scale3d(1.02, 1.01, 1) skewX(2deg);
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1) skewX(0deg);
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+      }
+    }
+
+    @keyframes cv-genie-out {
+      0% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1) skewX(0deg);
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+      }
+      100% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translate3d(32px, -18px, 0) scale3d(0.22, 0.06, 1) skewX(-16deg);
+        clip-path: polygon(84% 0%, 100% 0%, 100% 16%, 76% 10%);
+      }
+    }
+
+    @media (max-width: 639px) {
+      .cv-settings-popover {
+        transform-origin: top right;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cv-settings-popover.is-genie-open,
+      .cv-settings-popover.is-genie-closing {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -524,22 +592,87 @@
   <div class="global-crt-overlay" aria-hidden="true"></div>
 
   <!-- Header -->
-  <header class="fixed top-0 left-0 right-0 z-30 border-b border-white/10 bg-[#06070c]/90 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <button type="button" id="brandLogoBtn" data-action="clear-series" class="cv-btn flex items-center rounded-xl px-2 py-1 text-left hover:bg-white/5">
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#06070c]/92 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-6 sm:py-3">
+      <button type="button" id="brandLogoBtn" data-action="clear-series" class="cv-btn flex shrink-0 items-center rounded-xl px-2 py-1 text-left hover:bg-white/5">
         <span data-text="CreativeVision+" class="glitch-title brand-glitch">CreativeVision<span class="text-cyan-400">+</span></span>
       </button>
 
       <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Dizi Navigasyonu">
-        <button type="button" data-action="clear-series" data-series="all" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/70 sm:text-sm">Diziler</button>
+        <button type="button" data-action="clear-series" data-series="all" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/70 sm:text-sm" data-i18n="navSeries">Diziler</button>
         <button type="button" data-action="select-series" data-series="puzzlevision" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-purple-400/70 sm:text-sm">Puzzlevision</button>
         <button type="button" data-action="select-series" data-series="cav" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-400/70 sm:text-sm">Calling All Villains</button>
         <button type="button" data-action="select-series" data-series="wotfi" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-rose-400/70 sm:text-sm">WOTFI</button>
-        <button type="button" data-action="select-series" data-series="movies" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-emerald-400/70 sm:text-sm">Filmler</button>
+        <button type="button" data-action="select-series" data-series="movies" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-emerald-400/70 sm:text-sm" data-i18n="navMovies">Filmler</button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button type="button" id="crtToggleBtn" data-action="toggle-crt" class="cv-btn rounded-full border border-cyan-400/45 bg-cyan-500/15 px-3 py-1.5 font-mono-tv text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25">CRT: Açık</button>
+      <div class="relative flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          id="homeFullscreenBtn"
+          data-action="toggle-home-fullscreen"
+          class="cv-btn h-7 rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono-tv text-[11px] leading-none font-semibold text-white hover:border-cyan-400/70 hover:bg-white/15"
+          aria-label="Tam ekran"
+          title="Tam ekran"
+        >⛶ Tam Ekran</button>
+
+        <button
+          type="button"
+          id="settingsBtn"
+          data-action="toggle-settings"
+          aria-expanded="false"
+          aria-controls="settingsPopover"
+          class="cv-btn rounded-full border border-cyan-400/45 bg-cyan-500/15 px-3 py-1.5 font-mono-tv text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25"
+          data-i18n="settingsBtn"
+        >⚙ Ayarlar</button>
+
+        <div
+          id="settingsPopover"
+          role="dialog"
+          aria-label="Ayarlar menüsü"
+          class="cv-settings-popover hidden fixed left-3.5 right-3.5 top-16 z-[60] rounded-2xl border border-white/15 bg-[#0b0d16]/95 p-3.5 shadow-2xl backdrop-blur-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-72"
+        >
+          <div class="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="font-mono-tv text-[11px] font-bold uppercase tracking-wider text-cyan-300" data-i18n="settingsTitle">Ayarlar</span>
+            <span id="settingsCrtStatus" class="font-mono-tv text-[10px] text-zinc-400">CRT: Açık</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-white" data-i18n="crtLabel">CRT Efekti</div>
+                <div class="text-[11px] text-zinc-400" data-i18n="crtDesc">Tarama çizgileri ve vinyet</div>
+              </div>
+              <button
+                type="button"
+                id="crtToggleBtn"
+                data-action="toggle-crt"
+                aria-pressed="true"
+                class="cv-btn shrink-0 rounded-full border border-cyan-400/45 bg-cyan-500/15 px-2.5 py-1 font-mono-tv text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/25"
+              >Açık</button>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <label for="langSelect" class="block font-semibold text-white" data-i18n="langLabel">Dil Seçeneği</label>
+              <div class="mt-0.5 text-[11px] text-zinc-400" data-i18n="langDesc">Arayüz dili (yerel olarak kaydedilir)</div>
+              <select
+                id="langSelect"
+                class="mt-2 w-full rounded-lg border border-white/15 bg-[#06070c] px-2.5 py-1.5 font-mono-tv text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none"
+              >
+                <option value="tr" selected>Türkçe (TR)</option>
+                <option value="en">English (EN)</option>
+              </select>
+            </div>
+
+            <div class="rounded-xl border border-dashed border-white/15 bg-black/30 px-3 py-2 text-[11px] text-zinc-400">
+              <div class="font-mono-tv text-[10px] font-bold uppercase text-purple-300" data-i18n="futureTitle">Yakında</div>
+              <div class="mt-0.5 space-y-0.5">
+                <div data-i18n="futureSubtitles">• Altyazı (SRT) stili ve boyutu</div>
+                <div data-i18n="futureAudio">• Ses profilleri ve oynatıcı kalitesi</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -549,12 +682,12 @@
     <section class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
         <h1 id="heroTitle" data-text="CreativeVision+" class="glitch-title block text-5xl font-black leading-[1.06] sm:text-6xl xl:text-7xl">CreativeVision+</h1>
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base" data-i18n="heroDesc">
           Retro 4:3 CRT deneyimiyle Puzzlevision evreni, özel film serileri ve sinema yayınları tek ekranda.
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-3">
-          <button type="button" data-action="open-catalog" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-purple-600/30 hover:brightness-110">Dizileri Keşfet</button>
-          <span class="inline-flex items-center rounded-2xl border border-white/15 bg-white/10 px-4 py-3 font-mono-tv text-xs font-semibold text-cyan-200">Anode Studios Yayın Merkezi</span>
+          <button type="button" data-action="open-catalog" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-purple-600/30 hover:brightness-110" data-i18n="exploreCta">Dizileri Keşfet</button>
+          <span class="inline-flex items-center rounded-2xl border border-white/15 bg-white/10 px-4 py-3 font-mono-tv text-xs font-semibold text-cyan-200" data-i18n="catalogStats">2 Dizi • 5 Film</span>
         </div>
       </div>
 
@@ -564,14 +697,14 @@
           <div class="mb-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-mono-tv text-xs font-bold text-emerald-300">
               <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
-              <span>YAYINDA • ÖNİZLEME</span>
+              <span data-i18n="tvLive">YAYINDA • ÖNİZLEME</span>
             </div>
             <span id="tvChannelBadge" class="rounded-md border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 font-mono-tv text-[11px] font-bold text-cyan-200">CV+</span>
           </div>
 
           <div class="tv-screen-wrap">
             <canvas id="tvCanvas" class="h-full w-full"></canvas>
-            <img id="tvThumbPreview" alt="Yayın önizleme karesi" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" />
+            <img id="tvThumbPreview" alt="Yayın önizleme karesi" data-i18n-alt="tvThumbAlt" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" />
             <div class="tv-scanlines"></div>
             <div class="tv-glass-glare"></div>
             <div id="tvStaticFlash" class="tv-static-flash"></div>
@@ -591,9 +724,9 @@
     <section id="catalogSection" class="mt-8 sm:mt-10">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Katalog</h2>
+          <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl" data-i18n="catalogHeading">Katalog</h2>
         </div>
-        <button type="button" id="backToAllSeriesBtn" data-action="clear-series" class="cv-btn hidden rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/60 hover:bg-white/15">← Dizilere Dön</button>
+        <button type="button" id="backToAllSeriesBtn" data-action="clear-series" class="cv-btn hidden rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/60 hover:bg-white/15" data-i18n="backToSeries">← Dizilere Dön</button>
       </div>
 
       <div id="seriesGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5"></div>
@@ -609,7 +742,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="panelBackBtn" data-action="clear-series" class="cv-btn rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20">← Dizilere Dön</button>
-            <button type="button" data-action="clear-series" class="cv-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white">Kapat ✕</button>
+            <button type="button" data-action="clear-series" class="cv-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white" data-i18n="closePanel">Kapat ✕</button>
           </div>
         </div>
 
@@ -620,7 +753,7 @@
   </main>
 
   <!-- Intro Overlay -->
-  <div id="introView" class="intro-overlay fixed inset-0 z-50 items-end justify-start bg-[#06070c]" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div id="introView" class="intro-overlay fixed inset-0 z-[65] items-end justify-start bg-[#06070c]" role="dialog" aria-modal="true" aria-labelledby="introTitle">
     <div class="intro-bg-layer" aria-hidden="true">
       <canvas id="introBgCanvas" class="intro-bg-media is-visible"></canvas>
       <img id="introBgImg" alt="" class="intro-bg-media" />
@@ -630,7 +763,7 @@
 
     <div id="introPrepBadge" class="intro-prep-badge" aria-hidden="true">
       <span class="intro-prep-dot"></span>
-      <span>Hazırlanıyor</span>
+      <span data-i18n="preparing">Hazırlanıyor</span>
     </div>
 
     <div class="intro-content relative z-10 w-full max-w-2xl px-6 pb-10 pt-20 sm:px-10 sm:pb-14 lg:px-16">
@@ -641,8 +774,8 @@
       <h2 id="introTitle" class="text-3xl font-black tracking-tight text-white drop-shadow-lg sm:text-5xl">Bölüm Başlığı</h2>
       <p id="introDesc" class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">Bölüm açıklaması.</p>
       <div class="mt-7 flex flex-wrap items-center gap-3">
-        <button type="button" data-action="watch-intro-episode" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/30 hover:brightness-110">▶ İzle</button>
-        <button type="button" data-action="close-intro" class="cv-btn rounded-2xl border border-white/25 bg-black/60 px-7 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20">← Bölümlere Dön</button>
+        <button type="button" data-action="watch-intro-episode" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/30 hover:brightness-110" data-i18n="watchBtn">▶ İzle</button>
+        <button type="button" data-action="close-intro" class="cv-btn rounded-2xl border border-white/25 bg-black/60 px-7 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20" data-i18n="backToEpisodes">← Bölümlere Dön</button>
       </div>
     </div>
   </div>
@@ -651,7 +784,7 @@
   <div id="watchShell" class="cv-watch-shell" role="dialog" aria-modal="true" aria-labelledby="watchEpisodeTitle">
     <header class="cv-top-hud">
       <div class="cv-top-hud-left">
-        <button type="button" id="backToIntroBtn" class="cv-btn shrink-0 rounded-xl border border-white/25 bg-black/75 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md hover:border-cyan-400/70 hover:bg-white/20 sm:text-sm">← Ara Menü</button>
+        <button type="button" id="backToIntroBtn" class="cv-btn shrink-0 rounded-xl border border-white/25 bg-black/75 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md hover:border-cyan-400/70 hover:bg-white/20 sm:text-sm" data-i18n="backToMenu">← Ara Menü</button>
         <span id="watchEpisodeTitle" class="truncate rounded-xl border border-white/15 bg-black/65 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md sm:text-sm">Bölüm</span>
       </div>
     </header>
@@ -663,29 +796,29 @@
     </div>
 
     <footer id="bottomHud" class="cv-bottom-hud">
-      <button type="button" id="togglePlayBtn" class="cv-btn shrink-0 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-purple-500/30 hover:brightness-110 sm:text-sm">Duraklat</button>
+      <button type="button" id="togglePlayBtn" class="cv-btn shrink-0 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-purple-500/30 hover:brightness-110 sm:text-sm" data-i18n="pauseBtn">Duraklat</button>
 
-      <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Zaman çubuğu" class="h-2 min-w-[100px] flex-1 cursor-pointer accent-cyan-400" />
+      <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Zaman çubuğu" data-i18n-aria="seekAria" class="h-2 min-w-[100px] flex-1 cursor-pointer accent-cyan-400" />
       <span id="timeReadout" class="shrink-0 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1.5 font-mono-tv text-[11px] font-semibold text-cyan-200 sm:text-xs">00:00 / 00:00</span>
 
       <div class="flex shrink-0 items-center gap-2 rounded-xl border border-white/25 bg-black/75 px-2.5 py-1.5 backdrop-blur-md">
-        <button type="button" id="toggleMuteBtn" class="cv-btn rounded-md px-1.5 py-0.5 font-mono-tv text-xs font-bold text-cyan-300 hover:bg-white/10" aria-label="Sesi aç/kapat" title="Sesi aç/kapat (M)">🔊</button>
-        <input type="range" id="volumeBar" min="0" max="100" value="100" step="1" aria-label="Ses seviyesi" class="h-1.5 w-16 cursor-pointer accent-cyan-400 sm:w-24" />
+        <button type="button" id="toggleMuteBtn" class="cv-btn rounded-md px-1.5 py-0.5 font-mono-tv text-xs font-bold text-cyan-300 hover:bg-white/10" aria-label="Sesi aç/kapat" data-i18n-aria="muteAria" title="Sesi aç/kapat (M)">🔊</button>
+        <input type="range" id="volumeBar" min="0" max="100" value="100" step="1" aria-label="Ses seviyesi" data-i18n-aria="volAria" class="h-1.5 w-16 cursor-pointer accent-cyan-400 sm:w-24" />
       </div>
 
-      <button type="button" id="fullscreenBtn" class="cv-btn shrink-0 rounded-xl border border-white/25 bg-black/75 px-3 py-2 font-mono-tv text-xs font-bold text-white backdrop-blur-md hover:border-cyan-400/70 hover:bg-white/20" aria-label="Tam ekran">⛶</button>
+      <button type="button" id="fullscreenBtn" class="cv-btn shrink-0 rounded-xl border border-white/25 bg-black/75 px-3 py-2 font-mono-tv text-xs font-bold text-white backdrop-blur-md hover:border-cyan-400/70 hover:bg-white/20" aria-label="Tam ekran" data-i18n-aria="fsAria">⛶</button>
     </footer>
 
     <div id="cvSeekToast" class="cv-seek-toast" aria-hidden="true"></div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 translate-y-4 rounded-full border border-cyan-400/35 bg-[#10101c]/95 px-4 py-2 font-mono-tv text-xs font-semibold text-cyan-200 opacity-0 shadow-xl transition-all duration-300"></div>
+  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 z-[90] -translate-x-1/2 translate-y-4 rounded-full border border-cyan-400/35 bg-[#10101c]/95 px-4 py-2 font-mono-tv text-xs font-semibold text-cyan-200 opacity-0 shadow-xl transition-all duration-300"></div>
 
   <!-- Per-session 5-click Easter Egg Banner -->
   <div id="cvEasterEgg" class="cv-easter-egg" aria-hidden="true">
     <div class="cv-easter-egg-box">
-      <div class="mb-2 font-mono-tv text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-300">● SİNYAL YAKALANDI</div>
+      <div class="mb-2 font-mono-tv text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-300" data-i18n="signalCaught">● SİNYAL YAKALANDI</div>
       <div data-text="My head, my rules, smile, you're on the air" class="glitch-title text-xl font-black sm:text-3xl">
         My head, my rules, smile, you're on the air
       </div>
@@ -701,6 +834,174 @@
       const WATCH_SIM_DURATION = 180;
       const EASTER_EGG_CLICKS_REQUIRED = 5;
       const EASTER_EGG_HOLD_MS = 2600;
+      const LANG_STORAGE_KEY = 'cv_lang';
+
+      const I18N = {
+        tr: {
+          navSeries: 'Diziler',
+          navMovies: 'Filmler',
+          settingsBtn: '⚙ Ayarlar',
+          settingsTitle: 'Ayarlar',
+          settingsAria: 'Ayarlar menüsü',
+          crtLabel: 'CRT Efekti',
+          crtDesc: 'Tarama çizgileri ve vinyet',
+          crtOn: 'Açık',
+          crtOff: 'Kapalı',
+          crtStatusOn: 'CRT: Açık',
+          crtStatusOff: 'CRT: Kapalı',
+          langLabel: 'Dil Seçeneği',
+          langDesc: 'Arayüz dili (yerel olarak kaydedilir)',
+          futureTitle: 'Yakında',
+          futureSubtitles: '• Altyazı (SRT) stili ve boyutu',
+          futureAudio: '• Ses profilleri ve oynatıcı kalitesi',
+          heroDesc: 'Retro 4:3 CRT deneyimiyle Puzzlevision evreni, özel film serileri ve sinema yayınları tek ekranda.',
+          exploreCta: 'Dizileri Keşfet',
+          catalogStats: '2 Dizi • 5 Film',
+          tvLive: 'YAYINDA • ÖNİZLEME',
+          tvThumbAlt: 'Yayın önizleme karesi',
+          catalogHeading: 'Katalog',
+          backToSeries: '← Dizilere Dön',
+          backToSeasons: '← Sezonlara Dön',
+          closePanel: 'Kapat ✕',
+          seasonBadge: '1. Sezon',
+          seasonEpisodes: '{count} Bölüm',
+          seasonDesc: '{title} 1. sezon bölümleri.',
+          openEpisodes: 'Bölümleri Aç',
+          seriesSeasonSub: 'Sezon seçin',
+          itemsListing: '{count} {unit} listeleniyor',
+          unitMovie: 'film',
+          unitEpisode: 'bölüm',
+          liveBadge: '● Aktif Yayın',
+          introMenuCta: 'Ara Menü',
+          openAction: 'Aç →',
+          preparing: 'Hazırlanıyor',
+          seasonTag: '{season}. Sezon',
+          watchBtn: '▶ İzle',
+          backToEpisodes: '← Bölümlere Dön',
+          backToMenu: '← Ara Menü',
+          pauseBtn: 'Duraklat',
+          playBtn: 'Oynat',
+          seekAria: 'Zaman çubuğu',
+          muteAria: 'Sesi aç/kapat',
+          muteTitleOn: 'Sesi kapat (M)',
+          muteTitleOff: 'Sesi aç (M)',
+          volAria: 'Ses seviyesi',
+          fsAria: 'Tam ekran',
+          fsEnter: '⛶ Tam Ekran',
+          fsExit: '⛶ Çıkış',
+          fsUnsupported: 'Tam ekran bu tarayıcıda desteklenmiyor.',
+          audioUnmuted: 'Ses açıldı',
+          audioMuted: 'Ses kapatıldı',
+          clickToUnmute: 'Sesi açmak için tıkla / M',
+          embedBlocked: 'Yayın engellendi — simülasyon açılıyor.',
+          simLive: 'SİMÜLASYON YAYINI',
+          simPaused: 'DURAKLATILDI',
+          signalCaught: '● SİNYAL YAKALANDI',
+          langToast: 'Dil: Türkçe (TR)',
+          seriesMeta: {
+            puzzlevision: { badge: 'Dizi', desc: 'Puzzlevision yayın serisi (Bölüm 1-4).' },
+            cav: { badge: 'Dizi', desc: 'Mr. Puzzles ve kötü karakterlerin özel yarışması.' },
+            wotfi: { badge: 'Film Serisi', desc: 'War of the Fat Italians film serisi.' },
+            movies: { title: 'Filmler', badge: 'Film', desc: 'Özel uzun metraj yayınlar ve sinema filmleri.' }
+          },
+          episodeText: {
+            'pv-1': { title: 'Puzzlevision — Bölüm 1', description: 'Puzzlevision dizisi 1. bölüm — YouTube yayını.' },
+            'pv-2': { title: 'Puzzlevision — Bölüm 2', description: 'Puzzlevision dizisi 2. bölüm — YouTube yayını.' },
+            'pv-3': { title: 'Puzzlevision — Bölüm 3', description: 'Puzzlevision dizisi 3. bölüm — YouTube yayını.' },
+            'pv-4': { title: 'Puzzlevision — Bölüm 4', description: 'Puzzlevision dizisi 4. bölüm — YouTube yayını.' },
+            'cav-1': { title: 'Calling All Villains — Bölüm 1', description: "Calling All Villains, Mr. Puzzles'ın kötü karakterlerin lideri olmak için düzenlenen bir yarışmaya katılmasını konu alan animasyon dizisidir." },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 özel yayını — YouTube yayını.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 özel yayını — YouTube yayını.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 özel yayını — YouTube yayını.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 özel yayını — YouTube yayını.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 özel yayını — YouTube yayını.' },
+            'movie-pv': { title: 'Puzzlevision Movie', description: 'Puzzlevision uzun metraj filmi — YouTube yayını.' },
+            'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END özel filmi — YouTube yayını.' }
+          }
+        },
+        en: {
+          navSeries: 'Series',
+          navMovies: 'Movies',
+          settingsBtn: '⚙ Settings',
+          settingsTitle: 'Settings',
+          settingsAria: 'Settings menu',
+          crtLabel: 'CRT Effect',
+          crtDesc: 'Scanlines and vignette',
+          crtOn: 'On',
+          crtOff: 'Off',
+          crtStatusOn: 'CRT: On',
+          crtStatusOff: 'CRT: Off',
+          langLabel: 'Language',
+          langDesc: 'Interface language (saved locally)',
+          futureTitle: 'Coming Soon',
+          futureSubtitles: '• Subtitle (SRT) style and size',
+          futureAudio: '• Audio profiles and player quality',
+          heroDesc: 'The Puzzlevision universe, special film series, and cinema broadcasts in one retro 4:3 CRT hub.',
+          exploreCta: 'Explore Series',
+          catalogStats: '2 Series • 5 Movies',
+          tvLive: 'LIVE • PREVIEW',
+          tvThumbAlt: 'Broadcast preview frame',
+          catalogHeading: 'Catalog',
+          backToSeries: '← Back to Series',
+          backToSeasons: '← Back to Seasons',
+          closePanel: 'Close ✕',
+          seasonBadge: 'Season 1',
+          seasonEpisodes: '{count} Episodes',
+          seasonDesc: '{title} Season 1 episodes.',
+          openEpisodes: 'Open Episodes',
+          seriesSeasonSub: 'Select a season',
+          itemsListing: 'Showing {count} {unit}',
+          unitMovie: 'movies',
+          unitEpisode: 'episodes',
+          liveBadge: '● Live Broadcast',
+          introMenuCta: 'Intro Menu',
+          openAction: 'Open →',
+          preparing: 'Preparing',
+          seasonTag: 'Season {season}',
+          watchBtn: '▶ Watch',
+          backToEpisodes: '← Back to Episodes',
+          backToMenu: '← Intro Menu',
+          pauseBtn: 'Pause',
+          playBtn: 'Play',
+          seekAria: 'Seek bar',
+          muteAria: 'Toggle mute',
+          muteTitleOn: 'Mute (M)',
+          muteTitleOff: 'Unmute (M)',
+          volAria: 'Volume',
+          fsAria: 'Fullscreen',
+          fsEnter: '⛶ Fullscreen',
+          fsExit: '⛶ Exit',
+          fsUnsupported: 'Fullscreen is not supported in this browser.',
+          audioUnmuted: 'Audio unmuted',
+          audioMuted: 'Audio muted',
+          clickToUnmute: 'Click to unmute / M',
+          embedBlocked: 'Broadcast blocked — launching simulation.',
+          simLive: 'SIMULATION STREAM',
+          simPaused: 'PAUSED',
+          signalCaught: '● SIGNAL CAUGHT',
+          langToast: 'Language: English (EN)',
+          seriesMeta: {
+            puzzlevision: { badge: 'Series', desc: 'Puzzlevision broadcast series (Episodes 1-4).' },
+            cav: { badge: 'Series', desc: 'Special competition featuring Mr. Puzzles and villains.' },
+            wotfi: { badge: 'Film Series', desc: 'War of the Fat Italians film series.' },
+            movies: { title: 'Movies', badge: 'Movie', desc: 'Special feature broadcasts and cinema movies.' }
+          },
+          episodeText: {
+            'pv-1': { title: 'Puzzlevision — Episode 1', description: 'Puzzlevision series Episode 1 — YouTube broadcast.' },
+            'pv-2': { title: 'Puzzlevision — Episode 2', description: 'Puzzlevision series Episode 2 — YouTube broadcast.' },
+            'pv-3': { title: 'Puzzlevision — Episode 3', description: 'Puzzlevision series Episode 3 — YouTube broadcast.' },
+            'pv-4': { title: 'Puzzlevision — Episode 4', description: 'Puzzlevision series Episode 4 — YouTube broadcast.' },
+            'cav-1': { title: 'Calling All Villains — Episode 1', description: 'Calling All Villains follows Mr. Puzzles entering a contest to become leader of the villains.' },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 special — YouTube broadcast.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 special — YouTube broadcast.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 special — YouTube broadcast.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 special — YouTube broadcast.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 special — YouTube broadcast.' },
+            'movie-pv': { title: 'Puzzlevision Movie', description: 'Puzzlevision feature film — YouTube broadcast.' },
+            'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END special movie — YouTube broadcast.' }
+          }
+        }
+      };
 
       const SERIES = [
         {
@@ -709,7 +1010,7 @@
           badge: 'Dizi',
           badgeClass: 'border-purple-400/45 bg-purple-500/20 text-purple-200',
           accent: '#9b5cff',
-          desc: 'Puzzlevision yayın serisi.'
+          desc: 'Puzzlevision yayın serisi (Bölüm 1-4).'
         },
         {
           id: 'cav',
@@ -717,7 +1018,7 @@
           badge: 'Dizi',
           badgeClass: 'border-amber-400/45 bg-amber-500/20 text-amber-200',
           accent: '#f59e0b',
-          desc: 'Mr. Puzzles ve kötü karakterlerin özel yayını.'
+          desc: "Mr. Puzzles ve kötü karakterlerin özel yarışması."
         },
         {
           id: 'wotfi',
@@ -725,7 +1026,7 @@
           badge: 'Film Serisi',
           badgeClass: 'border-rose-400/45 bg-rose-500/20 text-rose-200',
           accent: '#f43f5e',
-          desc: 'War of the Fat Italians yayın serisi.'
+          desc: 'War of the Fat Italians film serisi.'
         },
         {
           id: 'movies',
@@ -738,18 +1039,18 @@
       ];
 
       const EPISODES = [
-        { id: 'pv-1', seriesId: 'puzzlevision', season: 1, code: 'PV-01', title: 'Puzzlevision — Bölüm 1', ytId: '9HQ1bICw6tc', description: 'Puzzlevision yayını — 1. bölüm.' },
-        { id: 'pv-2', seriesId: 'puzzlevision', season: 1, code: 'PV-02', title: 'Puzzlevision — Bölüm 2', ytId: 'lT64EZAt9LE', description: 'Puzzlevision yayını — 2. bölüm.' },
-        { id: 'pv-3', seriesId: 'puzzlevision', season: 1, code: 'PV-03', title: 'Puzzlevision — Bölüm 3', ytId: '7o7onT77z_k', description: 'Puzzlevision yayını — 3. bölüm.' },
-        { id: 'pv-4', seriesId: 'puzzlevision', season: 1, code: 'PV-04', title: 'Puzzlevision — Bölüm 4', ytId: 'aqmsv9YIdgM', description: 'Puzzlevision yayını — 4. bölüm.' },
-        { id: 'cav-1', seriesId: 'cav', season: 1, code: 'CAV-01', title: 'Calling All Villains — Bölüm 1', ytId: '3AFJtcP2cp0', description: 'Mr. Puzzles’ın kötü karakterlerin lideri olmak için yarıştığı özel yayın.' },
-        { id: 'wotfi-1', seriesId: 'wotfi', season: 1, code: 'WOTFI-01', title: 'WOTFI 2020', ytId: 'oJfP5ozxVL8', description: 'War of the Fat Italians 2020 yayını.' },
-        { id: 'wotfi-2', seriesId: 'wotfi', season: 1, code: 'WOTFI-02', title: 'WOTFI 2021', ytId: 'vEWR3NtcneY', description: 'War of the Fat Italians 2021 yayını.' },
-        { id: 'wotfi-3', seriesId: 'wotfi', season: 1, code: 'WOTFI-03', title: 'WOTFI 2022', ytId: 'gk1hKEJMtPo', description: 'War of the Fat Italians 2022 yayını.' },
-        { id: 'wotfi-4', seriesId: 'wotfi', season: 1, code: 'WOTFI-04', title: 'WOTFI 2023', ytId: '6acSH-EXoU0', description: 'War of the Fat Italians 2023 yayını.' },
-        { id: 'wotfi-5', seriesId: 'wotfi', season: 1, code: 'WOTFI-05', title: 'WOTFI 2024', ytId: 'CV8GIWxyONM', description: 'War of the Fat Italians 2024 yayını.' },
-        { id: 'movie-pv', seriesId: 'movies', season: 1, code: 'FILM-01', title: 'Puzzlevision Movie', ytId: 'JxFz-QS24_s', description: 'Puzzlevision uzun metraj yayını.' },
-        { id: 'movie-smg4-end', seriesId: 'movies', season: 1, code: 'FILM-02', title: 'SMG4 : THE END', ytId: 'wDk0-_NqkdE', description: 'SMG4 : THE END özel yayını.' }
+        { id: 'pv-1', seriesId: 'puzzlevision', season: 1, code: 'PV-01', title: 'Puzzlevision — Bölüm 1', ytId: '9HQ1bICw6tc', description: 'Puzzlevision dizisi 1. bölüm — YouTube yayını.' },
+        { id: 'pv-2', seriesId: 'puzzlevision', season: 1, code: 'PV-02', title: 'Puzzlevision — Bölüm 2', ytId: 'lT64EZAt9LE', description: 'Puzzlevision dizisi 2. bölüm — YouTube yayını.' },
+        { id: 'pv-3', seriesId: 'puzzlevision', season: 1, code: 'PV-03', title: 'Puzzlevision — Bölüm 3', ytId: '7o7onT77z_k', description: 'Puzzlevision dizisi 3. bölüm — YouTube yayını.' },
+        { id: 'pv-4', seriesId: 'puzzlevision', season: 1, code: 'PV-04', title: 'Puzzlevision — Bölüm 4', ytId: 'aqmsv9YIdgM', description: 'Puzzlevision dizisi 4. bölüm — YouTube yayını.' },
+        { id: 'cav-1', seriesId: 'cav', season: 1, code: 'CAV-01', title: 'Calling All Villains — Bölüm 1', ytId: '3AFJtcP2cp0', description: "Calling All Villains, Mr. Puzzles'ın kötü karakterlerin lideri olmak için düzenlenen bir yarışmaya katılmasını konu alan animasyon dizisidir." },
+        { id: 'wotfi-1', seriesId: 'wotfi', season: 1, code: 'WOTFI-01', title: 'WOTFI 2020', ytId: 'oJfP5ozxVL8', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 özel yayını — YouTube yayını.' },
+        { id: 'wotfi-2', seriesId: 'wotfi', season: 1, code: 'WOTFI-02', title: 'WOTFI 2021', ytId: 'vEWR3NtcneY', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 özel yayını — YouTube yayını.' },
+        { id: 'wotfi-3', seriesId: 'wotfi', season: 1, code: 'WOTFI-03', title: 'WOTFI 2022', ytId: 'gk1hKEJMtPo', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 özel yayını — YouTube yayını.' },
+        { id: 'wotfi-4', seriesId: 'wotfi', season: 1, code: 'WOTFI-04', title: 'WOTFI 2023', ytId: '6acSH-EXoU0', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 özel yayını — YouTube yayını.' },
+        { id: 'wotfi-5', seriesId: 'wotfi', season: 1, code: 'WOTFI-05', title: 'WOTFI 2024', ytId: 'CV8GIWxyONM', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 özel yayını — YouTube yayını.' },
+        { id: 'movie-pv', seriesId: 'movies', season: 1, code: 'FILM-01', title: 'Puzzlevision Movie', ytId: 'JxFz-QS24_s', description: 'Puzzlevision uzun metraj filmi — YouTube yayını.' },
+        { id: 'movie-smg4-end', seriesId: 'movies', season: 1, code: 'FILM-02', title: 'SMG4 : THE END', ytId: 'wDk0-_NqkdE', description: 'SMG4 : THE END özel filmi — YouTube yayını.' }
       ];
 
       window.cvYtPlayer = null;
@@ -760,6 +1061,8 @@
       let currentIntroEpisode = null;
       let currentWatchEpisode = null;
       let crtEnabled = true;
+      let currentLang = 'tr';
+      let settingsCloseTimer = null;
       let tvSliceTimer = null;
       let tvCanvasRaf = null;
       let introCanvasRaf = null;
@@ -792,6 +1095,29 @@
       const thumbCache = new Map();
       const THUMB_QUALITIES = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault', 'default'];
 
+      function t(key, vars = null) {
+        const raw = (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+        if (!vars || typeof raw !== 'string') return raw;
+        return raw.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+      }
+
+      function getSeriesText(series) {
+        const meta = (I18N[currentLang] && I18N[currentLang].seriesMeta && I18N[currentLang].seriesMeta[series.id]) || {};
+        return {
+          title: meta.title || series.title,
+          badge: meta.badge || series.badge,
+          desc: meta.desc || series.desc
+        };
+      }
+
+      function getEpisodeText(ep) {
+        const meta = (I18N[currentLang] && I18N[currentLang].episodeText && I18N[currentLang].episodeText[ep.id]) || {};
+        return {
+          title: meta.title || ep.title,
+          description: meta.description || ep.description
+        };
+      }
+
       function getSeriesById(id) {
         return SERIES.find(s => s.id === id) || SERIES[0];
       }
@@ -800,14 +1126,25 @@
         return seriesId === 'movies' || seriesId === 'wotfi';
       }
 
+      function getYtThumbUrl(ytId, quality = 'hqdefault') {
+        return `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/${quality}.jpg`;
+      }
+
       function getEpisodeThumbUrl(ep, quality = 'hqdefault') {
         if (!ep) return '';
-        return `https://i.ytimg.com/vi/${encodeURIComponent(ep.fallbackThumbId || ep.ytId)}/${quality}.jpg`;
+        return getYtThumbUrl(ep.fallbackThumbId || ep.ytId, quality);
       }
 
       function resolveEpisodeThumb(imgEl, ep, opts = {}) {
         if (!imgEl || !ep || !ep.ytId) return;
-        const { onSuccess = null, onExhausted = null, token = null, isCurrent = () => true } = opts;
+        const {
+          onSuccess = null,
+          onExhausted = null,
+          token = null,
+          isCurrent = () => true,
+          cacheOnly = false
+        } = opts;
+
         const cacheKey = `${ep.fallbackThumbId || ep.ytId}`;
         const cached = thumbCache.get(cacheKey);
 
@@ -815,6 +1152,8 @@
         imgEl.loading = 'eager';
 
         if (cached && cached.status === 'loaded' && cached.url) {
+          imgEl.dataset.thumbLocked = '1';
+          imgEl.dataset.thumbKey = cacheKey;
           imgEl.onerror = null;
           imgEl.onload = null;
           if (imgEl.getAttribute('src') !== cached.url) imgEl.src = cached.url;
@@ -822,7 +1161,14 @@
           return;
         }
 
-        const startIdx = cached && typeof cached.step === 'number' ? Math.min(cached.step, THUMB_QUALITIES.length - 1) : 0;
+        if (cacheOnly) {
+          if (typeof onExhausted === 'function') onExhausted();
+          return;
+        }
+
+        const startIdx = cached && typeof cached.step === 'number'
+          ? Math.min(cached.step, THUMB_QUALITIES.length - 1)
+          : 0;
 
         const tryStep = (stepIdx) => {
           if (token !== null && !isCurrent()) return;
@@ -843,6 +1189,7 @@
               tryStep(stepIdx + 1);
               return;
             }
+            imgEl.dataset.thumbLocked = '1';
             imgEl.onerror = null;
             imgEl.onload = null;
             thumbCache.set(cacheKey, { status: 'loaded', step: stepIdx, url: candidateUrl });
@@ -863,7 +1210,8 @@
       function prefetchEpisodeThumb(ep) {
         if (!ep || !ep.ytId) return;
         const cacheKey = `${ep.fallbackThumbId || ep.ytId}`;
-        if (thumbCache.has(cacheKey)) return;
+        const existing = thumbCache.get(cacheKey);
+        if (existing && (existing.status === 'loaded' || existing.status === 'failed')) return;
 
         const probe = new Image();
         probe.decoding = 'async';
@@ -891,6 +1239,7 @@
           };
           probe.src = url;
         };
+
         nextProbe();
       }
 
@@ -926,6 +1275,8 @@
         currentTvEpisode = list[idx];
         const sliceToken = ++tvSliceToken;
         const series = getSeriesById(currentTvEpisode.seriesId);
+        const seriesText = getSeriesText(series);
+        const epText = getEpisodeText(currentTvEpisode);
         const badge = document.getElementById('tvChannelBadge');
         const titleEl = document.getElementById('tvPreviewTitle');
         const metaEl = document.getElementById('tvPreviewMeta');
@@ -933,8 +1284,8 @@
         const flash = document.getElementById('tvStaticFlash');
 
         if (badge) badge.textContent = currentTvEpisode.code;
-        if (titleEl) titleEl.textContent = currentTvEpisode.title;
-        if (metaEl) metaEl.textContent = series.title;
+        if (titleEl) titleEl.textContent = epText.title;
+        if (metaEl) metaEl.textContent = seriesText.title;
 
         if (withFlash && flash) {
           flash.classList.add('active');
@@ -971,23 +1322,27 @@
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
-        let t = 0;
+        let tFrame = 0;
 
         function render() {
           const w = (canvas.width = 480);
           const h = (canvas.height = 360);
           const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, `hsl(${265 + Math.sin(t * 0.02) * 28}, 70%, 16%)`);
-          grad.addColorStop(0.55, `hsl(${192 + Math.cos(t * 0.018) * 24}, 76%, 12%)`);
+          grad.addColorStop(0, `hsl(${262 + Math.sin(tFrame * 0.02) * 28}, 68%, 14%)`);
+          grad.addColorStop(0.55, `hsl(${196 + Math.cos(tFrame * 0.018) * 24}, 72%, 11%)`);
           grad.addColorStop(1, '#05060b');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-          const barY = (t * 3.2) % h;
-          ctx.fillRect(0, barY, w, 14);
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+          ctx.lineWidth = 1;
+          const scanY = (tFrame * 2.4) % h;
+          ctx.beginPath();
+          ctx.moveTo(0, scanY);
+          ctx.lineTo(w, scanY);
+          ctx.stroke();
 
-          t++;
+          tFrame += 1;
           tvCanvasRaf = requestAnimationFrame(render);
         }
 
@@ -995,37 +1350,45 @@
         tvCanvasRaf = requestAnimationFrame(render);
       }
 
+      function getUiAudioCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!uiAudioCtx) {
+          try { uiAudioCtx = new AudioCtx(); } catch (_) { return null; }
+        }
+        if (uiAudioCtx && uiAudioCtx.state === 'suspended') {
+          uiAudioCtx.resume().catch(() => {});
+        }
+        return uiAudioCtx;
+      }
+
       function ensureYouTubeApiScript() {
         if (window.YT && window.YT.Player) {
           ytApiReady = true;
           return;
         }
-        if (document.getElementById('cv-yt-api-script')) return;
-        const prev = window.onYouTubeIframeAPIReady;
+        if (document.getElementById('cvYtApiScript')) return;
+        const prevReady = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {
           ytApiReady = true;
-          if (typeof prev === 'function') prev();
-          if (currentWatchEpisode && currentWatchEpisode.ytId && !window.cvYtPlayer) {
-            const shell = document.getElementById('watchShell');
-            if (shell && shell.classList.contains('is-open')) mountYtPlayer(currentWatchEpisode.ytId);
+          if (typeof prevReady === 'function') {
+            try { prevReady(); } catch (_) {}
           }
         };
         const tag = document.createElement('script');
-        tag.id = 'cv-yt-api-script';
+        tag.id = 'cvYtApiScript';
         tag.src = 'https://www.youtube.com/iframe_api';
         tag.async = true;
         document.head.appendChild(tag);
       }
 
-      function getUiAudioCtx() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
-        if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume().catch(() => {});
-        return uiAudioCtx;
+      function triggerYtUnmute(targetVol = 100) {
+        const vol = Math.max(1, Math.min(100, Number(targetVol) || 100));
+        userAudioUnlocked = true;
+        applyVolumeToPlayer(vol, true);
       }
 
-      // PS3 (XMB)-inspired Web Audio API cues
+      // PS3 (XMB)-inspired Web Audio API cues (with smooth "wow" formant sweep on focus)
       function playXmbSound(type) {
         try {
           const ctx = getUiAudioCtx();
@@ -1033,34 +1396,69 @@
           const now = ctx.currentTime;
 
           if (type === 'focus') {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1650, now);
-            osc.frequency.exponentialRampToValueAtTime(1120, now + 0.022);
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.045, now + 0.002);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.032);
+            // Smooth "wow" sweep: low-to-mid glide through a resonant bandpass formant filter
+            const masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, now);
+            masterGain.gain.linearRampToValueAtTime(0.055, now + 0.045);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.Q.setValueAtTime(4.2, now);
+            filter.frequency.setValueAtTime(340, now);
+            filter.frequency.exponentialRampToValueAtTime(1180, now + 0.11);
+            filter.frequency.exponentialRampToValueAtTime(520, now + 0.23);
+
+            const osc1 = ctx.createOscillator();
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(210, now);
+            osc1.frequency.exponentialRampToValueAtTime(330, now + 0.14);
+            osc1.frequency.exponentialRampToValueAtTime(255, now + 0.24);
+
+            const osc2 = ctx.createOscillator();
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(420, now);
+            osc2.frequency.exponentialRampToValueAtTime(660, now + 0.13);
+            osc2.frequency.exponentialRampToValueAtTime(490, now + 0.24);
+
+            const osc2Gain = ctx.createGain();
+            osc2Gain.gain.setValueAtTime(0.35, now);
+
+            osc1.connect(filter);
+            osc2.connect(osc2Gain);
+            osc2Gain.connect(filter);
+            filter.connect(masterGain);
+            masterGain.connect(ctx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 0.26);
+            osc2.stop(now + 0.26);
             return;
           }
 
           if (type === 'back') {
+            const masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, now);
+            masterGain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.Q.setValueAtTime(1.8, now);
+            filter.frequency.setValueAtTime(1400, now);
+            filter.frequency.exponentialRampToValueAtTime(360, now + 0.17);
+
             const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(290, now + 0.095);
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.055, now + 0.004);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
+            osc.frequency.exponentialRampToValueAtTime(250, now + 0.16);
+
+            osc.connect(filter);
+            filter.connect(masterGain);
+            masterGain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.12);
+            osc.stop(now + 0.19);
             return;
           }
 
@@ -1082,6 +1480,17 @@
             return;
           }
 
+          const masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, now);
+          masterGain.gain.linearRampToValueAtTime(0.055, now + 0.015);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.setValueAtTime(2.4, now);
+          filter.frequency.setValueAtTime(900, now);
+          filter.frequency.exponentialRampToValueAtTime(1950, now + 0.12);
+
           [987.77, 1318.51].forEach((freq, idx) => {
             const t0 = now + idx * 0.032;
             const osc = ctx.createOscillator();
@@ -1089,12 +1498,14 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, t0);
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(0.05, t0 + 0.003);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.095);
+            gain.gain.linearRampToValueAtTime(0.05, t0 + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(filter);
+            filter.connect(masterGain);
+            masterGain.connect(ctx.destination);
             osc.start(t0);
-            osc.stop(t0 + 0.1);
+            osc.stop(t0 + 0.17);
           });
         } catch (_) {}
       }
@@ -1180,17 +1591,24 @@
         grid.innerHTML = SERIES.map(series => {
           const count = EPISODES.filter(e => e.seriesId === series.id).length;
           const isActive = activeSeriesId === series.id;
-          const countLabel = isMovieLikeSeries(series.id) ? `${count} Film` : `${count} Bölüm`;
-          const ctaLabel = series.id === 'movies' ? 'Filmleri Gör' : series.id === 'wotfi' ? 'Seriyi Gör' : 'Sezonları Gör';
+          const sText = getSeriesText(series);
+          const countLabel = isMovieLikeSeries(series.id)
+            ? (currentLang === 'en' ? `${count} Movies` : `${count} Film`)
+            : (currentLang === 'en' ? `${count} Episodes` : `${count} Bölüm`);
+          const ctaLabel = series.id === 'movies'
+            ? (currentLang === 'en' ? 'View Movies' : 'Filmleri Gör')
+            : series.id === 'wotfi'
+              ? (currentLang === 'en' ? 'View Series' : 'Seriyi Gör')
+              : (currentLang === 'en' ? 'View Seasons' : 'Sezonları Gör');
           return `
             <button type="button" data-action="select-series" data-series="${series.id}" class="series-card ${isActive ? 'active' : ''} flex flex-col justify-between rounded-3xl p-5 text-left">
               <div>
                 <div class="flex items-start justify-between gap-2">
-                  <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${series.badgeClass}">${series.badge}</span>
+                  <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${series.badgeClass}">${sText.badge}</span>
                   <span class="font-mono-tv text-xs text-zinc-300">${countLabel}</span>
                 </div>
-                <h3 class="mt-4 text-base font-extrabold text-white sm:text-lg">${series.title}</h3>
-                <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${series.desc}</p>
+                <h3 class="mt-4 text-base font-extrabold text-white sm:text-lg">${sText.title}</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${sText.desc}</p>
               </div>
               <div class="mt-4 flex items-center gap-1.5 font-mono-tv text-[11px] font-semibold text-cyan-300"><span>${ctaLabel}</span><span>→</span></div>
             </button>
@@ -1208,24 +1626,25 @@
         const epGrid = document.getElementById('episodeGrid');
         const panelBackBtn = document.getElementById('panelBackBtn');
         const seriesMeta = getSeriesById(seriesId);
+        const sText = getSeriesText(seriesMeta);
         const s1Count = EPISODES.filter(e => e.seriesId === seriesId && (e.season || 1) === 1).length;
-        document.getElementById('activeSeriesHeading').textContent = seriesMeta.title;
-        document.getElementById('activeSeriesSub').textContent = 'Sezon seçin';
+        document.getElementById('activeSeriesHeading').textContent = sText.title;
+        document.getElementById('activeSeriesSub').textContent = t('seriesSeasonSub');
         document.getElementById('activeSeriesAccent').style.backgroundColor = seriesMeta.accent;
         document.getElementById('backToAllSeriesBtn').classList.remove('hidden');
-        panelBackBtn.textContent = '← Dizilere Dön';
+        panelBackBtn.textContent = t('backToSeries');
         panelBackBtn.setAttribute('data-action', 'clear-series');
         seasonGrid.innerHTML = `
           <button type="button" data-action="select-season" data-season="1" class="season-card flex flex-col justify-between rounded-2xl p-5 text-left">
             <div>
               <div class="mb-3 flex items-center justify-between gap-2">
-                <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${seriesMeta.badgeClass}">1. Sezon</span>
-                <span class="font-mono-tv text-xs text-emerald-400">${s1Count} Bölüm</span>
+                <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${seriesMeta.badgeClass}">${t('seasonBadge')}</span>
+                <span class="font-mono-tv text-xs text-emerald-400">${t('seasonEpisodes', { count: s1Count })}</span>
               </div>
-              <h4 class="text-base font-extrabold text-white sm:text-lg">1. Sezon</h4>
-              <p class="mt-1.5 text-xs text-zinc-400">${seriesMeta.title} 1. sezon bölümleri.</p>
+              <h4 class="text-base font-extrabold text-white sm:text-lg">${t('seasonBadge')}</h4>
+              <p class="mt-1.5 text-xs text-zinc-400">${t('seasonDesc', { title: sText.title })}</p>
             </div>
-            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>Bölümleri Aç</span><span>→</span></div>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>${t('openEpisodes')}</span><span>→</span></div>
           </button>
         `;
         seasonGrid.classList.remove('hidden');
@@ -1243,26 +1662,30 @@
         const epGrid = document.getElementById('episodeGrid');
         const panelBackBtn = document.getElementById('panelBackBtn');
         const seriesMeta = getSeriesById(activeSeriesId);
+        const sText = getSeriesText(seriesMeta);
         const list = movieLike
           ? EPISODES.filter(e => e.seriesId === activeSeriesId)
           : EPISODES.filter(e => e.seriesId === activeSeriesId && (e.season || 1) === activeSeason);
-        document.getElementById('activeSeriesHeading').textContent = movieLike ? seriesMeta.title : `${seriesMeta.title} — ${activeSeason}. Sezon`;
-        document.getElementById('activeSeriesSub').textContent = `${list.length} ${movieLike ? 'film' : 'bölüm'} listeleniyor`;
-        panelBackBtn.textContent = movieLike ? '← Dizilere Dön' : '← Sezonlara Dön';
+        document.getElementById('activeSeriesHeading').textContent = movieLike ? sText.title : `${sText.title} — ${t('seasonTag', { season: activeSeason })}`;
+        document.getElementById('activeSeriesSub').textContent = t('itemsListing', { count: list.length, unit: movieLike ? t('unitMovie') : t('unitEpisode') });
+        panelBackBtn.textContent = movieLike ? t('backToSeries') : t('backToSeasons');
         panelBackBtn.setAttribute('data-action', movieLike ? 'clear-series' : 'back-to-seasons');
-        epGrid.innerHTML = list.map(ep => `
-          <button type="button" data-action="open-intro" data-ep-id="${ep.id}" class="episode-card flex flex-col justify-between rounded-2xl p-4 text-left">
-            <div>
-              <div class="mb-3 flex items-center justify-between gap-2">
-                <span class="rounded-md bg-white/10 px-2 py-0.5 font-mono-tv text-[10px] font-bold text-zinc-100">${ep.code}</span>
-                <span class="font-mono-tv text-[10px] font-semibold text-emerald-400">● Aktif Yayın</span>
+        epGrid.innerHTML = list.map(ep => {
+          const epText = getEpisodeText(ep);
+          return `
+            <button type="button" data-action="open-intro" data-ep-id="${ep.id}" class="episode-card flex flex-col justify-between rounded-2xl p-4 text-left">
+              <div>
+                <div class="mb-3 flex items-center justify-between gap-2">
+                  <span class="rounded-md bg-white/10 px-2 py-0.5 font-mono-tv text-[10px] font-bold text-zinc-100">${ep.code}</span>
+                  <span class="font-mono-tv text-[10px] font-semibold text-emerald-400">${t('liveBadge')}</span>
+                </div>
+                <h4 class="text-sm font-bold text-white sm:text-base">${epText.title}</h4>
+                <p class="mt-1.5 line-clamp-2 text-xs text-zinc-400">${epText.description}</p>
               </div>
-              <h4 class="text-sm font-bold text-white sm:text-base">${ep.title}</h4>
-              <p class="mt-1.5 line-clamp-2 text-xs text-zinc-400">${ep.description}</p>
-            </div>
-            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>Ara Menü</span><span>Aç →</span></div>
-          </button>
-        `).join('');
+              <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>${t('introMenuCta')}</span><span>${t('openAction')}</span></div>
+            </button>
+          `;
+        }).join('');
         seasonGrid.classList.add('hidden');
         epGrid.classList.remove('hidden');
         panel.classList.remove('hidden');
@@ -1282,16 +1705,16 @@
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
-        let t = 0;
+        let tFrame = 0;
         function loop() {
           const w = (canvas.width = 640), h = (canvas.height = 360);
           const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, `hsl(${265 + Math.sin(t * 0.015) * 30}, 65%, 14%)`);
-          grad.addColorStop(0.55, `hsl(${198 + Math.cos(t * 0.012) * 26}, 70%, 11%)`);
+          grad.addColorStop(0, `hsl(${265 + Math.sin(tFrame * 0.015) * 30}, 65%, 14%)`);
+          grad.addColorStop(0.55, `hsl(${198 + Math.cos(tFrame * 0.012) * 26}, 70%, 11%)`);
           grad.addColorStop(1, '#06070c');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
-          t++;
+          tFrame++;
           introCanvasRaf = requestAnimationFrame(loop);
         }
         if (introCanvasRaf) cancelAnimationFrame(introCanvasRaf);
@@ -1299,18 +1722,22 @@
       }
 
       function openIntro(epId) {
+        closeSettingsPopover();
         const ep = EPISODES.find(e => e.id === epId);
         if (!ep) return;
         currentIntroEpisode = ep;
         const loadToken = ++introLoadToken;
         const series = getSeriesById(ep.seriesId);
+        const sText = getSeriesText(series);
+        const epText = getEpisodeText(ep);
         const movieLike = isMovieLikeSeries(ep.seriesId);
         const overlay = document.getElementById('introView');
         const img = document.getElementById('introBgImg');
-        document.getElementById('introSeriesBadge').textContent = movieLike ? series.title : `${series.title} • ${ep.season || 1}. Sezon`;
+        document.getElementById('introSeriesBadge').textContent = movieLike ? sText.title : `${sText.title} • ${t('seasonTag', { season: ep.season || 1 })}`;
         document.getElementById('introEpBadge').textContent = ep.code;
-        document.getElementById('introTitle').textContent = ep.title;
-        document.getElementById('introDesc').textContent = ep.description;
+        document.getElementById('introTitle').textContent = epText.title;
+        document.getElementById('introDesc').textContent = epText.description;
+
         startIntroBgCanvas();
         img.classList.remove('is-visible');
         if (ep.ytId) {
@@ -1344,6 +1771,7 @@
 
       function openWatch(ep) {
         if (!ep || isTransitioningToWatch) return;
+        closeSettingsPopover();
         isTransitioningToWatch = true;
         if (watchTransitionTimer) { clearTimeout(watchTransitionTimer); watchTransitionTimer = null; }
 
@@ -1354,11 +1782,13 @@
         const enterWatch = () => {
           closeIntro();
           currentWatchEpisode = ep;
+          const epText = getEpisodeText(ep);
           lastKnownYtTime = 0;
           lastKnownYtDuration = 0;
           lastKnownYtState = -1;
           const shell = document.getElementById('watchShell');
-          document.getElementById('watchEpisodeTitle').textContent = `${ep.code} — ${ep.title}`;
+          document.getElementById('watchEpisodeTitle').textContent = `${ep.code} — ${epText.title}`;
+
           shell.classList.remove('is-entered', 'is-hud-hidden');
           shell.classList.add('is-open');
           void shell.offsetWidth;
@@ -1458,31 +1888,7 @@
         const muted = isPlayerMuted();
         btn.textContent = muted ? '🔇' : '🔊';
         btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-        btn.title = muted ? 'Sesi aç (M)' : 'Sesi kapat (M)';
-      }
-
-      function triggerYtUnmute(targetVol = 100) {
-        userAudioUnlocked = true;
-        const vol = Math.max(1, Math.min(100, Number(targetVol) || 100));
-        const iframe = document.querySelector('#ytPlayerHost iframe');
-        const player = window.cvYtPlayer;
-        getUiAudioCtx();
-        try {
-          if (player) {
-            if (typeof player.unMute === 'function') player.unMute();
-            if (typeof player.setVolume === 'function') player.setVolume(vol);
-            if (typeof player.playVideo === 'function') player.playVideo();
-          }
-        } catch (_) {}
-        if (iframe && iframe.contentWindow) {
-          sendYtCommand('listening', [], iframe);
-          sendYtCommand('unMute', [], iframe);
-          sendYtCommand('setVolume', [vol], iframe);
-          sendYtCommand('playVideo', [], iframe);
-        }
-        const volBar = document.getElementById('volumeBar');
-        if (volBar && document.activeElement !== volBar) volBar.value = String(vol);
-        syncMuteButtonState();
+        btn.title = muted ? t('muteTitleOff') : t('muteTitleOn');
       }
 
       function toggleMuteState() {
@@ -1490,10 +1896,10 @@
         if (isPlayerMuted()) {
           const targetVol = volBar && Number(volBar.value) > 0 ? Number(volBar.value) : 100;
           triggerYtUnmute(targetVol);
-          showToast('Ses açıldı');
+          showToast(t('audioUnmuted'));
         } else {
           applyVolumeToPlayer(0, false);
-          showToast('Ses kapatıldı');
+          showToast(t('audioMuted'));
         }
       }
 
@@ -1566,9 +1972,9 @@
           if (token !== playbackTriggerToken) return;
           if (!isPlayerActuallyPlaying() && !userAudioUnlocked) {
             attemptPlay(true);
-            showToast('Sesi açmak için tıkla / M');
+            showToast(t('clickToUnmute'));
           } else if (isPlayerMuted()) {
-            showToast('Sesi açmak için tıkla / M');
+            showToast(t('clickToUnmute'));
           }
           syncMuteButtonState();
         }, 1250);
@@ -1597,7 +2003,7 @@
         watchSimPlaying = true;
         watchSimTime = 0;
         let lastTs = performance.now();
-
+        const epText = getEpisodeText(ep);
         function frame(now) {
           const dt = (now - lastTs) / 1000;
           lastTs = now;
@@ -1613,10 +2019,11 @@
             ctx.fillStyle = '#ffffff';
             ctx.font = '800 28px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(ep.title, w / 2, h / 2 - 12);
+            ctx.fillText(epText.title, w / 2, h / 2 - 12);
             ctx.fillStyle = '#22d3ee';
             ctx.font = '600 13px "JetBrains Mono", monospace';
-            ctx.fillText(`${watchSimPlaying ? 'SİMÜLASYON YAYINI' : 'DURAKLATILDI'} • ${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)}`, w / 2, h / 2 + 20);
+            const stateLabel = watchSimPlaying ? t('simLive') : t('simPaused');
+            ctx.fillText(`${stateLabel} • ${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)}`, w / 2, h / 2 + 20);
           }
           watchSimRaf = requestAnimationFrame(frame);
         }
@@ -1786,10 +2193,169 @@
         const shell = document.getElementById('watchShell');
         if (!shell) return;
         if (!document.fullscreenElement) {
-          shell.requestFullscreen?.().catch(() => showToast('Tam ekran bu tarayıcıda desteklenmiyor.'));
+          shell.requestFullscreen?.().catch(() => showToast(t('fsUnsupported')));
         } else {
           document.exitFullscreen?.().catch(() => {});
         }
+      }
+
+      function syncHomeFullscreenButton() {
+        const btn = document.getElementById('homeFullscreenBtn');
+        if (!btn) return;
+        const isFs = Boolean(document.fullscreenElement);
+        const label = isFs ? t('fsExit') : t('fsEnter');
+        btn.textContent = label;
+        btn.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+        btn.title = label;
+      }
+
+      function toggleHomeFullscreen() {
+        closeSettingsPopover();
+        const shell = document.getElementById('watchShell');
+        if (shell && shell.classList.contains('is-open')) {
+          toggleFullscreen();
+          return;
+        }
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.()
+            .then(() => syncHomeFullscreenButton())
+            .catch(() => showToast(t('fsUnsupported')));
+        } else {
+          document.exitFullscreen?.()
+            .then(() => syncHomeFullscreenButton())
+            .catch(() => {});
+        }
+      }
+
+      document.addEventListener('fullscreenchange', syncHomeFullscreenButton);
+
+      function closeSettingsPopover() {
+        const popover = document.getElementById('settingsPopover');
+        const btn = document.getElementById('settingsBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (!popover) return;
+
+        const isVisible = !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing');
+        if (!isVisible) return;
+
+        popover.classList.remove('is-genie-open');
+        popover.classList.add('is-genie-closing');
+
+        if (settingsCloseTimer) clearTimeout(settingsCloseTimer);
+        settingsCloseTimer = setTimeout(() => {
+          settingsCloseTimer = null;
+          popover.classList.remove('is-genie-closing', 'is-genie-open');
+          popover.classList.add('hidden');
+        }, 290);
+      }
+
+      function toggleSettingsPopover() {
+        const popover = document.getElementById('settingsPopover');
+        const btn = document.getElementById('settingsBtn');
+        if (!popover || !btn) return;
+
+        const isOpen = !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing');
+        if (isOpen) {
+          closeSettingsPopover();
+          return;
+        }
+
+        if (settingsCloseTimer) {
+          clearTimeout(settingsCloseTimer);
+          settingsCloseTimer = null;
+        }
+
+        popover.classList.remove('hidden', 'is-genie-closing', 'is-genie-open');
+        void popover.offsetWidth;
+        popover.classList.add('is-genie-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+
+      function syncCrtUi() {
+        document.body.classList.toggle('crt-off', !crtEnabled);
+        const btn = document.getElementById('crtToggleBtn');
+        const status = document.getElementById('settingsCrtStatus');
+        if (btn) {
+          btn.textContent = crtEnabled ? t('crtOn') : t('crtOff');
+          btn.setAttribute('aria-pressed', crtEnabled ? 'true' : 'false');
+        }
+        if (status) {
+          status.textContent = crtEnabled ? t('crtStatusOn') : t('crtStatusOff');
+        }
+      }
+
+      function applyLanguage(lang, notify = false) {
+        currentLang = I18N[lang] ? lang : 'tr';
+        document.documentElement.lang = currentLang;
+        try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+
+        const langSelect = document.getElementById('langSelect');
+        if (langSelect && langSelect.value !== currentLang) langSelect.value = currentLang;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-aria');
+          if (key) el.setAttribute('aria-label', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-alt');
+          if (key) el.setAttribute('alt', t(key));
+        });
+
+        const settingsPopover = document.getElementById('settingsPopover');
+        if (settingsPopover) settingsPopover.setAttribute('aria-label', t('settingsAria'));
+
+        syncCrtUi();
+        syncHomeFullscreenButton();
+        syncMuteButtonState();
+        renderSeriesCards();
+
+        if (activeSeriesId && activeSeason) {
+          selectSeason(activeSeason, false);
+        } else if (activeSeriesId) {
+          selectSeries(activeSeriesId, false);
+        }
+
+        if (currentTvEpisode) {
+          const tvSeries = getSeriesById(currentTvEpisode.seriesId);
+          const tvTitleEl = document.getElementById('tvPreviewTitle');
+          const tvMetaEl = document.getElementById('tvPreviewMeta');
+          if (tvTitleEl) tvTitleEl.textContent = getEpisodeText(currentTvEpisode).title;
+          if (tvMetaEl) tvMetaEl.textContent = getSeriesText(tvSeries).title;
+        }
+
+        if (currentIntroEpisode) {
+          const introOverlay = document.getElementById('introView');
+          if (introOverlay && introOverlay.classList.contains('is-open')) {
+            const s = getSeriesById(currentIntroEpisode.seriesId);
+            const sText = getSeriesText(s);
+            const epText = getEpisodeText(currentIntroEpisode);
+            const movieLike = isMovieLikeSeries(currentIntroEpisode.seriesId);
+            document.getElementById('introSeriesBadge').textContent = movieLike ? sText.title : `${sText.title} • ${t('seasonTag', { season: currentIntroEpisode.season || 1 })}`;
+            document.getElementById('introTitle').textContent = epText.title;
+            document.getElementById('introDesc').textContent = epText.description;
+          }
+        }
+
+        if (currentWatchEpisode) {
+          const epText = getEpisodeText(currentWatchEpisode);
+          const watchTitleEl = document.getElementById('watchEpisodeTitle');
+          if (watchTitleEl) watchTitleEl.textContent = `${currentWatchEpisode.code} — ${epText.title}`;
+          const playBtn = document.getElementById('togglePlayBtn');
+          if (playBtn) {
+            const simCanvas = document.getElementById('watchSimCanvas');
+            const isSimActive = simCanvas && !simCanvas.classList.contains('hidden');
+            const isPlaying = isSimActive ? watchSimPlaying : isPlayerActuallyPlaying();
+            playBtn.textContent = isPlaying ? t('pauseBtn') : t('playBtn');
+          }
+        }
+
+        if (notify) showToast(t('langToast'));
       }
 
       function spawnRipple(target, event) {
@@ -1818,10 +2384,28 @@
       }
 
       function bindWatchControls() {
-        document.getElementById('backToIntroBtn')?.addEventListener('click', (e) => { e.preventDefault(); closeWatchToIntro(); });
-        document.getElementById('togglePlayBtn')?.addEventListener('click', (e) => { e.preventDefault(); bumpHudActivity(); togglePlayState(); });
-        document.getElementById('toggleMuteBtn')?.addEventListener('click', (e) => { e.preventDefault(); bumpHudActivity(); toggleMuteState(); });
-        document.getElementById('fullscreenBtn')?.addEventListener('click', (e) => { e.preventDefault(); bumpHudActivity(); toggleFullscreen(); });
+        document.getElementById('backToIntroBtn')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeWatchToIntro();
+        });
+
+        document.getElementById('togglePlayBtn')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          bumpHudActivity();
+          togglePlayState();
+        });
+
+        document.getElementById('toggleMuteBtn')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          bumpHudActivity();
+          toggleMuteState();
+        });
+
+        document.getElementById('fullscreenBtn')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          bumpHudActivity();
+          toggleFullscreen();
+        });
 
         document.getElementById('seekBar')?.addEventListener('input', (e) => {
           bumpHudActivity();
@@ -1874,7 +2458,9 @@
             dur = lastKnownYtDuration;
           }
           if (readout) readout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-          if (seekBar && dur > 0 && document.activeElement !== seekBar) seekBar.value = String((cur / dur) * 100);
+          if (seekBar && dur > 0 && document.activeElement !== seekBar) {
+            seekBar.value = String((cur / dur) * 100);
+          }
         }, 400);
       }
 
@@ -1887,6 +2473,8 @@
           soundAttr === 'back' ||
           btn.classList.contains('btn-back') ||
           btn.id === 'backToIntroBtn' ||
+          btn.id === 'closeIntroBtn' ||
+          btn.id === 'closeWatchBtn' ||
           btn.id === 'panelBackBtn' ||
           btn.id === 'backToAllSeriesBtn' ||
           action === 'back-to-seasons' ||
@@ -1906,21 +2494,35 @@
       });
 
       document.addEventListener('click', (e) => {
+        const popover = document.getElementById('settingsPopover');
+        const settingsBtn = document.getElementById('settingsBtn');
+        if (popover && !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing')) {
+          const inside = popover.contains(e.target) || (settingsBtn && settingsBtn.contains(e.target));
+          if (!inside) closeSettingsPopover();
+        }
+
         const target = e.target.closest('[data-action]');
         if (!target) return;
         const action = target.getAttribute('data-action');
         const deckCard = target.closest('.series-card, .season-card, .episode-card');
 
         switch (action) {
+          case 'toggle-home-fullscreen':
+            toggleHomeFullscreen();
+            break;
+          case 'toggle-settings':
+            toggleSettingsPopover();
+            break;
           case 'toggle-crt':
             crtEnabled = !crtEnabled;
-            document.body.classList.toggle('crt-off', !crtEnabled);
-            document.getElementById('crtToggleBtn').textContent = crtEnabled ? 'CRT: Açık' : 'CRT: Kapalı';
+            syncCrtUi();
             break;
           case 'open-catalog':
+            closeSettingsPopover();
             document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
             break;
           case 'select-series': {
+            closeSettingsPopover();
             const id = target.getAttribute('data-series');
             if (id) triggerDeckLaunch(deckCard, () => selectSeries(id, true));
             break;
@@ -1934,6 +2536,7 @@
             if (activeSeriesId) selectSeries(activeSeriesId, true);
             break;
           case 'clear-series':
+            closeSettingsPopover();
             if (target.id === 'brandLogoBtn') registerBrandLogoClick();
             clearSeriesSelection();
             break;
@@ -1956,8 +2559,19 @@
       if (window.__cvKeyHandler) document.removeEventListener('keydown', window.__cvKeyHandler, true);
       window.__cvKeyHandler = (event) => {
         if (event.repeat) return;
-        const t = event.target;
-        if (t instanceof Element && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+        const tEl = event.target;
+        if (tEl instanceof Element && /^(INPUT|TEXTAREA|SELECT)$/.test(tEl.tagName)) return;
+
+        if (event.code === 'Escape') {
+          const popover = document.getElementById('settingsPopover');
+          if (popover && !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing')) {
+            event.preventDefault();
+            playXmbSound('back');
+            closeSettingsPopover();
+            return;
+          }
+        }
+
         const shell = document.getElementById('watchShell');
         if (!shell || !shell.classList.contains('is-open')) return;
 
@@ -1973,8 +2587,22 @@
         brandClickCount = 0;
         easterEggTriggeredThisLoad = false;
         easterEggActive = false;
+
+        let savedLang = 'tr';
+        try {
+          const stored = localStorage.getItem(LANG_STORAGE_KEY);
+          if (stored && I18N[stored]) savedLang = stored;
+        } catch (_) {}
+
+        const langSelect = document.getElementById('langSelect');
+        if (langSelect) {
+          langSelect.value = savedLang;
+          langSelect.addEventListener('change', (ev) => applyLanguage(ev.target.value, true));
+        }
+
+        applyLanguage(savedLang, false);
+        syncHomeFullscreenButton();
         ensureYouTubeApiScript();
-        renderSeriesCards();
         startTvCanvasLoop();
         updateTvSlice(false);
         EPISODES.forEach(ep => prefetchEpisodeThumb(ep));
