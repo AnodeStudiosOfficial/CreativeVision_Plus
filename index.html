@@ -1549,6 +1549,7 @@
       let autoNextTriggering = false;
       const SPONSOR_SKIP_TARGETS = {
         'pv-2': { seconds: 90, kind: 'sponsor' },
+        'pv-3': { seconds: 20, kind: 'sponsor' },
         'pv-4': { seconds: 33, kind: 'sponsor' },
         'wotfi-2': { seconds: 56, kind: 'merch' }
       };
@@ -1669,7 +1670,7 @@
       function skipSponsorSegmentForEpisode(ep) {
         if (!ep) return;
         const cfg = getSponsorSkipConfig(ep);
-        const targetSec = cfg ? cfg.seconds : null;
+        const targetSec = cfg ? Number(cfg.seconds) : NaN;
         if (!Number.isFinite(targetSec) || targetSec <= 0) return;
         sponsorPromptDismissedEpId = ep.id;
         hideSponsorPrompt();
@@ -1687,27 +1688,6 @@
         showSeekBadge(targetSec);
         const label = cfg && cfg.kind === 'merch' ? 'Merch duyurusu atlandı' : 'Sponsor atlandı';
         showToast(`${label} (${formatTime(targetSec)})`);
-      }
-
-      function skipSponsorSegmentForEpisode(ep) {
-        if (!ep) return;
-        const targetSec = SPONSOR_SKIP_TARGETS[ep.id];
-        if (!Number.isFinite(targetSec) || targetSec <= 0) return;
-        sponsorPromptDismissedEpId = ep.id;
-        hideSponsorPrompt();
-        try {
-          if (window.cvYtPlayer && typeof window.cvYtPlayer.seekTo === 'function') {
-            window.cvYtPlayer.seekTo(targetSec, true);
-          }
-        } catch (_) {}
-        sendYtCommand('seekTo', [targetSec, true]);
-        lastKnownYtTime = targetSec;
-        const bar = document.getElementById('seekBar');
-        if (bar && lastKnownYtDuration > 0) {
-          bar.value = String(Math.min(100, Math.max(0, (targetSec / lastKnownYtDuration) * 100)));
-        }
-        showSeekBadge(targetSec);
-        showToast(`Sponsor atlandı (${formatTime(targetSec)})`);
       }
 
       function advanceToNextEpisode(nextEp) {
