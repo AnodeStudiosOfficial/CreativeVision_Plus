@@ -365,8 +365,29 @@
       inset: 0;
       z-index: 25;
       background: transparent;
-      pointer-events: auto;
+      pointer-events: none;
       touch-action: manipulation;
+    }
+
+    /* Auto-Next Episode Card (appears during last 10 seconds) */
+    .cv-next-card {
+      position: absolute;
+      left: clamp(0.75rem, 3vw, 2rem);
+      right: clamp(0.75rem, 3vw, 2rem);
+      bottom: clamp(4.75rem, 11vh, 6.25rem);
+      z-index: 46;
+      display: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cv-next-card.is-visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
 
     /* Top & Bottom HUD */
@@ -799,6 +820,51 @@
       <canvas id="watchSimCanvas" class="hidden h-full w-full non-blocking"></canvas>
     </div>
 
+    <!-- Sponsor Skip Prompt Card (PV-02 / PV-04 / WOTFI-2021 Merch) -->
+    <aside id="sponsorPromptCard" class="cv-next-card" role="region" aria-live="polite" aria-label="Sponsorluk uyarısı">
+      <div class="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-amber-400/50 bg-[#090b14]/95 p-3.5 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
+        <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/20 font-mono-tv text-sm font-black text-amber-300" aria-hidden="true">⚠</span>
+          <div class="min-w-0">
+            <div id="sponsorPromptBadge" class="font-mono-tv text-[10px] font-bold uppercase tracking-wider text-amber-300">SPONSORLUK</div>
+            <div id="sponsorPromptTitle" class="text-sm font-extrabold text-white">Şu anda sponsorluk var.</div>
+            <div id="sponsorPromptQuestion" class="text-xs text-zinc-300">Sponsoru atlamak ister misiniz?</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+          <button type="button" id="sponsorSkipBtn" class="cv-btn rounded-xl bg-gradient-to-r from-amber-500 to-cyan-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/20 hover:brightness-110">
+            Atla
+          </button>
+          <button type="button" id="sponsorDismissBtn" class="cv-btn rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-zinc-100 hover:bg-white/20">
+            Kapat
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Auto-Next Episode Overlay Card (appears during last 10 seconds) -->
+    <aside id="autoNextCard" class="cv-next-card" role="region" aria-live="polite" aria-label="Sıradaki bölüm">
+      <div class="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-cyan-400/45 bg-[#090b14]/95 p-3.5 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="autoNextBadge" class="rounded-md border border-cyan-400/40 bg-cyan-500/20 px-2 py-0.5 font-mono-tv text-[10px] font-bold uppercase text-cyan-200">SIRADAKİ BÖLÜM</span>
+            <span id="autoNextCountdown" class="font-mono-tv text-xs font-bold text-amber-300">10 sn içinde sıradaki bölüme geçiliyor</span>
+          </div>
+          <div id="autoNextTitle" class="mt-1 truncate text-sm font-extrabold text-white sm:text-base">Bölüm</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+          <button type="button" id="autoNextPlayBtn" class="cv-btn rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 hover:brightness-110">
+            <span class="block text-[10px] font-normal opacity-90" data-i18n="nextCardPlaySub">Hemen başlat</span>
+            <span data-i18n="nextCardPlay">▶ Sıradakini Oynat</span>
+          </button>
+          <button type="button" id="autoNextCancelBtn" class="cv-btn rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-zinc-100 hover:bg-white/20">
+            <span class="block text-[10px] font-normal text-zinc-300" data-i18n="nextCardCancelSub">Otomatik geçişi durdur</span>
+            <span data-i18n="nextCardCancel">✕ İptal / Kal</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
     <footer id="bottomHud" class="cv-bottom-hud">
       <button type="button" id="togglePlayBtn" class="cv-btn shrink-0 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-purple-500/30 hover:brightness-110 sm:text-sm" data-i18n="pauseBtn">Duraklat</button>
 
@@ -902,6 +968,13 @@
           simPaused: 'DURAKLATILDI',
           signalCaught: '● SİNYAL YAKALANDI',
           langToast: 'Dil: Türkçe (TR)',
+          nextCardBadge: 'SIRADAKİ BÖLÜM',
+          nextCardCountdown: '{sec} sn içinde sıradaki bölüme geçiliyor',
+          nextCardPlay: '▶ Sıradakini Oynat',
+          nextCardPlaySub: 'Hemen başlat',
+          nextCardCancel: '✕ İptal / Kal',
+          nextCardCancelSub: 'Otomatik geçişi durdur',
+          nextCardCancelled: 'Otomatik geçiş iptal edildi',
           brandTitle: 'CreativeVision+',
           seriesMeta: {
             puzzlevision: { title: 'Puzzlevision', badge: 'Dizi', desc: 'Puzzlevision yayın serisi (Bölüm 1-4).' },
@@ -985,6 +1058,13 @@
           simPaused: 'PAUSED',
           signalCaught: '● SIGNAL CAUGHT',
           langToast: 'Language: English (EN)',
+          nextCardBadge: 'NEXT EPISODE',
+          nextCardCountdown: 'Next episode in {sec}s',
+          nextCardPlay: '▶ Play Next',
+          nextCardPlaySub: 'Start immediately',
+          nextCardCancel: '✕ Cancel / Stay',
+          nextCardCancelSub: 'Stop auto-advance',
+          nextCardCancelled: 'Auto-advance cancelled',
           brandTitle: 'CreativeVision+',
           seriesMeta: {
             puzzlevision: { title: 'Puzzlevision', badge: 'Series', desc: 'Puzzlevision broadcast series (Episodes 1-4).' },
@@ -1068,6 +1148,13 @@
           simPaused: '已暂停',
           signalCaught: '● 捕获信号',
           langToast: '语言：中文 (ZH)',
+          nextCardBadge: '下一集',
+          nextCardCountdown: '{sec} 秒后进入下一集',
+          nextCardPlay: '▶ 播放下一集',
+          nextCardPlaySub: '立即开始',
+          nextCardCancel: '✕ 取消 / 留在此处',
+          nextCardCancelSub: '停止自动跳转',
+          nextCardCancelled: '已取消自动跳转',
           brandTitle: '创意视界+',
           seriesMeta: {
             puzzlevision: { title: '谜题视界', badge: '剧集', desc: 'Puzzlevision 播映系列（第 1-4 集）。' },
@@ -1151,6 +1238,13 @@
           simPaused: '일시정지됨',
           signalCaught: '● 신호 포착됨',
           langToast: '언어: 한국어 (KO)',
+          nextCardBadge: '다음 에피소드',
+          nextCardCountdown: '{sec}초 후 다음 에피소드로 이동',
+          nextCardPlay: '▶ 다음 재생',
+          nextCardPlaySub: '바로 시작',
+          nextCardCancel: '✕ 취소 / 유지',
+          nextCardCancelSub: '자동 전환 중지',
+          nextCardCancelled: '자동 전환이 취소됨',
           brandTitle: '크리에이티브비전+',
           seriesMeta: {
             puzzlevision: { title: '퍼즐비전', badge: '시리즈', desc: 'Puzzlevision 방송 시리즈 (1-4화).' },
@@ -1234,6 +1328,13 @@
           simPaused: 'ПАУЗА',
           signalCaught: '● СИГНАЛ ПОЙМАН',
           langToast: 'Язык: Русский (RU)',
+          nextCardBadge: 'СЛЕДУЮЩИЙ ЭПИЗОД',
+          nextCardCountdown: 'Следующий эпизод через {sec} с',
+          nextCardPlay: '▶ Смотреть далее',
+          nextCardPlaySub: 'Запустить сразу',
+          nextCardCancel: '✕ Отмена / Остаться',
+          nextCardCancelSub: 'Остановить автопереход',
+          nextCardCancelled: 'Автопереход отменён',
           brandTitle: 'КреативВижн+',
           seriesMeta: {
             puzzlevision: { title: 'ПазлВижн', badge: 'Сериал', desc: 'Серия выпусков Puzzlevision (1–4).' },
@@ -1317,6 +1418,13 @@
           simPaused: 'PAUSIERT',
           signalCaught: '● SIGNAL EMPFANGEN',
           langToast: 'Sprache: Deutsch (DE)',
+          nextCardBadge: 'NÄCHSTE FOLGE',
+          nextCardCountdown: 'Nächste Folge in {sec} Sek.',
+          nextCardPlay: '▶ Nächste abspielen',
+          nextCardPlaySub: 'Sofort starten',
+          nextCardCancel: '✕ Abbrechen / Bleiben',
+          nextCardCancelSub: 'Auto-Wechsel stoppen',
+          nextCardCancelled: 'Auto-Wechsel abgebrochen',
           brandTitle: 'CreativeVision+',
           seriesMeta: {
             puzzlevision: { title: 'Puzzlevision', badge: 'Serie', desc: 'Puzzlevision-Sendereihe (Folge 1–4).' },
@@ -1434,6 +1542,17 @@
       let introLoadToken = 0;
       let stickyFullscreen = false;
       let fullscreenReenterTimer = null;
+      let autoNextCancelledForEpId = null;
+      let autoNextTargetEp = null;
+      let autoNextCountdownTimer = null;
+      let autoNextRemainingSec = 10;
+      let autoNextTriggering = false;
+      const SPONSOR_SKIP_TARGETS = {
+        'pv-2': { seconds: 90, kind: 'sponsor' },
+        'pv-4': { seconds: 33, kind: 'sponsor' },
+        'wotfi-2': { seconds: 56, kind: 'merch' }
+      };
+      let sponsorPromptDismissedEpId = null;
       const thumbCache = new Map();
       const THUMB_QUALITIES = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault', 'default'];
 
@@ -1462,6 +1581,204 @@
 
       function getSeriesById(id) {
         return SERIES.find(s => s.id === id) || SERIES[0];
+      }
+
+      function getNextEpisode(ep) {
+        if (!ep) return null;
+        const sameSeason = EPISODES.filter(e => e.seriesId === ep.seriesId && (e.season || 1) === (ep.season || 1));
+        const idx = sameSeason.findIndex(e => e.id === ep.id);
+        if (idx >= 0 && idx + 1 < sameSeason.length) return sameSeason[idx + 1];
+        const sameSeries = EPISODES.filter(e => e.seriesId === ep.seriesId);
+        const sIdx = sameSeries.findIndex(e => e.id === ep.id);
+        if (sIdx >= 0 && sIdx + 1 < sameSeries.length) return sameSeries[sIdx + 1];
+        return null;
+      }
+
+      function clearAutoNextCountdown() {
+        if (autoNextCountdownTimer) {
+          clearInterval(autoNextCountdownTimer);
+          autoNextCountdownTimer = null;
+        }
+      }
+
+      function hideAutoNextCard(resetTarget = false) {
+        clearAutoNextCountdown();
+        const card = document.getElementById('autoNextCard');
+        if (card) card.classList.remove('is-visible');
+        if (resetTarget) {
+          autoNextTargetEp = null;
+          autoNextRemainingSec = 10;
+        }
+      }
+
+      function syncAutoNextCardLabels() {
+        const badge = document.getElementById('autoNextBadge');
+        const countdown = document.getElementById('autoNextCountdown');
+        const titleEl = document.getElementById('autoNextTitle');
+
+        if (badge) badge.textContent = t('nextCardBadge');
+        if (countdown) {
+          countdown.textContent = t('nextCardCountdown', { sec: Math.max(0, autoNextRemainingSec) });
+        }
+        if (titleEl) {
+          const target = autoNextTargetEp || getNextEpisode(currentWatchEpisode);
+          if (target) {
+            const epText = getEpisodeText(target);
+            titleEl.textContent = `${target.code} — ${epText.title}`;
+          }
+        }
+      }
+
+      function hideSponsorPrompt() {
+        const card = document.getElementById('sponsorPromptCard');
+        if (card) card.classList.remove('is-visible');
+      }
+
+      function getSponsorSkipConfig(ep) {
+        if (!ep) return null;
+        const cfg = SPONSOR_SKIP_TARGETS[ep.id];
+        if (!cfg) return null;
+        if (typeof cfg === 'number') return { seconds: cfg, kind: 'sponsor' };
+        return cfg;
+      }
+
+      function showSponsorPromptIfNeeded(ep) {
+        hideSponsorPrompt();
+        const cfg = getSponsorSkipConfig(ep);
+        if (!ep || !cfg) return;
+        if (sponsorPromptDismissedEpId === ep.id) return;
+
+        const badge = document.getElementById('sponsorPromptBadge');
+        const title = document.getElementById('sponsorPromptTitle');
+        const question = document.getElementById('sponsorPromptQuestion');
+        const card = document.getElementById('sponsorPromptCard');
+
+        if (cfg.kind === 'merch') {
+          if (badge) badge.textContent = 'ÜRÜN TANITIMI';
+          if (title) title.textContent = 'Şu anda merch duyurusu var.';
+          if (question) question.textContent = 'Buraya geçilsin mi?';
+        } else {
+          if (badge) badge.textContent = 'SPONSORLUK';
+          if (title) title.textContent = 'Şu anda sponsorluk var.';
+          if (question) question.textContent = 'Sponsoru atlamak ister misiniz?';
+        }
+
+        if (card) card.classList.add('is-visible');
+      }
+
+      function skipSponsorSegmentForEpisode(ep) {
+        if (!ep) return;
+        const cfg = getSponsorSkipConfig(ep);
+        const targetSec = cfg ? cfg.seconds : null;
+        if (!Number.isFinite(targetSec) || targetSec <= 0) return;
+        sponsorPromptDismissedEpId = ep.id;
+        hideSponsorPrompt();
+        try {
+          if (window.cvYtPlayer && typeof window.cvYtPlayer.seekTo === 'function') {
+            window.cvYtPlayer.seekTo(targetSec, true);
+          }
+        } catch (_) {}
+        sendYtCommand('seekTo', [targetSec, true]);
+        lastKnownYtTime = targetSec;
+        const bar = document.getElementById('seekBar');
+        if (bar && lastKnownYtDuration > 0) {
+          bar.value = String(Math.min(100, Math.max(0, (targetSec / lastKnownYtDuration) * 100)));
+        }
+        showSeekBadge(targetSec);
+        const label = cfg && cfg.kind === 'merch' ? 'Merch duyurusu atlandı' : 'Sponsor atlandı';
+        showToast(`${label} (${formatTime(targetSec)})`);
+      }
+
+      function skipSponsorSegmentForEpisode(ep) {
+        if (!ep) return;
+        const targetSec = SPONSOR_SKIP_TARGETS[ep.id];
+        if (!Number.isFinite(targetSec) || targetSec <= 0) return;
+        sponsorPromptDismissedEpId = ep.id;
+        hideSponsorPrompt();
+        try {
+          if (window.cvYtPlayer && typeof window.cvYtPlayer.seekTo === 'function') {
+            window.cvYtPlayer.seekTo(targetSec, true);
+          }
+        } catch (_) {}
+        sendYtCommand('seekTo', [targetSec, true]);
+        lastKnownYtTime = targetSec;
+        const bar = document.getElementById('seekBar');
+        if (bar && lastKnownYtDuration > 0) {
+          bar.value = String(Math.min(100, Math.max(0, (targetSec / lastKnownYtDuration) * 100)));
+        }
+        showSeekBadge(targetSec);
+        showToast(`Sponsor atlandı (${formatTime(targetSec)})`);
+      }
+
+      function advanceToNextEpisode(nextEp) {
+        if (!nextEp || autoNextTriggering) return;
+        autoNextTriggering = true;
+        hideAutoNextCard(true);
+        destroyYtPlayer();
+        stopWatchSimulation();
+        currentWatchEpisode = null;
+        isTransitioningToWatch = false;
+        openWatch(nextEp);
+        setTimeout(() => { autoNextTriggering = false; }, 600);
+      }
+
+      function startAutoNextCountdown(nextEp, initialSeconds = 10) {
+        if (!nextEp || !currentWatchEpisode) return;
+        if (autoNextCancelledForEpId === currentWatchEpisode.id) return;
+
+        autoNextTargetEp = nextEp;
+        autoNextRemainingSec = Math.max(1, Math.min(10, Math.ceil(initialSeconds)));
+        syncAutoNextCardLabels();
+
+        const card = document.getElementById('autoNextCard');
+        if (card) card.classList.add('is-visible');
+
+        if (autoNextCountdownTimer) return;
+        autoNextCountdownTimer = setInterval(() => {
+          const shell = document.getElementById('watchShell');
+          if (!shell || !shell.classList.contains('is-open') || !currentWatchEpisode || !autoNextTargetEp) {
+            hideAutoNextCard(true);
+            return;
+          }
+          autoNextRemainingSec -= 1;
+          syncAutoNextCardLabels();
+          if (autoNextRemainingSec <= 0) {
+            const target = autoNextTargetEp;
+            advanceToNextEpisode(target);
+          }
+        }, 1000);
+      }
+
+      function evaluateAutoNextFromProgress(cur, dur) {
+        const shell = document.getElementById('watchShell');
+        if (!shell || !shell.classList.contains('is-open') || !currentWatchEpisode) return;
+        if (autoNextCancelledForEpId === currentWatchEpisode.id) {
+          hideAutoNextCard(false);
+          return;
+        }
+        const nextEp = getNextEpisode(currentWatchEpisode);
+        if (!nextEp) {
+          hideAutoNextCard(true);
+          return;
+        }
+        if (Number.isFinite(dur) && dur > 15 && Number.isFinite(cur) && cur >= 0) {
+          const remaining = dur - cur;
+          if (remaining <= 10 && remaining > 0) {
+            startAutoNextCountdown(nextEp, remaining);
+            return;
+          }
+        }
+        if (!autoNextCountdownTimer) {
+          hideAutoNextCard(false);
+        }
+      }
+
+      function cancelAutoNextForCurrentEpisode() {
+        if (currentWatchEpisode) {
+          autoNextCancelledForEpId = currentWatchEpisode.id;
+        }
+        hideAutoNextCard(true);
+        showToast(t('nextCardCancelled'));
       }
 
       function isMovieLikeSeries(seriesId) {
@@ -2114,6 +2431,9 @@
       function openWatch(ep) {
         if (!ep || isTransitioningToWatch) return;
         closeSettingsPopover();
+        hideAutoNextCard(true);
+        hideSponsorPrompt();
+        autoNextCancelledForEpId = null;
         isTransitioningToWatch = true;
         if (watchTransitionTimer) { clearTimeout(watchTransitionTimer); watchTransitionTimer = null; }
 
@@ -2144,6 +2464,7 @@
             destroyYtPlayer();
             startWatchSimulation(ep);
           }
+          showSponsorPromptIfNeeded(ep);
         };
 
         if (overlay && overlay.classList.contains('is-open')) {
@@ -2453,7 +2774,20 @@
                     if (playBtn) playBtn.textContent = t('pauseBtn');
                   } else if (ev.data === window.YT.PlayerState.PAUSED) {
                     lastKnownYtState = 2;
+                    clearAutoNextCountdown();
                     if (playBtn) playBtn.textContent = t('playBtn');
+                  } else if (ev.data === window.YT.PlayerState.ENDED) {
+                    lastKnownYtState = 0;
+                    const nextEp = getNextEpisode(currentWatchEpisode);
+                    if (nextEp && autoNextCancelledForEpId !== (currentWatchEpisode && currentWatchEpisode.id)) {
+                      if (autoNextCountdownTimer) {
+                        advanceToNextEpisode(nextEp);
+                      } else {
+                        startAutoNextCountdown(nextEp, 5);
+                      }
+                    } else {
+                      hideAutoNextCard(true);
+                    }
                   }
                 },
                 onError: () => {
@@ -2613,6 +2947,9 @@
 
       function closeWatchToIntro() {
         clearHudTimer();
+        hideAutoNextCard(true);
+        hideSponsorPrompt();
+        autoNextCancelledForEpId = null;
         destroyYtPlayer();
         stopWatchSimulation();
         const shell = document.getElementById('watchShell');
@@ -2764,6 +3101,8 @@
           const wTitle = document.getElementById('watchEpisodeTitle');
           if (wTitle) wTitle.textContent = `${currentWatchEpisode.code} — ${epText.title}`;
         }
+
+        syncAutoNextCardLabels();
 
         if (notify) showToast(t('langToast'));
       }
@@ -2996,6 +3335,40 @@
           });
         }
 
+        const autoNextPlayBtn = document.getElementById('autoNextPlayBtn');
+        if (autoNextPlayBtn) {
+          autoNextPlayBtn.addEventListener('click', () => {
+            playXmbSound('launch');
+            const target = autoNextTargetEp || getNextEpisode(currentWatchEpisode);
+            if (target) advanceToNextEpisode(target);
+          });
+        }
+
+        const autoNextCancelBtn = document.getElementById('autoNextCancelBtn');
+        if (autoNextCancelBtn) {
+          autoNextCancelBtn.addEventListener('click', () => {
+            playXmbSound('back');
+            cancelAutoNextForCurrentEpisode();
+          });
+        }
+
+        const sponsorSkipBtn = document.getElementById('sponsorSkipBtn');
+        if (sponsorSkipBtn) {
+          sponsorSkipBtn.addEventListener('click', () => {
+            playXmbSound('select');
+            if (currentWatchEpisode) skipSponsorSegmentForEpisode(currentWatchEpisode);
+          });
+        }
+
+        const sponsorDismissBtn = document.getElementById('sponsorDismissBtn');
+        if (sponsorDismissBtn) {
+          sponsorDismissBtn.addEventListener('click', () => {
+            playXmbSound('back');
+            if (currentWatchEpisode) sponsorPromptDismissedEpId = currentWatchEpisode.id;
+            hideSponsorPrompt();
+          });
+        }
+
         if (timelineTimer) clearInterval(timelineTimer);
         timelineTimer = setInterval(() => {
           const shell = document.getElementById('watchShell');
@@ -3008,6 +3381,7 @@
           if (isSim) {
             if (bar && document.activeElement !== bar) bar.value = String((watchSimTime / WATCH_SIM_DURATION) * 100);
             if (readout) readout.textContent = `${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)}`;
+            evaluateAutoNextFromProgress(watchSimTime, WATCH_SIM_DURATION);
             return;
           }
 
@@ -3029,6 +3403,7 @@
             bar.value = String(Math.min(100, Math.max(0, (cur / dur) * 100)));
           }
           if (readout) readout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+          evaluateAutoNextFromProgress(cur, dur);
         }, 500);
       }
 
