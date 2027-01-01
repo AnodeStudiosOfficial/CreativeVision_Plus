@@ -1,0 +1,1988 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreativeVision+ by Anode Studios</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #06070c;
+      --bg-card: #0e1019;
+      --bg-elevated: #151827;
+      --accent-cyan: #22d3ee;
+      --accent-purple: #9b5cff;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deep);
+      color: #f4f4ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-mono-tv { font-family: 'JetBrains Mono', monospace; }
+
+    /* Non-blocking Global CRT Scanline & Vignette */
+    .global-crt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none !important;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.2) 0px,
+          rgba(0, 0, 0, 0.2) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.65) 100%);
+      opacity: 0.68;
+      transition: opacity 0.25s ease;
+    }
+
+    body.crt-off .global-crt-overlay,
+    body.crt-off .tv-scanlines { opacity: 0 !important; }
+
+    /* Hero Glitch Title */
+    .glitch-title {
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(155, 92, 255, 0.48), 0 0 36px rgba(34, 211, 238, 0.24);
+      letter-spacing: -0.03em;
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none !important;
+      overflow: hidden;
+    }
+
+    .glitch-title::before {
+      left: 2px;
+      text-shadow: -2px 0 var(--accent-cyan);
+      clip-path: polygon(0 12%, 100% 12%, 100% 34%, 0 34%);
+      animation: glitch-anim-1 3.6s infinite linear alternate-reverse;
+    }
+
+    .glitch-title::after {
+      left: -2px;
+      text-shadow: 2px 0 var(--accent-purple);
+      clip-path: polygon(0 62%, 100% 62%, 100% 82%, 0 82%);
+      animation: glitch-anim-2 2.9s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 88%, 100% { transform: translate(0); opacity: 0; }
+      90% { transform: translate(-3px, 1px); opacity: 0.85; }
+      93% { transform: translate(3px, -1px); opacity: 0.8; }
+      96% { transform: translate(-1px, 0); opacity: 0.6; }
+    }
+
+    @keyframes glitch-anim-2 {
+      0%, 84%, 100% { transform: translate(0); opacity: 0; }
+      86% { transform: translate(3px, -2px); opacity: 0.85; }
+      89% { transform: translate(-3px, 1px); opacity: 0.75; }
+      92% { transform: translate(1px, 1px); opacity: 0.5; }
+    }
+
+    .brand-glitch {
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    /* 4:3 CRT Preview Monitor */
+    .crt-shell {
+      position: relative;
+      background: linear-gradient(145deg, #1b1d2e 0%, #0b0c14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 42px rgba(155, 92, 255, 0.16);
+    }
+
+    .tv-screen-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #04050a;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 2px solid rgba(34, 211, 238, 0.28);
+      box-shadow: inset 0 0 32px rgba(34, 211, 238, 0.12);
+    }
+
+    .tv-scanlines,
+    .tv-glass-glare,
+    .tv-static-flash,
+    .non-blocking { pointer-events: none !important; }
+
+    .tv-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 2px, transparent 2px, transparent 4px);
+    }
+
+    .tv-glass-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%, transparent 100%);
+    }
+
+    .tv-static-flash {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0px, rgba(0, 0, 0, 0.26) 2px, rgba(34, 211, 238, 0.18) 4px);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .tv-static-flash.active { opacity: 1; }
+
+    /* Interactive Buttons & Ripples */
+    button, [data-action] { pointer-events: auto; cursor: pointer; }
+
+    .cv-btn {
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cv-btn:active { transform: scale(0.95) translateY(1px); filter: brightness(1.16); }
+    .cv-btn:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+
+    .cv-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.5) 0%, rgba(155, 92, 255, 0.3) 50%, transparent 75%);
+      transform: scale(0);
+      opacity: 0.9;
+      pointer-events: none !important;
+      z-index: 2;
+      animation: cv-ripple-anim 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cv-ripple-anim {
+      0% { transform: scale(0); opacity: 0.9; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    /* Interactive Catalog Cards */
+    .series-card,
+    .season-card,
+    .episode-card {
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(160deg, rgba(21, 24, 39, 0.96), rgba(11, 12, 20, 0.96));
+      border: 1px solid var(--border-subtle);
+      will-change: transform, box-shadow;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .series-card.active {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5), 0 12px 32px rgba(34, 211, 238, 0.16);
+    }
+
+    .series-card:hover,
+    .series-card:focus-visible,
+    .season-card:hover,
+    .season-card:focus-visible,
+    .episode-card:hover,
+    .episode-card:focus-visible {
+      transform: translateY(-6px) scale(1.045);
+      z-index: 15;
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.9), 0 0 24px rgba(34, 211, 238, 0.45), 0 18px 36px rgba(0, 0, 0, 0.68);
+    }
+
+    .deck-launch {
+      transform: translateY(-2px) scale(0.94) !important;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 1), 0 0 32px rgba(34, 211, 238, 0.85) !important;
+    }
+
+    /* Intro Overlay */
+    .intro-overlay {
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .intro-overlay.is-open { display: flex; opacity: 1; pointer-events: auto; }
+
+    .intro-bg-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none !important;
+      z-index: 0;
+    }
+
+    .intro-bg-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, filter 0.45s ease;
+      pointer-events: none !important;
+    }
+
+    .intro-overlay.is-open .intro-bg-media.is-visible { transform: scale(1); opacity: 1; }
+
+    .intro-content {
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+    }
+
+    .intro-scrim { transition: opacity 0.45s ease; }
+
+    .intro-overlay.is-preparing .intro-content {
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .intro-overlay.is-preparing .intro-scrim { opacity: 0.22; }
+
+    .intro-prep-badge {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: rgba(6, 7, 12, 0.88);
+      backdrop-filter: blur(12px);
+      color: #eef6ff;
+      font: 700 13px/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none !important;
+      transform: translate(-50%, -44%) scale(0.94);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 211, 238, 0.28);
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-overlay.is-preparing .intro-prep-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .intro-prep-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #22d3ee;
+      box-shadow: 0 0 12px #22d3ee;
+      animation: prep-pulse 0.85s ease-in-out infinite alternate;
+    }
+
+    @keyframes prep-pulse {
+      0% { transform: scale(0.75); opacity: 0.55; }
+      100% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Watch Mode (#watchShell) */
+    .cv-watch-shell {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #06070c;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(1.04);
+      will-change: opacity, transform;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cv-watch-shell.is-open { display: block; }
+    .cv-watch-shell.is-entered { opacity: 1; transform: scale(1); }
+
+    .cv-watch-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+    }
+
+    #ytPlayerHost,
+    #ytPlayerHost iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .cv-yt-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: transparent;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    .cv-top-hud,
+    .cv-bottom-hud {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    .cv-top-hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: clamp(0.75rem, 2.2vw, 1.5rem) clamp(0.75rem, 3vw, 2rem);
+      background: linear-gradient(180deg, rgba(6, 7, 12, 0.92) 0%, rgba(6, 7, 12, 0.52) 65%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .cv-top-hud-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      flex: 1 1 auto;
+      pointer-events: auto;
+    }
+
+    .cv-bottom-hud {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(0.45rem, 1.4vw, 0.85rem);
+      padding: clamp(0.75rem, 2.2vw, 1.5rem) clamp(0.75rem, 3vw, 2rem);
+      background: linear-gradient(0deg, rgba(6, 7, 12, 0.94) 0%, rgba(6, 7, 12, 0.56) 65%, transparent 100%);
+      pointer-events: auto;
+    }
+
+    .cv-watch-shell:not(.is-entered) .cv-top-hud,
+    .cv-watch-shell.is-hud-hidden .cv-top-hud {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+
+    .cv-watch-shell:not(.is-entered) .cv-bottom-hud,
+    .cv-watch-shell.is-hud-hidden .cv-bottom-hud {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+
+    .cv-watch-shell.is-hud-hidden { cursor: none; }
+
+    .cv-seek-toast {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 48;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(6, 7, 12, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #eef6ff;
+      font: 700 14px/1.2 'JetBrains Mono', monospace;
+      pointer-events: none !important;
+      opacity: 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.16s ease;
+    }
+
+    /* Per-session 5-click Easter Egg Overlay */
+    .cv-easter-egg {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: clamp(1.25rem, 4.5vh, 3rem);
+      z-index: 65;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 1.25rem;
+      pointer-events: none !important;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .cv-easter-egg.is-entering {
+      visibility: visible;
+      pointer-events: none !important;
+      animation: cv-egg-glitch-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cv-easter-egg.is-visible {
+      visibility: visible;
+      opacity: 1;
+      animation: cv-egg-idle-jitter 2.1s steps(2, end) infinite;
+    }
+
+    .cv-easter-egg.is-leaving {
+      visibility: visible;
+      animation: cv-egg-glitch-out 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cv-easter-egg-box {
+      position: relative;
+      max-width: min(92vw, 48rem);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: linear-gradient(155deg, rgba(16, 18, 34, 0.96), rgba(7, 8, 15, 0.96));
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(155, 92, 255, 0.38),
+        inset 0 0 24px rgba(34, 211, 238, 0.14);
+    }
+
+    @keyframes cv-egg-glitch-in {
+      0% { opacity: 0; transform: scale(1.14) skewX(-16deg); filter: hue-rotate(90deg) blur(4px); }
+      18% { opacity: 0.95; transform: translate(-12px, 5px) scale(1.04) skewX(18deg); filter: hue-rotate(-60deg); }
+      38% { opacity: 0.55; transform: translate(14px, -6px) scale(0.98) skewX(-12deg); }
+      62% { opacity: 1; transform: translate(-6px, 2px) scale(1.02) skewX(7deg); filter: blur(0); }
+      82% { opacity: 0.88; transform: translate(4px, -2px) scale(0.99) skewX(-4deg); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) skewX(0deg); filter: none; }
+    }
+
+    @keyframes cv-egg-idle-jitter {
+      0%, 92%, 100% { transform: translate(0, 0) skewX(0deg); }
+      94% { transform: translate(-3px, 1px) skewX(3deg); }
+      96% { transform: translate(4px, -1px) skewX(-4deg); }
+      98% { transform: translate(-2px, 0) skewX(2deg); }
+    }
+
+    @keyframes cv-egg-glitch-out {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) skewX(0deg); filter: none; }
+      22% { opacity: 0.92; transform: translate(10px, -4px) scale(1.03) skewX(14deg); filter: hue-rotate(70deg); }
+      48% { opacity: 0.65; transform: translate(-16px, 6px) scale(0.96) skewX(-20deg); filter: blur(2px); }
+      76% { opacity: 0.3; transform: translate(8px, -8px) scale(1.08) skewX(24deg); filter: blur(5px); }
+      100% { opacity: 0; transform: translate(0, 0) scale(0.88) skewX(0deg); filter: blur(8px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Non-blocking CRT Overlay -->
+  <div class="global-crt-overlay" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-30 border-b border-white/10 bg-[#06070c]/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <button type="button" id="brandLogoBtn" data-action="clear-series" class="cv-btn flex items-center rounded-xl px-2 py-1 text-left hover:bg-white/5">
+        <span data-text="CreativeVision+" class="glitch-title brand-glitch">CreativeVision<span class="text-cyan-400">+</span></span>
+      </button>
+
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Dizi Navigasyonu">
+        <button type="button" data-action="clear-series" data-series="all" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/70 sm:text-sm">Diziler</button>
+        <button type="button" data-action="select-series" data-series="puzzlevision" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-purple-400/70 sm:text-sm">Puzzlevision</button>
+        <button type="button" data-action="select-series" data-series="cav" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-400/70 sm:text-sm">Calling All Villains</button>
+        <button type="button" data-action="select-series" data-series="wotfi" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-rose-400/70 sm:text-sm">WOTFI</button>
+        <button type="button" data-action="select-series" data-series="movies" class="cv-btn nav-series-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-emerald-400/70 sm:text-sm">Filmler</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="crtToggleBtn" data-action="toggle-crt" class="cv-btn rounded-full border border-cyan-400/45 bg-cyan-500/15 px-3 py-1.5 font-mono-tv text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25">CRT: Açık</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Catalog -->
+  <main class="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-8 sm:px-6 sm:pt-24 lg:pt-28 lg:pb-12">
+    <section class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <h1 id="heroTitle" data-text="CreativeVision+" class="glitch-title block text-5xl font-black leading-[1.06] sm:text-6xl xl:text-7xl">CreativeVision+</h1>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+          Retro 4:3 CRT deneyimiyle Puzzlevision evreni, özel film serileri ve sinema yayınları tek ekranda.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <button type="button" data-action="open-catalog" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-purple-600/30 hover:brightness-110">Dizileri Keşfet</button>
+          <span class="inline-flex items-center rounded-2xl border border-white/15 bg-white/10 px-4 py-3 font-mono-tv text-xs font-semibold text-cyan-200">Anode Studios Yayın Merkezi</span>
+        </div>
+      </div>
+
+      <!-- 4:3 CRT Monitor -->
+      <div class="lg:col-span-5">
+        <div class="crt-shell rounded-3xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-mono-tv text-xs font-bold text-emerald-300">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+              <span>YAYINDA • ÖNİZLEME</span>
+            </div>
+            <span id="tvChannelBadge" class="rounded-md border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 font-mono-tv text-[11px] font-bold text-cyan-200">CV+</span>
+          </div>
+
+          <div class="tv-screen-wrap">
+            <canvas id="tvCanvas" class="h-full w-full"></canvas>
+            <img id="tvThumbPreview" alt="Yayın önizleme karesi" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" />
+            <div class="tv-scanlines"></div>
+            <div class="tv-glass-glare"></div>
+            <div id="tvStaticFlash" class="tv-static-flash"></div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div id="tvPreviewTitle" class="truncate text-sm font-extrabold text-white">Yayın Önizleme</div>
+              <div id="tvPreviewMeta" class="truncate font-mono-tv text-[11px] text-zinc-400">5 sn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Hierarchy -->
+    <section id="catalogSection" class="mt-8 sm:mt-10">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Katalog</h2>
+        </div>
+        <button type="button" id="backToAllSeriesBtn" data-action="clear-series" class="cv-btn hidden rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/60 hover:bg-white/15">← Dizilere Dön</button>
+      </div>
+
+      <div id="seriesGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5"></div>
+
+      <div id="episodePanel" class="mt-8 hidden rounded-3xl border border-white/15 bg-[#0b0d16]/95 p-5 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-3">
+            <span id="activeSeriesAccent" class="h-8 w-1.5 rounded-full bg-purple-500"></span>
+            <div>
+              <h3 id="activeSeriesHeading" class="text-lg font-extrabold text-white sm:text-xl">Dizi</h3>
+              <p id="activeSeriesSub" class="font-mono-tv text-xs text-zinc-400">Sezonlar</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="panelBackBtn" data-action="clear-series" class="cv-btn rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20">← Dizilere Dön</button>
+            <button type="button" data-action="clear-series" class="cv-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white">Kapat ✕</button>
+          </div>
+        </div>
+
+        <div id="seasonGrid" class="grid gap-4 sm:grid-cols-2"></div>
+        <div id="episodeGrid" class="hidden grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Intro Overlay -->
+  <div id="introView" class="intro-overlay fixed inset-0 z-50 items-end justify-start bg-[#06070c]" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-bg-layer" aria-hidden="true">
+      <canvas id="introBgCanvas" class="intro-bg-media is-visible"></canvas>
+      <img id="introBgImg" alt="" class="intro-bg-media" />
+      <div class="intro-scrim absolute inset-0 bg-gradient-to-t from-[#06070c] via-[#06070c]/55 to-[#06070c]/20 non-blocking"></div>
+      <div class="intro-scrim absolute inset-0 bg-gradient-to-r from-[#06070c]/95 via-[#06070c]/60 to-transparent non-blocking"></div>
+    </div>
+
+    <div id="introPrepBadge" class="intro-prep-badge" aria-hidden="true">
+      <span class="intro-prep-dot"></span>
+      <span>Hazırlanıyor</span>
+    </div>
+
+    <div class="intro-content relative z-10 w-full max-w-2xl px-6 pb-10 pt-20 sm:px-10 sm:pb-14 lg:px-16">
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <span id="introSeriesBadge" class="rounded-lg border border-cyan-400/40 bg-cyan-500/20 px-2.5 py-1 font-mono-tv text-xs font-bold text-cyan-200 backdrop-blur-sm">Dizi</span>
+        <span id="introEpBadge" class="rounded-lg border border-purple-400/45 bg-purple-600/35 px-2.5 py-1 font-mono-tv text-xs font-semibold text-purple-100 backdrop-blur-sm">Bölüm</span>
+      </div>
+      <h2 id="introTitle" class="text-3xl font-black tracking-tight text-white drop-shadow-lg sm:text-5xl">Bölüm Başlığı</h2>
+      <p id="introDesc" class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">Bölüm açıklaması.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <button type="button" data-action="watch-intro-episode" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/30 hover:brightness-110">▶ İzle</button>
+        <button type="button" data-action="close-intro" class="cv-btn rounded-2xl border border-white/25 bg-black/60 px-7 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20">← Bölümlere Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watch Mode (#watchShell) -->
+  <div id="watchShell" class="cv-watch-shell" role="dialog" aria-modal="true" aria-labelledby="watchEpisodeTitle">
+    <header class="cv-top-hud">
+      <div class="cv-top-hud-left">
+        <button type="button" id="backToIntroBtn" class="cv-btn shrink-0 rounded-xl border border-white/25 bg-black/75 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md hover:border-cyan-400/70 hover:bg-white/20 sm:text-sm">← Ara Menü</button>
+        <span id="watchEpisodeTitle" class="truncate rounded-xl border border-white/15 bg-black/65 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md sm:text-sm">Bölüm</span>
+      </div>
+    </header>
+
+    <div id="watchStage" class="cv-watch-stage">
+      <div id="ytPlayerHost"></div>
+      <div id="ytShield" class="cv-yt-shield" aria-hidden="true"></div>
+      <canvas id="watchSimCanvas" class="hidden h-full w-full non-blocking"></canvas>
+    </div>
+
+    <footer id="bottomHud" class="cv-bottom-hud">
+      <button type="button" id="togglePlayBtn" class="cv-btn shrink-0 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-purple-500/30 hover:brightness-110 sm:text-sm">Duraklat</button>
+
+      <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Zaman çubuğu" class="h-2 min-w-[100px] flex-1 cursor-pointer accent-cyan-400" />
+      <span id="timeReadout" class="shrink-0 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1.5 font-mono-tv text-[11px] font-semibold text-cyan-200 sm:text-xs">00:00 / 00:00</span>
+
+      <div class="flex shrink-0 items-center gap-2 rounded-xl border border-white/25 bg-black/75 px-2.5 py-1.5 backdrop-blur-md">
+        <button type="button" id="toggleMuteBtn" class="cv-btn rounded-md px-1.5 py-0.5 font-mono-tv text-xs font-bold text-cyan-300 hover:bg-white/10" aria-label="Sesi aç/kapat" title="Sesi aç/kapat (M)">🔊</button>
+        <input type="range" id="volumeBar" min="0" max="100" value="100" step="1" aria-label="Ses seviyesi" class="h-1.5 w-16 cursor-pointer accent-cyan-400 sm:w-24" />
+      </div>
+
+      <button type="button" id="fullscreenBtn" class="cv-btn shrink-0 rounded-xl border border-white/25 bg-black/75 px-3 py-2 font-mono-tv text-xs font-bold text-white backdrop-blur-md hover:border-cyan-400/70 hover:bg-white/20" aria-label="Tam ekran">⛶</button>
+    </footer>
+
+    <div id="cvSeekToast" class="cv-seek-toast" aria-hidden="true"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 translate-y-4 rounded-full border border-cyan-400/35 bg-[#10101c]/95 px-4 py-2 font-mono-tv text-xs font-semibold text-cyan-200 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <!-- Per-session 5-click Easter Egg Banner -->
+  <div id="cvEasterEgg" class="cv-easter-egg" aria-hidden="true">
+    <div class="cv-easter-egg-box">
+      <div class="mb-2 font-mono-tv text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-300">● SİNYAL YAKALANDI</div>
+      <div data-text="My head, my rules, smile, you're on the air" class="glitch-title text-xl font-black sm:text-3xl">
+        My head, my rules, smile, you're on the air
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const HUD_IDLE_MS = 3200;
+      const SEEK_STEP_SECONDS = 10;
+      const WATCH_SIM_DURATION = 180;
+      const EASTER_EGG_CLICKS_REQUIRED = 5;
+      const EASTER_EGG_HOLD_MS = 2600;
+
+      const SERIES = [
+        {
+          id: 'puzzlevision',
+          title: 'Puzzlevision',
+          badge: 'Dizi',
+          badgeClass: 'border-purple-400/45 bg-purple-500/20 text-purple-200',
+          accent: '#9b5cff',
+          desc: 'Puzzlevision yayın serisi.'
+        },
+        {
+          id: 'cav',
+          title: 'Calling All Villains',
+          badge: 'Dizi',
+          badgeClass: 'border-amber-400/45 bg-amber-500/20 text-amber-200',
+          accent: '#f59e0b',
+          desc: 'Mr. Puzzles ve kötü karakterlerin özel yayını.'
+        },
+        {
+          id: 'wotfi',
+          title: 'SMG4: War of the Fat Italians (WOTFI)',
+          badge: 'Film Serisi',
+          badgeClass: 'border-rose-400/45 bg-rose-500/20 text-rose-200',
+          accent: '#f43f5e',
+          desc: 'War of the Fat Italians yayın serisi.'
+        },
+        {
+          id: 'movies',
+          title: 'Filmler',
+          badge: 'Film',
+          badgeClass: 'border-emerald-400/45 bg-emerald-500/20 text-emerald-200',
+          accent: '#10b981',
+          desc: 'Özel uzun metraj yayınlar ve sinema filmleri.'
+        }
+      ];
+
+      const EPISODES = [
+        { id: 'pv-1', seriesId: 'puzzlevision', season: 1, code: 'PV-01', title: 'Puzzlevision — Bölüm 1', ytId: '9HQ1bICw6tc', description: 'Puzzlevision yayını — 1. bölüm.' },
+        { id: 'pv-2', seriesId: 'puzzlevision', season: 1, code: 'PV-02', title: 'Puzzlevision — Bölüm 2', ytId: 'lT64EZAt9LE', description: 'Puzzlevision yayını — 2. bölüm.' },
+        { id: 'pv-3', seriesId: 'puzzlevision', season: 1, code: 'PV-03', title: 'Puzzlevision — Bölüm 3', ytId: '7o7onT77z_k', description: 'Puzzlevision yayını — 3. bölüm.' },
+        { id: 'pv-4', seriesId: 'puzzlevision', season: 1, code: 'PV-04', title: 'Puzzlevision — Bölüm 4', ytId: 'aqmsv9YIdgM', description: 'Puzzlevision yayını — 4. bölüm.' },
+        { id: 'cav-1', seriesId: 'cav', season: 1, code: 'CAV-01', title: 'Calling All Villains — Bölüm 1', ytId: '3AFJtcP2cp0', description: 'Mr. Puzzles’ın kötü karakterlerin lideri olmak için yarıştığı özel yayın.' },
+        { id: 'wotfi-1', seriesId: 'wotfi', season: 1, code: 'WOTFI-01', title: 'WOTFI 2020', ytId: 'oJfP5ozxVL8', description: 'War of the Fat Italians 2020 yayını.' },
+        { id: 'wotfi-2', seriesId: 'wotfi', season: 1, code: 'WOTFI-02', title: 'WOTFI 2021', ytId: 'vEWR3NtcneY', description: 'War of the Fat Italians 2021 yayını.' },
+        { id: 'wotfi-3', seriesId: 'wotfi', season: 1, code: 'WOTFI-03', title: 'WOTFI 2022', ytId: 'gk1hKEJMtPo', description: 'War of the Fat Italians 2022 yayını.' },
+        { id: 'wotfi-4', seriesId: 'wotfi', season: 1, code: 'WOTFI-04', title: 'WOTFI 2023', ytId: '6acSH-EXoU0', description: 'War of the Fat Italians 2023 yayını.' },
+        { id: 'wotfi-5', seriesId: 'wotfi', season: 1, code: 'WOTFI-05', title: 'WOTFI 2024', ytId: 'CV8GIWxyONM', description: 'War of the Fat Italians 2024 yayını.' },
+        { id: 'movie-pv', seriesId: 'movies', season: 1, code: 'FILM-01', title: 'Puzzlevision Movie', ytId: 'JxFz-QS24_s', description: 'Puzzlevision uzun metraj yayını.' },
+        { id: 'movie-smg4-end', seriesId: 'movies', season: 1, code: 'FILM-02', title: 'SMG4 : THE END', ytId: 'wDk0-_NqkdE', description: 'SMG4 : THE END özel yayını.' }
+      ];
+
+      window.cvYtPlayer = null;
+
+      let activeSeriesId = null;
+      let activeSeason = null;
+      let currentTvEpisode = EPISODES[0];
+      let currentIntroEpisode = null;
+      let currentWatchEpisode = null;
+      let crtEnabled = true;
+      let tvSliceTimer = null;
+      let tvCanvasRaf = null;
+      let introCanvasRaf = null;
+      let ytApiReady = false;
+      let watchSimRaf = null;
+      let watchSimPlaying = false;
+      let watchSimTime = 0;
+      let toastTimer = null;
+      let hudTimer = null;
+      let seekToastTimer = null;
+      let timelineTimer = null;
+      let watchTransitionTimer = null;
+      let isTransitioningToWatch = false;
+      let uiAudioCtx = null;
+      let playbackTriggerToken = 0;
+      let playbackFallbackTimer = null;
+      let playbackRetryTimers = [];
+      let userAudioUnlocked = false;
+      let lastKnownYtTime = 0;
+      let lastKnownYtDuration = 0;
+      let lastKnownYtState = -1;
+      let brandClickCount = 0;
+      let brandClickResetTimer = null;
+      let easterEggTriggeredThisLoad = false;
+      let easterEggActive = false;
+      let easterEggHoldTimer = null;
+      let easterEggHideTimer = null;
+      let tvSliceToken = 0;
+      let introLoadToken = 0;
+      const thumbCache = new Map();
+      const THUMB_QUALITIES = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault', 'default'];
+
+      function getSeriesById(id) {
+        return SERIES.find(s => s.id === id) || SERIES[0];
+      }
+
+      function isMovieLikeSeries(seriesId) {
+        return seriesId === 'movies' || seriesId === 'wotfi';
+      }
+
+      function getEpisodeThumbUrl(ep, quality = 'hqdefault') {
+        if (!ep) return '';
+        return `https://i.ytimg.com/vi/${encodeURIComponent(ep.fallbackThumbId || ep.ytId)}/${quality}.jpg`;
+      }
+
+      function resolveEpisodeThumb(imgEl, ep, opts = {}) {
+        if (!imgEl || !ep || !ep.ytId) return;
+        const { onSuccess = null, onExhausted = null, token = null, isCurrent = () => true } = opts;
+        const cacheKey = `${ep.fallbackThumbId || ep.ytId}`;
+        const cached = thumbCache.get(cacheKey);
+
+        imgEl.decoding = 'async';
+        imgEl.loading = 'eager';
+
+        if (cached && cached.status === 'loaded' && cached.url) {
+          imgEl.onerror = null;
+          imgEl.onload = null;
+          if (imgEl.getAttribute('src') !== cached.url) imgEl.src = cached.url;
+          if (typeof onSuccess === 'function') onSuccess(cached.url);
+          return;
+        }
+
+        const startIdx = cached && typeof cached.step === 'number' ? Math.min(cached.step, THUMB_QUALITIES.length - 1) : 0;
+
+        const tryStep = (stepIdx) => {
+          if (token !== null && !isCurrent()) return;
+          if (stepIdx >= THUMB_QUALITIES.length) {
+            imgEl.onerror = null;
+            imgEl.onload = null;
+            thumbCache.set(cacheKey, { status: 'failed', step: THUMB_QUALITIES.length, url: '' });
+            if (typeof onExhausted === 'function') onExhausted();
+            return;
+          }
+
+          const quality = THUMB_QUALITIES[stepIdx];
+          const candidateUrl = getEpisodeThumbUrl(ep, quality);
+
+          imgEl.onload = () => {
+            if (token !== null && !isCurrent()) return;
+            if (imgEl.naturalWidth === 120 && imgEl.naturalHeight === 90 && quality !== 'default') {
+              tryStep(stepIdx + 1);
+              return;
+            }
+            imgEl.onerror = null;
+            imgEl.onload = null;
+            thumbCache.set(cacheKey, { status: 'loaded', step: stepIdx, url: candidateUrl });
+            if (typeof onSuccess === 'function') onSuccess(candidateUrl);
+          };
+
+          imgEl.onerror = () => {
+            if (token !== null && !isCurrent()) return;
+            tryStep(stepIdx + 1);
+          };
+
+          imgEl.src = candidateUrl;
+        };
+
+        tryStep(startIdx);
+      }
+
+      function prefetchEpisodeThumb(ep) {
+        if (!ep || !ep.ytId) return;
+        const cacheKey = `${ep.fallbackThumbId || ep.ytId}`;
+        if (thumbCache.has(cacheKey)) return;
+
+        const probe = new Image();
+        probe.decoding = 'async';
+        probe.loading = 'eager';
+        let step = 0;
+
+        const nextProbe = () => {
+          if (step >= THUMB_QUALITIES.length) {
+            thumbCache.set(cacheKey, { status: 'failed', step: THUMB_QUALITIES.length, url: '' });
+            return;
+          }
+          const q = THUMB_QUALITIES[step];
+          const url = getEpisodeThumbUrl(ep, q);
+          probe.onload = () => {
+            if (probe.naturalWidth === 120 && probe.naturalHeight === 90 && q !== 'default') {
+              step += 1;
+              nextProbe();
+              return;
+            }
+            thumbCache.set(cacheKey, { status: 'loaded', step, url });
+          };
+          probe.onerror = () => {
+            step += 1;
+            nextProbe();
+          };
+          probe.src = url;
+        };
+        nextProbe();
+      }
+
+      function formatTime(sec) {
+        const safe = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
+        const m = Math.floor(safe / 60);
+        const s = safe % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function clearHudTimer() {
+        if (hudTimer) { clearTimeout(hudTimer); hudTimer = null; }
+      }
+
+      function bumpHudActivity() {
+        const shell = document.getElementById('watchShell');
+        if (!shell || !shell.classList.contains('is-open')) return;
+        shell.classList.remove('is-hud-hidden');
+        clearHudTimer();
+        hudTimer = setTimeout(() => {
+          const currentShell = document.getElementById('watchShell');
+          if (!currentShell || !currentShell.classList.contains('is-open')) return;
+          const playBtn = document.getElementById('togglePlayBtn');
+          const isPaused = playBtn && playBtn.textContent.trim() === 'Oynat';
+          if (!isPaused) currentShell.classList.add('is-hud-hidden');
+        }, HUD_IDLE_MS);
+      }
+
+      function updateTvSlice(withFlash = true) {
+        const list = EPISODES.filter(ep => Boolean(ep.ytId));
+        if (!list.length) return;
+        const idx = Math.floor(Math.random() * list.length);
+        currentTvEpisode = list[idx];
+        const sliceToken = ++tvSliceToken;
+        const series = getSeriesById(currentTvEpisode.seriesId);
+        const badge = document.getElementById('tvChannelBadge');
+        const titleEl = document.getElementById('tvPreviewTitle');
+        const metaEl = document.getElementById('tvPreviewMeta');
+        const thumb = document.getElementById('tvThumbPreview');
+        const flash = document.getElementById('tvStaticFlash');
+
+        if (badge) badge.textContent = currentTvEpisode.code;
+        if (titleEl) titleEl.textContent = currentTvEpisode.title;
+        if (metaEl) metaEl.textContent = series.title;
+
+        if (withFlash && flash) {
+          flash.classList.add('active');
+          setTimeout(() => flash.classList.remove('active'), 190);
+        }
+
+        prefetchEpisodeThumb(list[(idx + 1) % list.length]);
+
+        if (thumb && currentTvEpisode.ytId) {
+          const epRef = currentTvEpisode;
+          const cached = thumbCache.get(`${epRef.fallbackThumbId || epRef.ytId}`);
+          if (cached && cached.status === 'loaded' && cached.url) {
+            thumb.onerror = null;
+            thumb.onload = null;
+            if (thumb.getAttribute('src') !== cached.url) thumb.src = cached.url;
+            thumb.style.opacity = '0.88';
+            return;
+          }
+          if (cached && cached.status === 'failed') {
+            thumb.style.opacity = '0';
+            return;
+          }
+          resolveEpisodeThumb(thumb, epRef, {
+            token: sliceToken,
+            isCurrent: () => tvSliceToken === sliceToken && currentTvEpisode === epRef,
+            onSuccess: () => { thumb.style.opacity = '0.88'; },
+            onExhausted: () => { thumb.style.opacity = '0'; }
+          });
+        }
+      }
+
+      function startTvCanvasLoop() {
+        const canvas = document.getElementById('tvCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        let t = 0;
+
+        function render() {
+          const w = (canvas.width = 480);
+          const h = (canvas.height = 360);
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, `hsl(${265 + Math.sin(t * 0.02) * 28}, 70%, 16%)`);
+          grad.addColorStop(0.55, `hsl(${192 + Math.cos(t * 0.018) * 24}, 76%, 12%)`);
+          grad.addColorStop(1, '#05060b');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+          const barY = (t * 3.2) % h;
+          ctx.fillRect(0, barY, w, 14);
+
+          t++;
+          tvCanvasRaf = requestAnimationFrame(render);
+        }
+
+        if (tvCanvasRaf) cancelAnimationFrame(tvCanvasRaf);
+        tvCanvasRaf = requestAnimationFrame(render);
+      }
+
+      function ensureYouTubeApiScript() {
+        if (window.YT && window.YT.Player) {
+          ytApiReady = true;
+          return;
+        }
+        if (document.getElementById('cv-yt-api-script')) return;
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          ytApiReady = true;
+          if (typeof prev === 'function') prev();
+          if (currentWatchEpisode && currentWatchEpisode.ytId && !window.cvYtPlayer) {
+            const shell = document.getElementById('watchShell');
+            if (shell && shell.classList.contains('is-open')) mountYtPlayer(currentWatchEpisode.ytId);
+          }
+        };
+        const tag = document.createElement('script');
+        tag.id = 'cv-yt-api-script';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+
+      function getUiAudioCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
+        if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume().catch(() => {});
+        return uiAudioCtx;
+      }
+
+      // PS3 (XMB)-inspired Web Audio API cues
+      function playXmbSound(type) {
+        try {
+          const ctx = getUiAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          if (type === 'focus') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1650, now);
+            osc.frequency.exponentialRampToValueAtTime(1120, now + 0.022);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.045, now + 0.002);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.032);
+            return;
+          }
+
+          if (type === 'back') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(290, now + 0.095);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.055, now + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+            return;
+          }
+
+          if (type === 'launch') {
+            [293.66, 440.0, 587.33, 739.99, 880.0].forEach((freq, idx) => {
+              const t0 = now + idx * 0.05;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(freq, t0);
+              gain.gain.setValueAtTime(0.0001, t0);
+              gain.gain.linearRampToValueAtTime(0.04, t0 + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.7);
+            });
+            return;
+          }
+
+          [987.77, 1318.51].forEach((freq, idx) => {
+            const t0 = now + idx * 0.032;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(0.05, t0 + 0.003);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.095);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.1);
+          });
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('opacity-100', 'translate-y-0');
+          el.classList.add('opacity-0', 'translate-y-4');
+        }, 2400);
+      }
+
+      function showSeekBadge(deltaSeconds) {
+        const badge = document.getElementById('cvSeekToast');
+        if (!badge) return;
+        badge.textContent = deltaSeconds < 0 ? `${deltaSeconds} sn` : `+${deltaSeconds} sn`;
+        badge.style.opacity = '1';
+        clearTimeout(seekToastTimer);
+        seekToastTimer = setTimeout(() => { badge.style.opacity = '0'; }, 650);
+      }
+
+      function triggerMrPuzzlesEasterEgg() {
+        const overlay = document.getElementById('cvEasterEgg');
+        if (!overlay || easterEggTriggeredThisLoad || easterEggActive) return;
+
+        easterEggTriggeredThisLoad = true;
+        easterEggActive = true;
+        playXmbSound('launch');
+
+        overlay.classList.remove('is-visible', 'is-leaving');
+        void overlay.offsetWidth;
+        overlay.classList.add('is-entering');
+
+        clearTimeout(easterEggHoldTimer);
+        clearTimeout(easterEggHideTimer);
+
+        easterEggHoldTimer = setTimeout(() => {
+          overlay.classList.remove('is-entering');
+          overlay.classList.add('is-visible');
+
+          easterEggHideTimer = setTimeout(() => {
+            overlay.classList.remove('is-visible');
+            overlay.classList.add('is-leaving');
+
+            easterEggHideTimer = setTimeout(() => {
+              overlay.classList.remove('is-entering', 'is-visible', 'is-leaving');
+              easterEggActive = false;
+            }, 680);
+          }, EASTER_EGG_HOLD_MS);
+        }, 720);
+      }
+
+      function registerBrandLogoClick() {
+        if (easterEggTriggeredThisLoad) return;
+        brandClickCount += 1;
+        clearTimeout(brandClickResetTimer);
+        brandClickResetTimer = setTimeout(() => { brandClickCount = 0; }, 1800);
+
+        if (brandClickCount >= EASTER_EGG_CLICKS_REQUIRED) {
+          brandClickCount = 0;
+          clearTimeout(brandClickResetTimer);
+          triggerMrPuzzlesEasterEgg();
+        }
+      }
+
+      function startTvZapperLoop() {
+        if (tvSliceTimer) clearInterval(tvSliceTimer);
+        tvSliceTimer = setInterval(() => {
+          const shell = document.getElementById('watchShell');
+          if (shell && shell.classList.contains('is-open')) return;
+          updateTvSlice(true);
+        }, 5000);
+      }
+
+      function renderSeriesCards() {
+        const grid = document.getElementById('seriesGrid');
+        if (!grid) return;
+        grid.innerHTML = SERIES.map(series => {
+          const count = EPISODES.filter(e => e.seriesId === series.id).length;
+          const isActive = activeSeriesId === series.id;
+          const countLabel = isMovieLikeSeries(series.id) ? `${count} Film` : `${count} Bölüm`;
+          const ctaLabel = series.id === 'movies' ? 'Filmleri Gör' : series.id === 'wotfi' ? 'Seriyi Gör' : 'Sezonları Gör';
+          return `
+            <button type="button" data-action="select-series" data-series="${series.id}" class="series-card ${isActive ? 'active' : ''} flex flex-col justify-between rounded-3xl p-5 text-left">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${series.badgeClass}">${series.badge}</span>
+                  <span class="font-mono-tv text-xs text-zinc-300">${countLabel}</span>
+                </div>
+                <h3 class="mt-4 text-base font-extrabold text-white sm:text-lg">${series.title}</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${series.desc}</p>
+              </div>
+              <div class="mt-4 flex items-center gap-1.5 font-mono-tv text-[11px] font-semibold text-cyan-300"><span>${ctaLabel}</span><span>→</span></div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function selectSeries(seriesId, shouldScroll) {
+        activeSeriesId = seriesId;
+        activeSeason = null;
+        renderSeriesCards();
+        if (isMovieLikeSeries(seriesId)) { selectSeason(1, shouldScroll); return; }
+        const panel = document.getElementById('episodePanel');
+        const seasonGrid = document.getElementById('seasonGrid');
+        const epGrid = document.getElementById('episodeGrid');
+        const panelBackBtn = document.getElementById('panelBackBtn');
+        const seriesMeta = getSeriesById(seriesId);
+        const s1Count = EPISODES.filter(e => e.seriesId === seriesId && (e.season || 1) === 1).length;
+        document.getElementById('activeSeriesHeading').textContent = seriesMeta.title;
+        document.getElementById('activeSeriesSub').textContent = 'Sezon seçin';
+        document.getElementById('activeSeriesAccent').style.backgroundColor = seriesMeta.accent;
+        document.getElementById('backToAllSeriesBtn').classList.remove('hidden');
+        panelBackBtn.textContent = '← Dizilere Dön';
+        panelBackBtn.setAttribute('data-action', 'clear-series');
+        seasonGrid.innerHTML = `
+          <button type="button" data-action="select-season" data-season="1" class="season-card flex flex-col justify-between rounded-2xl p-5 text-left">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${seriesMeta.badgeClass}">1. Sezon</span>
+                <span class="font-mono-tv text-xs text-emerald-400">${s1Count} Bölüm</span>
+              </div>
+              <h4 class="text-base font-extrabold text-white sm:text-lg">1. Sezon</h4>
+              <p class="mt-1.5 text-xs text-zinc-400">${seriesMeta.title} 1. sezon bölümleri.</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>Bölümleri Aç</span><span>→</span></div>
+          </button>
+        `;
+        seasonGrid.classList.remove('hidden');
+        epGrid.classList.add('hidden');
+        panel.classList.remove('hidden');
+        if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function selectSeason(seasonNum, shouldScroll) {
+        if (!activeSeriesId) return;
+        const movieLike = isMovieLikeSeries(activeSeriesId);
+        activeSeason = movieLike ? null : (Number(seasonNum) || 1);
+        const panel = document.getElementById('episodePanel');
+        const seasonGrid = document.getElementById('seasonGrid');
+        const epGrid = document.getElementById('episodeGrid');
+        const panelBackBtn = document.getElementById('panelBackBtn');
+        const seriesMeta = getSeriesById(activeSeriesId);
+        const list = movieLike
+          ? EPISODES.filter(e => e.seriesId === activeSeriesId)
+          : EPISODES.filter(e => e.seriesId === activeSeriesId && (e.season || 1) === activeSeason);
+        document.getElementById('activeSeriesHeading').textContent = movieLike ? seriesMeta.title : `${seriesMeta.title} — ${activeSeason}. Sezon`;
+        document.getElementById('activeSeriesSub').textContent = `${list.length} ${movieLike ? 'film' : 'bölüm'} listeleniyor`;
+        panelBackBtn.textContent = movieLike ? '← Dizilere Dön' : '← Sezonlara Dön';
+        panelBackBtn.setAttribute('data-action', movieLike ? 'clear-series' : 'back-to-seasons');
+        epGrid.innerHTML = list.map(ep => `
+          <button type="button" data-action="open-intro" data-ep-id="${ep.id}" class="episode-card flex flex-col justify-between rounded-2xl p-4 text-left">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-md bg-white/10 px-2 py-0.5 font-mono-tv text-[10px] font-bold text-zinc-100">${ep.code}</span>
+                <span class="font-mono-tv text-[10px] font-semibold text-emerald-400">● Aktif Yayın</span>
+              </div>
+              <h4 class="text-sm font-bold text-white sm:text-base">${ep.title}</h4>
+              <p class="mt-1.5 line-clamp-2 text-xs text-zinc-400">${ep.description}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>Ara Menü</span><span>Aç →</span></div>
+          </button>
+        `).join('');
+        seasonGrid.classList.add('hidden');
+        epGrid.classList.remove('hidden');
+        panel.classList.remove('hidden');
+        if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function clearSeriesSelection() {
+        activeSeriesId = null;
+        activeSeason = null;
+        renderSeriesCards();
+        document.getElementById('episodePanel').classList.add('hidden');
+        document.getElementById('backToAllSeriesBtn').classList.add('hidden');
+      }
+
+      function startIntroBgCanvas() {
+        const canvas = document.getElementById('introBgCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        let t = 0;
+        function loop() {
+          const w = (canvas.width = 640), h = (canvas.height = 360);
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, `hsl(${265 + Math.sin(t * 0.015) * 30}, 65%, 14%)`);
+          grad.addColorStop(0.55, `hsl(${198 + Math.cos(t * 0.012) * 26}, 70%, 11%)`);
+          grad.addColorStop(1, '#06070c');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+          t++;
+          introCanvasRaf = requestAnimationFrame(loop);
+        }
+        if (introCanvasRaf) cancelAnimationFrame(introCanvasRaf);
+        introCanvasRaf = requestAnimationFrame(loop);
+      }
+
+      function openIntro(epId) {
+        const ep = EPISODES.find(e => e.id === epId);
+        if (!ep) return;
+        currentIntroEpisode = ep;
+        const loadToken = ++introLoadToken;
+        const series = getSeriesById(ep.seriesId);
+        const movieLike = isMovieLikeSeries(ep.seriesId);
+        const overlay = document.getElementById('introView');
+        const img = document.getElementById('introBgImg');
+        document.getElementById('introSeriesBadge').textContent = movieLike ? series.title : `${series.title} • ${ep.season || 1}. Sezon`;
+        document.getElementById('introEpBadge').textContent = ep.code;
+        document.getElementById('introTitle').textContent = ep.title;
+        document.getElementById('introDesc').textContent = ep.description;
+        startIntroBgCanvas();
+        img.classList.remove('is-visible');
+        if (ep.ytId) {
+          resolveEpisodeThumb(img, ep, {
+            token: loadToken,
+            isCurrent: () => introLoadToken === loadToken && currentIntroEpisode === ep,
+            onSuccess: () => img.classList.add('is-visible'),
+            onExhausted: () => img.classList.remove('is-visible')
+          });
+        }
+        overlay.classList.remove('is-preparing');
+        overlay.style.display = 'flex';
+        void overlay.offsetWidth;
+        requestAnimationFrame(() => overlay.classList.add('is-open'));
+      }
+
+      function closeIntro() {
+        if (watchTransitionTimer) { clearTimeout(watchTransitionTimer); watchTransitionTimer = null; }
+        isTransitioningToWatch = false;
+        introLoadToken += 1;
+        if (introCanvasRaf) { cancelAnimationFrame(introCanvasRaf); introCanvasRaf = null; }
+        const overlay = document.getElementById('introView');
+        const img = document.getElementById('introBgImg');
+        overlay.classList.remove('is-preparing');
+        img.onload = null;
+        img.onerror = null;
+        img.classList.remove('is-visible');
+        overlay.classList.remove('is-open');
+        setTimeout(() => { if (!overlay.classList.contains('is-open')) overlay.style.display = 'none'; }, 320);
+      }
+
+      function openWatch(ep) {
+        if (!ep || isTransitioningToWatch) return;
+        isTransitioningToWatch = true;
+        if (watchTransitionTimer) { clearTimeout(watchTransitionTimer); watchTransitionTimer = null; }
+
+        userAudioUnlocked = true;
+        try { getUiAudioCtx(); } catch (_) {}
+
+        const overlay = document.getElementById('introView');
+        const enterWatch = () => {
+          closeIntro();
+          currentWatchEpisode = ep;
+          lastKnownYtTime = 0;
+          lastKnownYtDuration = 0;
+          lastKnownYtState = -1;
+          const shell = document.getElementById('watchShell');
+          document.getElementById('watchEpisodeTitle').textContent = `${ep.code} — ${ep.title}`;
+          shell.classList.remove('is-entered', 'is-hud-hidden');
+          shell.classList.add('is-open');
+          void shell.offsetWidth;
+          requestAnimationFrame(() => requestAnimationFrame(() => shell.classList.add('is-entered')));
+          armFirstGestureAudioUnlock();
+          bumpHudActivity();
+          if (ep.ytId) {
+            stopWatchSimulation();
+            mountYtPlayer(ep.ytId);
+          } else {
+            destroyYtPlayer();
+            startWatchSimulation(ep);
+          }
+        };
+
+        if (overlay && overlay.classList.contains('is-open')) {
+          overlay.classList.add('is-preparing');
+          playXmbSound('launch');
+          watchTransitionTimer = setTimeout(() => { watchTransitionTimer = null; enterWatch(); }, 950);
+        } else {
+          playXmbSound('launch');
+          enterWatch();
+        }
+      }
+
+      function clearPlaybackTimers() {
+        if (playbackFallbackTimer) { clearTimeout(playbackFallbackTimer); playbackFallbackTimer = null; }
+        playbackRetryTimers.forEach((id) => clearTimeout(id));
+        playbackRetryTimers = [];
+      }
+
+      function sendYtCommand(func, args = [], targetIframe = null) {
+        const iframe = targetIframe || document.querySelector('#ytPlayerHost iframe');
+        if (!iframe || !iframe.contentWindow) return;
+        try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {}
+      }
+
+      if (!window.__cvYtMessageBound) {
+        window.__cvYtMessageBound = true;
+        window.addEventListener('message', (event) => {
+          if (typeof event.data !== 'string') return;
+          let payload = null;
+          try { payload = JSON.parse(event.data); } catch (_) { return; }
+          const info = payload && payload.info;
+          if (info && typeof info === 'object') {
+            if (typeof info.currentTime === 'number' && Number.isFinite(info.currentTime)) lastKnownYtTime = info.currentTime;
+            if (typeof info.duration === 'number' && Number.isFinite(info.duration) && info.duration > 0) lastKnownYtDuration = info.duration;
+            if (typeof info.playerState === 'number') {
+              lastKnownYtState = info.playerState;
+              const playBtn = document.getElementById('togglePlayBtn');
+              if (playBtn) playBtn.textContent = info.playerState === 1 ? 'Duraklat' : 'Oynat';
+              if (info.playerState === 1) clearPlaybackTimers();
+            }
+          }
+        });
+      }
+
+      function applyVolumeToPlayer(targetVol, allowPlay = false) {
+        const vol = Math.max(0, Math.min(100, Number(targetVol)));
+        const player = window.cvYtPlayer;
+        getUiAudioCtx();
+        try {
+          if (player) {
+            if (vol === 0) {
+              if (typeof player.mute === 'function') player.mute();
+            } else {
+              if (typeof player.unMute === 'function') player.unMute();
+              if (typeof player.setVolume === 'function') player.setVolume(vol);
+              if (allowPlay && typeof player.playVideo === 'function') player.playVideo();
+            }
+          }
+        } catch (_) {}
+        if (vol === 0) {
+          sendYtCommand('mute');
+        } else {
+          sendYtCommand('unMute');
+          sendYtCommand('setVolume', [vol]);
+          if (allowPlay) sendYtCommand('playVideo');
+        }
+        const volBar = document.getElementById('volumeBar');
+        if (volBar && document.activeElement !== volBar) volBar.value = String(vol);
+        syncMuteButtonState();
+      }
+
+      function isPlayerMuted() {
+        try {
+          const p = window.cvYtPlayer;
+          if (p && typeof p.isMuted === 'function') return Boolean(p.isMuted());
+        } catch (_) {}
+        const volBar = document.getElementById('volumeBar');
+        return volBar ? Number(volBar.value) === 0 : false;
+      }
+
+      function syncMuteButtonState() {
+        const btn = document.getElementById('toggleMuteBtn');
+        if (!btn) return;
+        const muted = isPlayerMuted();
+        btn.textContent = muted ? '🔇' : '🔊';
+        btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+        btn.title = muted ? 'Sesi aç (M)' : 'Sesi kapat (M)';
+      }
+
+      function triggerYtUnmute(targetVol = 100) {
+        userAudioUnlocked = true;
+        const vol = Math.max(1, Math.min(100, Number(targetVol) || 100));
+        const iframe = document.querySelector('#ytPlayerHost iframe');
+        const player = window.cvYtPlayer;
+        getUiAudioCtx();
+        try {
+          if (player) {
+            if (typeof player.unMute === 'function') player.unMute();
+            if (typeof player.setVolume === 'function') player.setVolume(vol);
+            if (typeof player.playVideo === 'function') player.playVideo();
+          }
+        } catch (_) {}
+        if (iframe && iframe.contentWindow) {
+          sendYtCommand('listening', [], iframe);
+          sendYtCommand('unMute', [], iframe);
+          sendYtCommand('setVolume', [vol], iframe);
+          sendYtCommand('playVideo', [], iframe);
+        }
+        const volBar = document.getElementById('volumeBar');
+        if (volBar && document.activeElement !== volBar) volBar.value = String(vol);
+        syncMuteButtonState();
+      }
+
+      function toggleMuteState() {
+        const volBar = document.getElementById('volumeBar');
+        if (isPlayerMuted()) {
+          const targetVol = volBar && Number(volBar.value) > 0 ? Number(volBar.value) : 100;
+          triggerYtUnmute(targetVol);
+          showToast('Ses açıldı');
+        } else {
+          applyVolumeToPlayer(0, false);
+          showToast('Ses kapatıldı');
+        }
+      }
+
+      function armFirstGestureAudioUnlock() {
+        const shell = document.getElementById('watchShell');
+        if (!shell) return;
+        const unlock = (event) => {
+          if (!shell.classList.contains('is-open')) return;
+          if (event && event.target && event.target.closest('button, input')) return;
+          const volBar = document.getElementById('volumeBar');
+          const v = volBar ? Number(volBar.value) : 100;
+          triggerYtUnmute(v > 0 ? v : 100);
+          bumpHudActivity();
+        };
+        shell.addEventListener('pointerdown', unlock, { once: true, capture: true });
+        shell.addEventListener('touchstart', unlock, { once: true, capture: true, passive: true });
+        window.addEventListener('keydown', unlock, { once: true, capture: true });
+      }
+
+      function isPlayerActuallyPlaying() {
+        try {
+          const p = window.cvYtPlayer;
+          if (p && typeof p.getPlayerState === 'function' && window.YT) {
+            return p.getPlayerState() === window.YT.PlayerState.PLAYING;
+          }
+        } catch (_) {}
+        return lastKnownYtState === 1;
+      }
+
+      function startPlaybackController(targetIframe = null, isPlayerReady = false, resumeTime = null) {
+        const shell = document.getElementById('watchShell');
+        if (!shell || !shell.classList.contains('is-open')) return;
+        clearPlaybackTimers();
+        const token = ++playbackTriggerToken;
+
+        const attemptPlay = (muted) => {
+          if (token !== playbackTriggerToken) return;
+          const currentShell = document.getElementById('watchShell');
+          if (!currentShell || !currentShell.classList.contains('is-open')) return;
+          const volBar = document.getElementById('volumeBar');
+          const desiredVol = volBar ? Math.max(0, Math.min(100, Number(volBar.value) || 100)) : 100;
+          const playBtn = document.getElementById('togglePlayBtn');
+
+          sendYtCommand('listening', [], targetIframe);
+
+          if (typeof resumeTime === 'number' && Number.isFinite(resumeTime) && resumeTime > 0.5) {
+            try {
+              if (window.cvYtPlayer && typeof window.cvYtPlayer.seekTo === 'function') {
+                window.cvYtPlayer.seekTo(resumeTime, true);
+              }
+            } catch (_) {}
+            sendYtCommand('seekTo', [resumeTime, true], targetIframe);
+          }
+
+          if (muted && !userAudioUnlocked) {
+            try { if (window.cvYtPlayer && typeof window.cvYtPlayer.mute === 'function') window.cvYtPlayer.mute(); } catch (_) {}
+            sendYtCommand('mute', [], targetIframe);
+          } else {
+            applyVolumeToPlayer(desiredVol > 0 ? desiredVol : 100, false);
+          }
+
+          try { if (window.cvYtPlayer && typeof window.cvYtPlayer.playVideo === 'function') window.cvYtPlayer.playVideo(); } catch (_) {}
+          sendYtCommand('playVideo', [], targetIframe);
+          if (playBtn) playBtn.textContent = 'Duraklat';
+        };
+
+        attemptPlay(false);
+        if (!isPlayerReady) playbackRetryTimers.push(setTimeout(() => attemptPlay(false), 550));
+        playbackFallbackTimer = setTimeout(() => {
+          if (token !== playbackTriggerToken) return;
+          if (!isPlayerActuallyPlaying() && !userAudioUnlocked) {
+            attemptPlay(true);
+            showToast('Sesi açmak için tıkla / M');
+          } else if (isPlayerMuted()) {
+            showToast('Sesi açmak için tıkla / M');
+          }
+          syncMuteButtonState();
+        }, 1250);
+      }
+
+      function destroyYtPlayer() {
+        clearPlaybackTimers();
+        try { if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') window.cvYtPlayer.destroy(); } catch (_) {}
+        window.cvYtPlayer = null;
+        const host = document.getElementById('ytPlayerHost');
+        if (host) host.innerHTML = '';
+      }
+
+      function stopWatchSimulation() {
+        watchSimPlaying = false;
+        if (watchSimRaf) { cancelAnimationFrame(watchSimRaf); watchSimRaf = null; }
+      }
+
+      function startWatchSimulation(ep) {
+        stopWatchSimulation();
+        const host = document.getElementById('ytPlayerHost');
+        const canvas = document.getElementById('watchSimCanvas');
+        host.classList.add('hidden');
+        canvas.classList.remove('hidden');
+        document.getElementById('togglePlayBtn').textContent = 'Duraklat';
+        watchSimPlaying = true;
+        watchSimTime = 0;
+        let lastTs = performance.now();
+
+        function frame(now) {
+          const dt = (now - lastTs) / 1000;
+          lastTs = now;
+          if (watchSimPlaying) watchSimTime = (watchSimTime + dt) % WATCH_SIM_DURATION;
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(320, Math.floor(rect.width || window.innerWidth));
+          const h = Math.max(200, Math.floor(rect.height || window.innerHeight));
+          if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = '#090a14';
+            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 28px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ep.title, w / 2, h / 2 - 12);
+            ctx.fillStyle = '#22d3ee';
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.fillText(`${watchSimPlaying ? 'SİMÜLASYON YAYINI' : 'DURAKLATILDI'} • ${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)}`, w / 2, h / 2 + 20);
+          }
+          watchSimRaf = requestAnimationFrame(frame);
+        }
+        watchSimRaf = requestAnimationFrame(frame);
+      }
+
+      function mountYtPlayer(ytId) {
+        destroyYtPlayer();
+        const host = document.getElementById('ytPlayerHost');
+        const canvas = document.getElementById('watchSimCanvas');
+        canvas.classList.add('hidden');
+        host.classList.remove('hidden');
+        host.innerHTML = '<div id="ytInnerNode" style="width:100%;height:100%;"></div>';
+
+        const isFileOrNullOrigin = !window.location.origin || window.location.origin === 'null' || window.location.protocol === 'file:';
+        const originParam = !isFileOrNullOrigin ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+        const embedParams = `autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1${originParam}`;
+
+        let settled = false;
+        const mountFallbackIframe = () => {
+          if (settled) return;
+          settled = true;
+          try { if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') window.cvYtPlayer.destroy(); } catch (_) {}
+          window.cvYtPlayer = null;
+          host.innerHTML = `<iframe id="ytFallbackFrame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?${embedParams}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+          const fallbackFrame = document.getElementById('ytFallbackFrame');
+          if (fallbackFrame) fallbackFrame.addEventListener('load', () => startPlaybackController(fallbackFrame, false), { once: true });
+        };
+
+        if (!ytApiReady || !window.YT || !window.YT.Player || isFileOrNullOrigin) {
+          mountFallbackIframe();
+          if (!isFileOrNullOrigin) ensureYouTubeApiScript();
+          return;
+        }
+
+        const readyWatchdog = setTimeout(() => {
+          if (!settled && !isPlayerActuallyPlaying()) mountFallbackIframe();
+        }, 3200);
+
+        try {
+          window.cvYtPlayer = new window.YT.Player('ytInnerNode', {
+            width: '100%',
+            height: '100%',
+            videoId: ytId,
+            playerVars: {
+              autoplay: 1,
+              mute: 0,
+              controls: 0,
+              modestbranding: 1,
+              rel: 0,
+              iv_load_policy: 3,
+              disablekb: 1,
+              fs: 0,
+              playsinline: 1,
+              enablejsapi: 1,
+              ...(!isFileOrNullOrigin ? { origin: window.location.origin } : {})
+            },
+            events: {
+              onReady: (ev) => {
+                settled = true;
+                clearTimeout(readyWatchdog);
+                const iframe = typeof ev.target.getIframe === 'function' ? ev.target.getIframe() : host.querySelector('iframe');
+                if (iframe) iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+                try {
+                  if (typeof ev.target.unMute === 'function') ev.target.unMute();
+                  if (typeof ev.target.setVolume === 'function') ev.target.setVolume(100);
+                } catch (_) {}
+                startPlaybackController(iframe, true);
+                syncMuteButtonState();
+              },
+              onStateChange: (ev) => {
+                const btn = document.getElementById('togglePlayBtn');
+                if (btn && window.YT) {
+                  const playing = ev.data === window.YT.PlayerState.PLAYING;
+                  btn.textContent = playing ? 'Duraklat' : 'Oynat';
+                  if (playing) {
+                    settled = true;
+                    clearTimeout(readyWatchdog);
+                    clearPlaybackTimers();
+                    try {
+                      if (userAudioUnlocked && ev.target) {
+                        if (typeof ev.target.unMute === 'function') ev.target.unMute();
+                        if (typeof ev.target.setVolume === 'function') ev.target.setVolume(100);
+                      }
+                    } catch (_) {}
+                    syncMuteButtonState();
+                    if (isPlayerMuted()) showToast('Sesi açmak için tıkla / M');
+                  }
+                }
+              },
+              onError: () => {
+                clearTimeout(readyWatchdog);
+                if (!settled) { mountFallbackIframe(); return; }
+                showToast('Yayın engellendi — simülasyon açılıyor.');
+                if (currentWatchEpisode) startWatchSimulation(currentWatchEpisode);
+              }
+            }
+          });
+        } catch (_) {
+          clearTimeout(readyWatchdog);
+          mountFallbackIframe();
+        }
+      }
+
+      function closeWatchToIntro() {
+        const prev = currentWatchEpisode;
+        stopWatchSimulation();
+        destroyYtPlayer();
+        clearHudTimer();
+        currentWatchEpisode = null;
+        const shell = document.getElementById('watchShell');
+        shell.classList.remove('is-open', 'is-entered', 'is-hud-hidden');
+        if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+        if (prev) openIntro(prev.id);
+      }
+
+      function togglePlayState() {
+        const btn = document.getElementById('togglePlayBtn');
+        const player = window.cvYtPlayer;
+        const simCanvas = document.getElementById('watchSimCanvas');
+        const isSimActive = simCanvas && !simCanvas.classList.contains('hidden');
+
+        if (isSimActive) {
+          watchSimPlaying = !watchSimPlaying;
+          if (btn) btn.textContent = watchSimPlaying ? 'Duraklat' : 'Oynat';
+          return;
+        }
+
+        if (isPlayerActuallyPlaying()) {
+          try {
+            if (player && typeof player.getCurrentTime === 'function') {
+              lastKnownYtTime = Number(player.getCurrentTime()) || lastKnownYtTime;
+              player.pauseVideo();
+            }
+          } catch (_) {}
+          sendYtCommand('pauseVideo');
+          if (btn) btn.textContent = 'Oynat';
+          return;
+        }
+
+        const resumeAt = lastKnownYtTime;
+        const iframe = document.querySelector('#ytPlayerHost iframe');
+        const volBar = document.getElementById('volumeBar');
+        const desiredVol = volBar ? Math.max(1, Math.min(100, Number(volBar.value) || 100)) : 100;
+
+        userAudioUnlocked = true;
+        startPlaybackController(iframe, Boolean(player), resumeAt);
+        triggerYtUnmute(desiredVol);
+        if (btn) btn.textContent = 'Duraklat';
+      }
+
+      function seekRelative(deltaSeconds) {
+        const player = window.cvYtPlayer;
+        if (player && typeof player.getCurrentTime === 'function' && typeof player.seekTo === 'function') {
+          const cur = Number(player.getCurrentTime()) || 0;
+          const dur = typeof player.getDuration === 'function' ? Number(player.getDuration()) || 0 : 0;
+          const next = dur > 0 ? Math.min(Math.max(cur + deltaSeconds, 0), Math.max(dur - 0.5, 0)) : Math.max(cur + deltaSeconds, 0);
+          player.seekTo(next, true);
+          showSeekBadge(deltaSeconds);
+          return;
+        }
+        watchSimTime = Math.max(0, Math.min(WATCH_SIM_DURATION, watchSimTime + deltaSeconds));
+        showSeekBadge(deltaSeconds);
+      }
+
+      function toggleFullscreen() {
+        const shell = document.getElementById('watchShell');
+        if (!shell) return;
+        if (!document.fullscreenElement) {
+          shell.requestFullscreen?.().catch(() => showToast('Tam ekran bu tarayıcıda desteklenmiyor.'));
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      function spawnRipple(target, event) {
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'cv-ripple';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        const cx = typeof event.clientX === 'number' && event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
+        const cy = typeof event.clientY === 'number' && event.clientY > 0 ? event.clientY : rect.top + rect.height / 2;
+        ripple.style.left = `${cx - rect.left - size / 2}px`;
+        ripple.style.top = `${cy - rect.top - size / 2}px`;
+        target.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 520);
+      }
+
+      function triggerDeckLaunch(card, cb) {
+        if (!card) return cb();
+        card.classList.remove('deck-launch');
+        void card.offsetWidth;
+        card.classList.add('deck-launch');
+        setTimeout(() => { card.classList.remove('deck-launch'); cb(); }, 150);
+      }
+
+      function bindWatchControls() {
+        document.getElementById('backToIntroBtn')?.addEventListener('click', (e) => { e.preventDefault(); closeWatchToIntro(); });
+        document.getElementById('togglePlayBtn')?.addEventListener('click', (e) => { e.preventDefault(); bumpHudActivity(); togglePlayState(); });
+        document.getElementById('toggleMuteBtn')?.addEventListener('click', (e) => { e.preventDefault(); bumpHudActivity(); toggleMuteState(); });
+        document.getElementById('fullscreenBtn')?.addEventListener('click', (e) => { e.preventDefault(); bumpHudActivity(); toggleFullscreen(); });
+
+        document.getElementById('seekBar')?.addEventListener('input', (e) => {
+          bumpHudActivity();
+          const ratio = Number(e.target.value) / 100;
+          const player = window.cvYtPlayer;
+          if (player && typeof player.getDuration === 'function' && typeof player.seekTo === 'function') {
+            const dur = Number(player.getDuration()) || 0;
+            if (dur > 0) player.seekTo(ratio * dur, true);
+            return;
+          }
+          watchSimTime = ratio * WATCH_SIM_DURATION;
+        });
+
+        document.getElementById('volumeBar')?.addEventListener('input', (e) => {
+          bumpHudActivity();
+          const vol = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+          applyVolumeToPlayer(vol, vol > 0);
+          if (vol > 0) userAudioUnlocked = true;
+          syncMuteButtonState();
+        });
+
+        document.getElementById('ytShield')?.addEventListener('pointermove', bumpHudActivity);
+        document.getElementById('ytShield')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          bumpHudActivity();
+          const volBar = document.getElementById('volumeBar');
+          const v = volBar ? Number(volBar.value) : 100;
+          triggerYtUnmute(v > 0 ? v : 100);
+        });
+
+        if (timelineTimer) clearInterval(timelineTimer);
+        timelineTimer = setInterval(() => {
+          const shell = document.getElementById('watchShell');
+          if (!shell || !shell.classList.contains('is-open')) return;
+          const seekBar = document.getElementById('seekBar');
+          const readout = document.getElementById('timeReadout');
+          const player = window.cvYtPlayer;
+          let cur = watchSimTime;
+          let dur = WATCH_SIM_DURATION;
+          if (player && typeof player.getCurrentTime === 'function') {
+            const pCur = Number(player.getCurrentTime()) || 0;
+            if (pCur > 0) lastKnownYtTime = pCur;
+            cur = lastKnownYtTime;
+            const ytDur = typeof player.getDuration === 'function' ? Number(player.getDuration()) || 0 : 0;
+            if (ytDur > 0) lastKnownYtDuration = ytDur;
+            if (lastKnownYtDuration > 0) dur = lastKnownYtDuration;
+          } else if (lastKnownYtDuration > 0) {
+            cur = lastKnownYtTime;
+            dur = lastKnownYtDuration;
+          }
+          if (readout) readout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+          if (seekBar && dur > 0 && document.activeElement !== seekBar) seekBar.value = String((cur / dur) * 100);
+        }, 400);
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('button, a, [role="button"], .cv-btn, .series-card, .season-card, .episode-card, [data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action') || '';
+        const soundAttr = btn.getAttribute('data-sound') || '';
+        const isExplicitBack =
+          soundAttr === 'back' ||
+          btn.classList.contains('btn-back') ||
+          btn.id === 'backToIntroBtn' ||
+          btn.id === 'panelBackBtn' ||
+          btn.id === 'backToAllSeriesBtn' ||
+          action === 'back-to-seasons' ||
+          action === 'close-intro' ||
+          action === 'clear-series';
+
+        playXmbSound(isExplicitBack ? 'back' : 'select');
+        if (btn.classList.contains('cv-btn')) spawnRipple(btn, e);
+      });
+
+      document.addEventListener('pointerover', (e) => {
+        const target = e.target.closest('.cv-btn, .series-card, .season-card, .episode-card, button, [data-action]');
+        if (!target) return;
+        const related = e.relatedTarget;
+        if (related && target.contains(related)) return;
+        playXmbSound('focus');
+      });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        const deckCard = target.closest('.series-card, .season-card, .episode-card');
+
+        switch (action) {
+          case 'toggle-crt':
+            crtEnabled = !crtEnabled;
+            document.body.classList.toggle('crt-off', !crtEnabled);
+            document.getElementById('crtToggleBtn').textContent = crtEnabled ? 'CRT: Açık' : 'CRT: Kapalı';
+            break;
+          case 'open-catalog':
+            document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          case 'select-series': {
+            const id = target.getAttribute('data-series');
+            if (id) triggerDeckLaunch(deckCard, () => selectSeries(id, true));
+            break;
+          }
+          case 'select-season': {
+            const num = target.getAttribute('data-season');
+            if (num) triggerDeckLaunch(deckCard, () => selectSeason(num, true));
+            break;
+          }
+          case 'back-to-seasons':
+            if (activeSeriesId) selectSeries(activeSeriesId, true);
+            break;
+          case 'clear-series':
+            if (target.id === 'brandLogoBtn') registerBrandLogoClick();
+            clearSeriesSelection();
+            break;
+          case 'open-intro': {
+            const epId = target.getAttribute('data-ep-id');
+            if (epId) triggerDeckLaunch(deckCard, () => openIntro(epId));
+            break;
+          }
+          case 'close-intro':
+            closeIntro();
+            break;
+          case 'watch-intro-episode':
+            if (currentIntroEpisode) openWatch(currentIntroEpisode);
+            break;
+          default:
+            break;
+        }
+      });
+
+      if (window.__cvKeyHandler) document.removeEventListener('keydown', window.__cvKeyHandler, true);
+      window.__cvKeyHandler = (event) => {
+        if (event.repeat) return;
+        const t = event.target;
+        if (t instanceof Element && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+        const shell = document.getElementById('watchShell');
+        if (!shell || !shell.classList.contains('is-open')) return;
+
+        if (event.code === 'Escape') { event.preventDefault(); playXmbSound('back'); closeWatchToIntro(); return; }
+        if (event.code === 'Space') { event.preventDefault(); bumpHudActivity(); togglePlayState(); return; }
+        if (event.code === 'KeyM') { event.preventDefault(); bumpHudActivity(); toggleMuteState(); return; }
+        if (event.code === 'ArrowLeft') { event.preventDefault(); bumpHudActivity(); seekRelative(-SEEK_STEP_SECONDS); return; }
+        if (event.code === 'ArrowRight') { event.preventDefault(); bumpHudActivity(); seekRelative(SEEK_STEP_SECONDS); }
+      };
+      document.addEventListener('keydown', window.__cvKeyHandler, true);
+
+      window.addEventListener('load', () => {
+        brandClickCount = 0;
+        easterEggTriggeredThisLoad = false;
+        easterEggActive = false;
+        ensureYouTubeApiScript();
+        renderSeriesCards();
+        startTvCanvasLoop();
+        updateTvSlice(false);
+        EPISODES.forEach(ep => prefetchEpisodeThumb(ep));
+        startTvZapperLoop();
+        bindWatchControls();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
