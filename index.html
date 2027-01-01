@@ -1422,6 +1422,8 @@
       let lastKnownYtTime = 0;
       let lastKnownYtDuration = 0;
       let lastKnownYtState = -1;
+      let captionGuardTimer = null;
+      let captionGuardInterval = null;
       let brandClickCount = 0;
       let brandClickResetTimer = null;
       let easterEggTriggeredThisLoad = false;
@@ -2160,6 +2162,52 @@
         playbackRetryTimers = [];
       }
 
+      function clearCaptionGuardTimers() {
+        if (captionGuardTimer) { clearTimeout(captionGuardTimer); captionGuardTimer = null; }
+        if (captionGuardInterval) { clearInterval(captionGuardInterval); captionGuardInterval = null; }
+      }
+
+      function disableYtCaptions(targetPlayer = null) {
+        const player = targetPlayer || window.cvYtPlayer;
+        if (!player) return;
+
+        ['captions', 'cc'].forEach((moduleName) => {
+          try {
+            if (typeof player.unloadModule === 'function') {
+              player.unloadModule(moduleName);
+            }
+          } catch (_) {}
+        });
+
+        try {
+          if (typeof player.setOption === 'function') {
+            player.setOption('captions', 'track', {});
+            player.setOption('cc', 'track', {});
+          }
+        } catch (_) {}
+
+        sendYtCommand('unloadModule', ['captions']);
+        sendYtCommand('unloadModule', ['cc']);
+      }
+
+      function scheduleCaptionGuard(targetPlayer = null) {
+        clearCaptionGuardTimers();
+        disableYtCaptions(targetPlayer);
+
+        captionGuardTimer = setTimeout(() => {
+          disableYtCaptions(targetPlayer);
+        }, 750);
+
+        captionGuardInterval = setInterval(() => {
+          const shell = document.getElementById('watchShell');
+          if (!shell || !shell.classList.contains('is-open')) {
+            clearCaptionGuardTimers();
+            return;
+          }
+          disableYtCaptions(targetPlayer);
+        }, 2500);
+      }
+
       function sendYtCommand(func, args = [], targetIframe = null) {
         const iframe = targetIframe || document.querySelector('#ytPlayerHost iframe');
         if (!iframe || !iframe.contentWindow) return;
@@ -2353,11 +2401,14 @@
 
         const buildFallbackIframe = () => {
           const iframe = document.createElement('iframe');
-          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=0&origin=${encodeURIComponent(window.location.origin)}`;
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=0&cc_load_policy=0&iv_load_policy=3&origin=${encodeURIComponent(window.location.origin)}`;
           iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
           iframe.allowFullscreen = true;
           host.appendChild(iframe);
-          iframe.addEventListener('load', () => startPlaybackController(iframe, false, lastKnownYtTime), { once: true });
+          iframe.addEventListener('load', () => {
+            startPlaybackController(iframe, false, lastKnownYtTime);
+            scheduleCaptionGuard();
+          }, { once: true });
         };
 
         ensureYouTubeApiScript();
@@ -2371,11 +2422,15 @@
                 rel: 0,
                 modestbranding: 1,
                 playsinline: 1,
+                cc_load_policy: 0,
+                iv_load_policy: 3,
                 origin: window.location.origin
               },
               events: {
                 onReady: (ev) => {
                   const iframe = host.querySelector('iframe');
+                  disableYtCaptions(ev.target);
+                  scheduleCaptionGuard(ev.target);
                   try {
                     const volBar = document.getElementById('volumeBar');
                     const vol = volBar ? Number(volBar.value) : 100;
@@ -2393,6 +2448,8 @@
                   if (ev.data === window.YT.PlayerState.PLAYING) {
                     lastKnownYtState = 1;
                     clearPlaybackTimers();
+                    disableYtCaptions(ev.target);
+                    scheduleCaptionGuard(ev.target);
                     if (playBtn) playBtn.textContent = t('pauseBtn');
                   } else if (ev.data === window.YT.PlayerState.PAUSED) {
                     lastKnownYtState = 2;
@@ -2414,6 +2471,7 @@
 
       function destroyYtPlayer() {
         clearPlaybackTimers();
+        clearCaptionGuardTimers();
         playbackTriggerToken += 1;
         try {
           if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') {
