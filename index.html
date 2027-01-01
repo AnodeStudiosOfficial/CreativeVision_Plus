@@ -691,8 +691,8 @@
                 id="langSelect"
                 class="mt-2 w-full rounded-lg border border-white/15 bg-[#06070c] px-2.5 py-1.5 font-mono-tv text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none"
               >
-                <option value="tr" selected>Türkçe (TR)</option>
-                <option value="en">English (EN)</option>
+                <option value="en" selected>English (EN)</option>
+                <option value="tr">Türkçe (TR)</option>
                 <option value="zh">中文 (ZH)</option>
                 <option value="ko">한국어 (KO)</option>
                 <option value="ru">Русский (RU)</option>
@@ -786,6 +786,12 @@
         <div id="episodeGrid" class="hidden grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
+
+    <footer class="mt-12 border-t border-white/10 pt-5 text-center">
+      <p class="font-mono-tv text-[11px] text-zinc-400">
+        More movies, episodes, and film series will be added in the future. Enjoy.
+      </p>
+    </footer>
   </main>
 
   <!-- Intro Overlay -->
@@ -913,8 +919,8 @@
   <div id="cvEasterEgg" class="cv-easter-egg" aria-hidden="true">
     <div class="cv-easter-egg-box">
       <div class="mb-2 font-mono-tv text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-300" data-i18n="signalCaught">● SİNYAL YAKALANDI</div>
-      <div data-text="My head, my rules, smile, you're on the air" class="glitch-title text-xl font-black sm:text-3xl">
-        My head, my rules, smile, you're on the air
+      <div data-text="ABSOLUTE CINEMA!!!" class="glitch-title text-xl font-black sm:text-3xl">
+        ABSOLUTE CINEMA!!!
       </div>
     </div>
   </div>
@@ -1532,7 +1538,7 @@
       let currentWatchEpisode = null;
       let currentPlaybackRate = 1;
       let crtEnabled = true;
-      let currentLang = 'tr';
+      let currentLang = 'en';
       let settingsCloseTimer = null;
       let tvSliceTimer = null;
       let tvCanvasRaf = null;
@@ -2059,11 +2065,23 @@
           if (!ctx) return;
           const now = ctx.currentTime;
 
+          // Subtle output compressor/limiter so boosted UI cues stay punchy without clipping
+          const outBus = ctx.createDynamicsCompressor ? ctx.createDynamicsCompressor() : null;
+          if (outBus) {
+            outBus.threshold.setValueAtTime(-10, now);
+            outBus.knee.setValueAtTime(14, now);
+            outBus.ratio.setValueAtTime(6, now);
+            outBus.attack.setValueAtTime(0.003, now);
+            outBus.release.setValueAtTime(0.12, now);
+            outBus.connect(ctx.destination);
+          }
+          const destination = outBus || ctx.destination;
+
           if (type === 'focus') {
             // Smooth "wow" sweep: low-to-mid glide through a resonant bandpass formant filter
             const masterGain = ctx.createGain();
             masterGain.gain.setValueAtTime(0.0001, now);
-            masterGain.gain.linearRampToValueAtTime(0.055, now + 0.045);
+            masterGain.gain.linearRampToValueAtTime(0.16, now + 0.045);
             masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
 
             const filter = ctx.createBiquadFilter();
@@ -2086,13 +2104,13 @@
             osc2.frequency.exponentialRampToValueAtTime(490, now + 0.24);
 
             const osc2Gain = ctx.createGain();
-            osc2Gain.gain.setValueAtTime(0.35, now);
+            osc2Gain.gain.setValueAtTime(0.42, now);
 
             osc1.connect(filter);
             osc2.connect(osc2Gain);
             osc2Gain.connect(filter);
             filter.connect(masterGain);
-            masterGain.connect(ctx.destination);
+            masterGain.connect(destination);
 
             osc1.start(now);
             osc2.start(now);
@@ -2104,7 +2122,7 @@
           if (type === 'back') {
             const masterGain = ctx.createGain();
             masterGain.gain.setValueAtTime(0.0001, now);
-            masterGain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+            masterGain.gain.linearRampToValueAtTime(0.17, now + 0.02);
             masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
 
             const filter = ctx.createBiquadFilter();
@@ -2120,7 +2138,7 @@
 
             osc.connect(filter);
             filter.connect(masterGain);
-            masterGain.connect(ctx.destination);
+            masterGain.connect(destination);
             osc.start(now);
             osc.stop(now + 0.19);
             return;
@@ -2134,10 +2152,10 @@
               osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
               osc.frequency.setValueAtTime(freq, t0);
               gain.gain.setValueAtTime(0.0001, t0);
-              gain.gain.linearRampToValueAtTime(0.04, t0 + 0.04);
+              gain.gain.linearRampToValueAtTime(0.13, t0 + 0.04);
               gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
               osc.connect(gain);
-              gain.connect(ctx.destination);
+              gain.connect(destination);
               osc.start(t0);
               osc.stop(t0 + 0.7);
             });
@@ -2146,7 +2164,7 @@
 
           const masterGain = ctx.createGain();
           masterGain.gain.setValueAtTime(0.0001, now);
-          masterGain.gain.linearRampToValueAtTime(0.055, now + 0.015);
+          masterGain.gain.linearRampToValueAtTime(0.18, now + 0.015);
           masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
 
           const filter = ctx.createBiquadFilter();
@@ -2162,12 +2180,12 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, t0);
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(0.05, t0 + 0.012);
+            gain.gain.linearRampToValueAtTime(0.16, t0 + 0.012);
             gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
             osc.connect(gain);
             gain.connect(filter);
             filter.connect(masterGain);
-            masterGain.connect(ctx.destination);
+            masterGain.connect(destination);
             osc.start(t0);
             osc.stop(t0 + 0.17);
           });
@@ -3518,7 +3536,7 @@
         easterEggTriggeredThisLoad = false;
         easterEggActive = false;
 
-        let savedLang = 'tr';
+        let savedLang = 'en';
         try {
           const stored = localStorage.getItem(LANG_STORAGE_KEY);
           if (stored && I18N[stored]) savedLang = stored;
