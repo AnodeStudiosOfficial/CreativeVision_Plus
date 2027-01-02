@@ -237,10 +237,36 @@
       display: none;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.24s ease;
     }
 
     .intro-overlay.is-open { display: flex; opacity: 1; pointer-events: auto; }
+
+    .intro-overlay.is-closing {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .intro-overlay.is-closing .intro-content {
+      opacity: 0;
+      transform: translate3d(38px, 8px, 0) scale(0.975);
+      filter: blur(3px);
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), filter 0.2s ease;
+    }
+
+    .intro-overlay.is-closing .intro-actions .cv-btn {
+      opacity: 0;
+      transform: translate3d(26px, 0, 0) scale(0.96);
+      transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .intro-overlay.is-closing .intro-bg-media {
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
 
     .intro-bg-layer {
       position: absolute;
@@ -256,18 +282,41 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.08);
+      transform: scale(1.1);
       opacity: 0;
       will-change: transform, opacity;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, filter 0.45s ease;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, filter 0.35s ease;
       pointer-events: none !important;
     }
 
     .intro-overlay.is-open .intro-bg-media.is-visible { transform: scale(1); opacity: 1; }
 
     .intro-content {
-      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+      opacity: 0;
+      transform: translate3d(-44px, 12px, 0) scale(0.98);
+      will-change: transform, opacity, filter;
+      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, transform 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, filter 0.34s ease;
     }
+
+    .intro-overlay.is-open .intro-content {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .intro-actions .cv-btn {
+      opacity: 0;
+      transform: translate3d(-28px, 6px, 0) scale(0.95);
+      will-change: transform, opacity;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .intro-overlay.is-open .intro-actions .cv-btn {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .intro-overlay.is-open .intro-actions .cv-btn:nth-child(1) { transition-delay: 0.14s; }
+    .intro-overlay.is-open .intro-actions .cv-btn:nth-child(2) { transition-delay: 0.22s; }
 
     .intro-scrim { transition: opacity 0.45s ease; }
 
@@ -616,6 +665,32 @@
       .cv-settings-popover.is-genie-closing {
         animation: none !important;
       }
+      .home-enter-item {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* Home Screen Staggered Entrance */
+    @keyframes cv-home-rise {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .home-enter-item {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
+
+    body.is-home-ready .home-enter-item {
+      animation: cv-home-rise 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
     }
   </style>
 </head>
@@ -627,7 +702,7 @@
   <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#06070c]/92 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-6 sm:py-3">
       <button type="button" id="brandLogoBtn" data-action="clear-series" class="cv-btn flex shrink-0 items-center rounded-xl px-2 py-1 text-left hover:bg-white/5">
-        <span data-text="CreativeVision+" class="glitch-title brand-glitch">CreativeVision<span class="text-cyan-400">+</span></span>
+        <span data-text="CreativeVision" class="glitch-title brand-glitch">CreativeVision</span><span class="brand-glitch text-cyan-400">+</span>
       </button>
 
       <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Dizi Navigasyonu">
@@ -714,7 +789,7 @@
               data-action="open-changelog"
               class="cv-btn w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-left font-mono-tv text-xs font-semibold text-cyan-200 hover:border-cyan-400/60 hover:bg-white/10"
               data-i18n="changelogBtn"
-            >What's New (v1.4.2)</button>
+            >What's New (v1.5.1)</button>
           </div>
         </div>
       </div>
@@ -725,18 +800,18 @@
   <main class="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-8 sm:px-6 sm:pt-24 lg:pt-28 lg:pb-12">
     <section class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
-        <h1 id="heroTitle" data-text="CreativeVision+" class="glitch-title block text-5xl font-black leading-[1.06] sm:text-6xl xl:text-7xl">CreativeVision+</h1>
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base" data-i18n="heroDesc">
+        <h1 id="heroTitle" data-text="CreativeVision+" class="home-enter-item glitch-title block text-5xl font-black leading-[1.06] sm:text-6xl xl:text-7xl" style="--enter-delay: 60ms;">CreativeVision<span class="text-cyan-400">+</span></h1>
+        <p class="home-enter-item mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base" style="--enter-delay: 140ms;" data-i18n="heroDesc">
           Retro 4:3 CRT deneyimiyle Puzzlevision evreni, özel film serileri ve sinema yayınları tek ekranda.
         </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
+        <div class="home-enter-item mt-7 flex flex-wrap items-center gap-3" style="--enter-delay: 220ms;">
           <button type="button" data-action="open-catalog" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-purple-600/30 hover:brightness-110" data-i18n="exploreCta">Dizileri Keşfet</button>
           <span class="inline-flex items-center rounded-2xl border border-white/15 bg-white/10 px-4 py-3 font-mono-tv text-xs font-semibold text-cyan-200" data-i18n="catalogStats">2 Dizi • 5 Film</span>
         </div>
       </div>
 
       <!-- 4:3 CRT Monitor -->
-      <div class="lg:col-span-5">
+      <div class="home-enter-item lg:col-span-5" style="--enter-delay: 180ms;">
         <div class="crt-shell rounded-3xl p-4 sm:p-5">
           <div class="mb-3 flex items-center justify-between gap-2">
             <div id="tvStatusWrap" class="flex items-center gap-2 font-mono-tv text-xs font-bold text-amber-400">
@@ -765,7 +840,18 @@
     </section>
 
     <!-- Content Hierarchy -->
-    <section id="catalogSection" class="mt-8 sm:mt-10">
+    <section id="latestSection" class="home-enter-item mt-8 sm:mt-10" style="--enter-delay: 280ms;">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-amber-400"></span>
+          <h2 class="text-lg font-extrabold tracking-tight text-white sm:text-xl" data-i18n="latestHeading">Yeni Eklenenler</h2>
+        </div>
+        <span class="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider text-amber-300" data-i18n="tvNew">YENİ EKLENDİ</span>
+      </div>
+      <div id="latestGrid" class="grid gap-4 sm:grid-cols-3 sm:gap-5"></div>
+    </section>
+
+    <section id="catalogSection" class="home-enter-item mt-8 sm:mt-10" style="--enter-delay: 340ms;">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl" data-i18n="catalogHeading">Katalog</h2>
@@ -823,7 +909,7 @@
       </div>
       <h2 id="introTitle" class="text-3xl font-black tracking-tight text-white drop-shadow-lg sm:text-5xl">Bölüm Başlığı</h2>
       <p id="introDesc" class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">Bölüm açıklaması.</p>
-      <div class="mt-7 flex flex-wrap items-center gap-3">
+      <div class="intro-actions mt-7 flex flex-wrap items-center gap-3">
         <button type="button" data-action="watch-intro-episode" class="cv-btn rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/30 hover:brightness-110" data-i18n="watchBtn">▶ İzle</button>
         <button type="button" data-action="close-intro" class="cv-btn rounded-2xl border border-white/25 bg-black/60 px-7 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20" data-i18n="backToEpisodes">← Bölümlere Dön</button>
       </div>
@@ -943,7 +1029,7 @@
       const EASTER_EGG_CLICKS_REQUIRED = 5;
       const EASTER_EGG_HOLD_MS = 2600;
       const LANG_STORAGE_KEY = 'cv_lang';
-      const APP_VERSION = 'v1.4.4';
+      const APP_VERSION = 'v1.5.1';
       const CHANGELOG_STORAGE_KEY = 'cv_seen_version';
 
       const CHANGELOG_NOTES = {
@@ -952,8 +1038,9 @@
           button: 'Anladım, başla',
           menuLabel: `Güncelleme Notları (${APP_VERSION})`,
           items: [
-            'Yeni bölüm eklendi: No TV Make Mario Okie Dokie.',
-            'Yeni film eklendi: WOTFI 2025.'
+            'Ana ekran yenilendi.',
+            'Puzzle Vision 2. sezon yayınlandı.',
+            'Ses efektleri yenilendi.'
           ]
         },
         en: {
@@ -961,8 +1048,9 @@
           button: "Got it, let's watch",
           menuLabel: `What's New (${APP_VERSION})`,
           items: [
-            'New episode added: No TV Make Mario Okie Dokie.',
-            'New movie added: WOTFI 2025.'
+            'Home screen refreshed.',
+            'Puzzle Vision Season 2 released.',
+            'Sound effects updated.'
           ]
         }
       };
@@ -992,6 +1080,7 @@
           tvLive: 'YAYINDA • ÖNİZLEME',
           tvNew: 'YENİ EKLENDİ',
           tvThumbAlt: 'Yayın önizleme karesi',
+          latestHeading: 'Yeni Eklenenler',
           catalogHeading: 'Katalog',
           backToSeries: '← Dizilere Dön',
           backToSeasons: '← Sezonlara Dön',
@@ -1001,11 +1090,12 @@
           seasonDesc: '{title} 1. sezon bölümleri.',
           season2Badge: '2. Sezon',
           season2Title: '2. Sezon',
-          season2Desc: '{title} 2. sezon bölümleri hazırlanıyor.',
+          season2Desc: '{title} 2. sezon bölümleri.',
           comingSoonBadge: 'Yakında',
           comingSoonToast: '2. Sezon yakında eklenecek.',
           pvMovieBadge: 'Film',
           pvMovieDesc: 'Puzzlevision uzun metraj filmi (hikaye devamı).',
+          wotfi2024Desc: '2. Sezon 11. bölüm sonrası hikaye devamı (WOTFI 2024).',
           openMovie: 'Filmi İzle',
           openEpisodes: 'Bölümleri Aç',
           seriesSeasonSub: 'Sezon seçin',
@@ -1050,25 +1140,36 @@
           brandTitle: 'CreativeVision+',
           seriesMeta: {
             puzzlevision: { title: 'Puzzlevision', badge: 'Dizi', desc: 'Puzzlevision yayın serisi (Bölüm 1-4).' },
-            cav: { title: 'Calling All Villains', badge: 'Dizi', desc: 'Mr. Puzzles ve kötü karakterlerin özel yarışması.' },
+            cav: { title: 'Calling All Villains', badge: 'Dizi', desc: "Mr. Puzzles ve kötü karakterlerin özel yarışması." },
             wotfi: { title: 'SMG4: War of the Fat Italians (WOTFI)', badge: 'Film Serisi', desc: 'War of the Fat Italians film serisi.' },
             movies: { title: 'Filmler', badge: 'Film', desc: 'Özel uzun metraj yayınlar ve sinema filmleri.' }
           },
           episodeText: {
-            'pv-1': { title: 'Puzzlevision — Bölüm 1', description: 'Puzzlevision dizisi 1. bölüm.' },
-            'pv-2': { title: 'Puzzlevision — Bölüm 2', description: 'Puzzlevision dizisi 2. bölüm.' },
-            'pv-3': { title: 'Puzzlevision — Bölüm 3', description: 'Puzzlevision dizisi 3. bölüm.' },
-            'pv-4': { title: 'Puzzlevision — Bölüm 4', description: 'Puzzlevision dizisi 4. bölüm.' },
-            'pv-5': { title: 'Puzzlevision — Bölüm 5', description: 'Puzzlevision dizisi 5. bölüm.' },
-            'cav-1': { title: 'Calling All Villains — Bölüm 1', description: "Calling All Villains, Mr. Puzzles'ın kötü karakterlerin lideri olmak için düzenlenen bir yarışmaya katılmasını konu alan animasyon dizisidir." },
-            'wotfi-1': { title: 'WOTFI 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 özel yayını.' },
-            'wotfi-2': { title: 'WOTFI 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 özel yayını.' },
-            'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 özel yayını.' },
-            'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 özel yayını.' },
-            'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 özel yayını.' },
-            'wotfi-6': { title: 'WOTFI 2025', description: 'SMG4: War of the Fat Italians (WOTFI) 2025 özel yayını.' },
-            'movie-pv': { title: 'Puzzlevision Filmi', description: 'Something unusual happening today, something had never before...' },
-            'movie-smg4-end': { title: 'SMG4 : SON', description: 'SMG4 : THE END özel filmi.' }
+            'pv-1': { title: 'No TV Make Mario Okie Dokie', description: 'Puzzlevision 1. Sezon 1. Bölüm' },
+            'pv-2': { title: "Mario's Mysteries", description: 'Puzzlevision 1. Sezon 2. Bölüm' },
+            'pv-3': { title: 'Once Upon An SMG4', description: 'Puzzlevision 1. Sezon 3. Bölüm' },
+            'pv-4': { title: "Scooby Mario, Where'd You Go!", description: 'Puzzlevision 1. Sezon 4. Bölüm' },
+            'pv-5': { title: "Mr. Puzzles' Incredible Game Show Spectacular!", description: 'Puzzlevision 1. Sezon 5. Bölüm' },
+            'pv2-1': { title: 'Mario The Exploro', description: 'Puzzlevision 2. Sezon 1. Bölüm' },
+            'pv2-2': { title: 'MEME HUNTERS', description: 'Puzzlevision 2. Sezon 2. Bölüm' },
+            'pv2-3': { title: 'SMG4 and the Meme Factory', description: 'Puzzlevision 2. Sezon 3. Bölüm' },
+            'pv2-4': { title: 'Despicable Mr. Puzzles', description: 'Puzzlevision 2. Sezon 4. Bölüm' },
+            'pv2-5': { title: "A Night At SMG4's...", description: 'Puzzlevision 2. Sezon 5. Bölüm' },
+            'pv2-6': { title: 'SMG4 INSIDE OUT', description: 'Puzzlevision 2. Sezon 6. Bölüm' },
+            'pv2-7': { title: 'Mario Loses His Mustache', description: 'Puzzlevision 2. Sezon 7. Bölüm' },
+            'pv2-8': { title: "Mr. Puzzles' Lowest Point", description: 'Puzzlevision 2. Sezon 8. Bölüm' },
+            'pv2-9': { title: 'Mr. Puzzles Clubhouse', description: 'Puzzlevision 2. Sezon 9. Bölüm' },
+            'pv2-10': { title: 'Welcome To Puzzle Park', description: 'Puzzlevision 2. Sezon 10. Bölüm' },
+            'pv2-11': { title: 'Step Right Up', description: 'Puzzlevision 2. Sezon 11. Bölüm' },
+            'cav-1': { title: 'Calling All Villains', description: "Mr. Puzzles'ın kötü karakterler yarışması." },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'WOTFI 2020 özel yayını.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'WOTFI 2021 özel yayını.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'WOTFI 2022 özel yayını.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'WOTFI 2023 özel yayını.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'WOTFI 2024 özel yayını.' },
+            'wotfi-6': { title: 'WOTFI 2025', description: 'WOTFI 2025 özel yayını.' },
+            'movie-pv': { title: 'Puzzlevision Movie', description: 'Something unusual happening today, something had never before...' },
+            'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END özel filmi.' }
           }
         },
         en: {
@@ -1095,6 +1196,7 @@
           tvLive: 'LIVE • PREVIEW',
           tvNew: 'NEWLY ADDED',
           tvThumbAlt: 'Broadcast preview frame',
+          latestHeading: 'Newly Added',
           catalogHeading: 'Catalog',
           backToSeries: '← Back to Series',
           backToSeasons: '← Back to Seasons',
@@ -1104,11 +1206,12 @@
           seasonDesc: '{title} Season 1 episodes.',
           season2Badge: 'Season 2',
           season2Title: 'Season 2',
-          season2Desc: '{title} Season 2 episodes are in progress.',
+          season2Desc: '{title} Season 2 episodes.',
           comingSoonBadge: 'Coming Soon',
           comingSoonToast: 'Season 2 is coming soon.',
           pvMovieBadge: 'Movie',
           pvMovieDesc: 'Puzzlevision feature film (story continuation).',
+          wotfi2024Desc: 'Story continuation after Season 2 Episode 11 (WOTFI 2024).',
           openMovie: 'Watch Movie',
           openEpisodes: 'Open Episodes',
           seriesSeasonSub: 'Select a season',
@@ -1158,18 +1261,29 @@
             movies: { title: 'Movies', badge: 'Movie', desc: 'Special feature broadcasts and cinema movies.' }
           },
           episodeText: {
-            'pv-1': { title: 'Puzzlevision — Episode 1', description: 'Puzzlevision series Episode 1.' },
-            'pv-2': { title: 'Puzzlevision — Episode 2', description: 'Puzzlevision series Episode 2.' },
-            'pv-3': { title: 'Puzzlevision — Episode 3', description: 'Puzzlevision series Episode 3.' },
-            'pv-4': { title: 'Puzzlevision — Episode 4', description: 'Puzzlevision series Episode 4.' },
-            'pv-5': { title: 'Puzzlevision — Episode 5', description: 'Puzzlevision series Episode 5.' },
-            'cav-1': { title: 'Calling All Villains — Episode 1', description: 'Calling All Villains follows Mr. Puzzles entering a contest to become leader of the villains.' },
-            'wotfi-1': { title: 'WOTFI 2020', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 special.' },
-            'wotfi-2': { title: 'WOTFI 2021', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 special.' },
-            'wotfi-3': { title: 'WOTFI 2022', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 special.' },
-            'wotfi-4': { title: 'WOTFI 2023', description: 'SMG4: War of the Fat Italians (WOTFI) 2023 special.' },
-            'wotfi-5': { title: 'WOTFI 2024', description: 'SMG4: War of the Fat Italians (WOTFI) 2024 special.' },
-            'wotfi-6': { title: 'WOTFI 2025', description: 'SMG4: War of the Fat Italians (WOTFI) 2025 special.' },
+            'pv-1': { title: 'No TV Make Mario Okie Dokie', description: 'Puzzlevision Season 1 Episode 1' },
+            'pv-2': { title: "Mario's Mysteries", description: 'Puzzlevision Season 1 Episode 2' },
+            'pv-3': { title: 'Once Upon An SMG4', description: 'Puzzlevision Season 1 Episode 3' },
+            'pv-4': { title: "Scooby Mario, Where'd You Go!", description: 'Puzzlevision Season 1 Episode 4' },
+            'pv-5': { title: "Mr. Puzzles' Incredible Game Show Spectacular!", description: 'Puzzlevision Season 1 Episode 5' },
+            'pv2-1': { title: 'Mario The Exploro', description: 'Puzzlevision Season 2 Episode 1' },
+            'pv2-2': { title: 'MEME HUNTERS', description: 'Puzzlevision Season 2 Episode 2' },
+            'pv2-3': { title: 'SMG4 and the Meme Factory', description: 'Puzzlevision Season 2 Episode 3' },
+            'pv2-4': { title: 'Despicable Mr. Puzzles', description: 'Puzzlevision Season 2 Episode 4' },
+            'pv2-5': { title: "A Night At SMG4's...", description: 'Puzzlevision Season 2 Episode 5' },
+            'pv2-6': { title: 'SMG4 INSIDE OUT', description: 'Puzzlevision Season 2 Episode 6' },
+            'pv2-7': { title: 'Mario Loses His Mustache', description: 'Puzzlevision Season 2 Episode 7' },
+            'pv2-8': { title: "Mr. Puzzles' Lowest Point", description: 'Puzzlevision Season 2 Episode 8' },
+            'pv2-9': { title: 'Mr. Puzzles Clubhouse', description: 'Puzzlevision Season 2 Episode 9' },
+            'pv2-10': { title: 'Welcome To Puzzle Park', description: 'Puzzlevision Season 2 Episode 10' },
+            'pv2-11': { title: 'Step Right Up', description: 'Puzzlevision Season 2 Episode 11' },
+            'cav-1': { title: 'Calling All Villains', description: 'Mr. Puzzles villain contest.' },
+            'wotfi-1': { title: 'WOTFI 2020', description: 'WOTFI 2020 special.' },
+            'wotfi-2': { title: 'WOTFI 2021', description: 'WOTFI 2021 special.' },
+            'wotfi-3': { title: 'WOTFI 2022', description: 'WOTFI 2022 special.' },
+            'wotfi-4': { title: 'WOTFI 2023', description: 'WOTFI 2023 special.' },
+            'wotfi-5': { title: 'WOTFI 2024', description: 'WOTFI 2024 special.' },
+            'wotfi-6': { title: 'WOTFI 2025', description: 'WOTFI 2025 special.' },
             'movie-pv': { title: 'Puzzlevision Movie', description: 'Something unusual happening today, something had never before...' },
             'movie-smg4-end': { title: 'SMG4 : THE END', description: 'SMG4 : THE END special movie.' }
           }
@@ -1620,12 +1734,23 @@
       ];
 
       const EPISODES = [
-        { id: 'pv-1', seriesId: 'puzzlevision', season: 1, code: 'PV-01', title: 'Puzzlevision — Bölüm 1', ytId: 'TY_KfnBh4LM', description: 'Puzzlevision dizisi 1. bölüm.' },
-        { id: 'pv-2', seriesId: 'puzzlevision', season: 1, code: 'PV-02', title: 'Puzzlevision — Bölüm 2', ytId: '9HQ1bICw6tc', description: 'Puzzlevision dizisi 2. bölüm.' },
-        { id: 'pv-3', seriesId: 'puzzlevision', season: 1, code: 'PV-03', title: 'Puzzlevision — Bölüm 3', ytId: 'lT64EZAt9LE', description: 'Puzzlevision dizisi 3. bölüm.' },
-        { id: 'pv-4', seriesId: 'puzzlevision', season: 1, code: 'PV-04', title: 'Puzzlevision — Bölüm 4', ytId: '7o7onT77z_k', description: 'Puzzlevision dizisi 4. bölüm.' },
-        { id: 'pv-5', seriesId: 'puzzlevision', season: 1, code: 'PV-05', title: 'Puzzlevision — Bölüm 5', ytId: 'aqmsv9YIdgM', description: 'Puzzlevision dizisi 5. bölüm.' },
-        { id: 'cav-1', seriesId: 'cav', season: 1, code: 'CAV-01', title: 'Calling All Villains — Bölüm 1', ytId: '3AFJtcP2cp0', description: "Calling All Villains, Mr. Puzzles'ın kötü karakterlerin lideri olmak için düzenlenen bir yarışmaya katılmasını konu alan animasyon dizisidir." },
+        { id: 'pv-1', seriesId: 'puzzlevision', season: 1, code: 'PV-01', title: 'No TV Make Mario Okie Dokie', ytId: 'TY_KfnBh4LM', description: 'Puzzlevision Season 1 Episode 1' },
+        { id: 'pv-2', seriesId: 'puzzlevision', season: 1, code: 'PV-02', title: "Mario's Mysteries", ytId: '9HQ1bICw6tc', description: 'Puzzlevision Season 1 Episode 2' },
+        { id: 'pv-3', seriesId: 'puzzlevision', season: 1, code: 'PV-03', title: 'Once Upon An SMG4', ytId: 'lT64EZAt9LE', description: 'Puzzlevision Season 1 Episode 3' },
+        { id: 'pv-4', seriesId: 'puzzlevision', season: 1, code: 'PV-04', title: "Scooby Mario, Where'd You Go!", ytId: '7o7onT77z_k', description: 'Puzzlevision Season 1 Episode 4' },
+        { id: 'pv-5', seriesId: 'puzzlevision', season: 1, code: 'PV-05', title: "Mr. Puzzles' Incredible Game Show Spectacular!", ytId: 'aqmsv9YIdgM', description: 'Puzzlevision Season 1 Episode 5' },
+        { id: 'pv2-1', seriesId: 'puzzlevision', season: 2, code: 'PV2-01', title: 'Mario The Exploro', ytId: 'JwF_GYRpx3k', description: 'Puzzlevision Season 2 Episode 1' },
+        { id: 'pv2-2', seriesId: 'puzzlevision', season: 2, code: 'PV2-02', title: 'MEME HUNTERS', ytId: 'ryTJNSLt-m0', description: 'Puzzlevision Season 2 Episode 2' },
+        { id: 'pv2-3', seriesId: 'puzzlevision', season: 2, code: 'PV2-03', title: 'SMG4 and the Meme Factory', ytId: 'yd-c-yp2_H8', description: 'Puzzlevision Season 2 Episode 3' },
+        { id: 'pv2-4', seriesId: 'puzzlevision', season: 2, code: 'PV2-04', title: 'Despicable Mr. Puzzles', ytId: 'L1xqNvs2BDs', description: 'Puzzlevision Season 2 Episode 4' },
+        { id: 'pv2-5', seriesId: 'puzzlevision', season: 2, code: 'PV2-05', title: "A Night At SMG4's...", ytId: 'O4xLCpUuoJ8', description: 'Puzzlevision Season 2 Episode 5' },
+        { id: 'pv2-6', seriesId: 'puzzlevision', season: 2, code: 'PV2-06', title: 'SMG4 INSIDE OUT', ytId: 'uPxCAYzQo2M', description: 'Puzzlevision Season 2 Episode 6' },
+        { id: 'pv2-7', seriesId: 'puzzlevision', season: 2, code: 'PV2-07', title: 'Mario Loses His Mustache', ytId: 'f3fj748b9iw', description: 'Puzzlevision Season 2 Episode 7' },
+        { id: 'pv2-8', seriesId: 'puzzlevision', season: 2, code: 'PV2-08', title: "Mr. Puzzles' Lowest Point", ytId: 'WePk5U1XxHs', description: 'Puzzlevision Season 2 Episode 8' },
+        { id: 'pv2-9', seriesId: 'puzzlevision', season: 2, code: 'PV2-09', title: 'Mr. Puzzles Clubhouse', ytId: 'XOBNeMCK7lE', description: 'Puzzlevision Season 2 Episode 9' },
+        { id: 'pv2-10', seriesId: 'puzzlevision', season: 2, code: 'PV2-10', title: 'Welcome To Puzzle Park', ytId: 'H2VCD-CivJ8', description: 'Puzzlevision Season 2 Episode 10' },
+        { id: 'pv2-11', seriesId: 'puzzlevision', season: 2, code: 'PV2-11', title: 'Step Right Up', ytId: 'K4EH0lgz2HA', description: 'Puzzlevision Season 2 Episode 11' },
+        { id: 'cav-1', seriesId: 'cav', season: 1, code: 'CAV-01', title: 'Calling All Villains', ytId: '3AFJtcP2cp0', description: "Mr. Puzzles'ın kötü karakterler yarışması." },
         { id: 'wotfi-1', seriesId: 'wotfi', season: 1, code: 'WOTFI-01', title: 'WOTFI 2020', ytId: 'oJfP5ozxVL8', description: 'SMG4: War of the Fat Italians (WOTFI) 2020 özel yayını.' },
         { id: 'wotfi-2', seriesId: 'wotfi', season: 1, code: 'WOTFI-02', title: 'WOTFI 2021', ytId: 'vEWR3NtcneY', description: 'SMG4: War of the Fat Italians (WOTFI) 2021 özel yayını.' },
         { id: 'wotfi-3', seriesId: 'wotfi', season: 1, code: 'WOTFI-03', title: 'WOTFI 2022', ytId: 'gk1hKEJMtPo', description: 'SMG4: War of the Fat Italians (WOTFI) 2022 özel yayını.' },
@@ -1647,6 +1772,7 @@
       let crtEnabled = true;
       let currentLang = 'en';
       let settingsCloseTimer = null;
+      let changelogAutoCloseTimer = null;
       let tvSliceTimer = null;
       let tvZapCount = 0;
       let latestTvCursor = 0;
@@ -1680,6 +1806,7 @@
       let easterEggHideTimer = null;
       let tvSliceToken = 0;
       let introLoadToken = 0;
+      let introCloseTimer = null;
       let stickyFullscreen = false;
       let fullscreenReenterTimer = null;
       let autoNextCancelledForEpId = null;
@@ -1728,6 +1855,9 @@
         if (!ep) return null;
         if (ep.id === 'pv-5') {
           return EPISODES.find(e => e.id === 'movie-pv') || null;
+        }
+        if (ep.id === 'pv2-11') {
+          return EPISODES.find(e => e.id === 'wotfi-5') || null;
         }
         const sameSeason = EPISODES.filter(e => e.seriesId === ep.seriesId && (e.season || 1) === (ep.season || 1));
         const idx = sameSeason.findIndex(e => e.id === ep.id);
@@ -2050,14 +2180,15 @@
           }
         }, HUD_IDLE_MS);
       }
+      const NEWLY_ADDED_IDS = ['pv2-11', 'pv2-10', 'pv2-9'];
 
       function syncTvStatusBadge(ep) {
         const wrap = document.getElementById('tvStatusWrap');
         const dot = document.getElementById('tvStatusDot');
         const label = document.getElementById('tvStatusLabel');
         if (!wrap || !dot || !label) return;
-        const featuredIds = ['wotfi-6', 'pv-1', ...EPISODES.slice(-2).map(item => item.id)];
-        const isLatest = Boolean(ep && featuredIds.includes(ep.id));
+        const isSeason2 = Boolean(ep && ep.seriesId === 'puzzlevision' && ep.season === 2);
+        const isLatest = Boolean(ep && (NEWLY_ADDED_IDS.includes(ep.id) || isSeason2));
         wrap.classList.toggle('text-amber-400', isLatest);
         wrap.classList.toggle('text-emerald-300', !isLatest);
         dot.classList.toggle('bg-amber-400', isLatest);
@@ -2089,1055 +2220,370 @@
         syncTvStatusBadge(currentTvEpisode);
         if (badge) badge.textContent = currentTvEpisode.code;
         if (titleEl) titleEl.textContent = epText.title;
-        if (metaEl) metaEl.textContent = seriesText.title;
+        if (metaEl) {
+          if (isMovieLikeSeries(currentTvEpisode.seriesId)) {
+            metaEl.textContent = `${seriesText.title} • ${currentTvEpisode.code}`;
+          } else {
+            metaEl.textContent = epText.description;
+          }
+        }
 
-        if (withFlash && flash) {
+        if (flash && withFlash) {
           flash.classList.add('active');
-          setTimeout(() => flash.classList.remove('active'), 190);
+          setTimeout(() => flash.classList.remove('active'), 200);
         }
 
-        prefetchEpisodeThumb(list[(idx + 1) % list.length]);
-
-        if (thumb && currentTvEpisode.ytId) {
-          const epRef = currentTvEpisode;
-          const cached = thumbCache.get(`${epRef.fallbackThumbId || epRef.ytId}`);
-          if (cached && cached.status === 'loaded' && cached.url) {
-            thumb.onerror = null;
-            thumb.onload = null;
-            if (thumb.getAttribute('src') !== cached.url) thumb.src = cached.url;
-            thumb.style.opacity = '0.88';
-            return;
-          }
-          if (cached && cached.status === 'failed') {
-            thumb.style.opacity = '0';
-            return;
-          }
-          resolveEpisodeThumb(thumb, epRef, {
+        if (thumb) {
+          resolveEpisodeThumb(thumb, currentTvEpisode, {
             token: sliceToken,
-            isCurrent: () => tvSliceToken === sliceToken && currentTvEpisode === epRef,
-            onSuccess: () => { thumb.style.opacity = '0.88'; },
+            isCurrent: () => sliceToken === tvSliceToken,
+            onSuccess: () => { thumb.style.opacity = '1'; },
             onExhausted: () => { thumb.style.opacity = '0'; }
-          });
-        }
-      }
-
-      function startTvCanvasLoop() {
-        const canvas = document.getElementById('tvCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-        let tFrame = 0;
-
-        function render() {
-          const w = (canvas.width = 480);
-          const h = (canvas.height = 360);
-          const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, `hsl(${262 + Math.sin(tFrame * 0.02) * 28}, 68%, 14%)`);
-          grad.addColorStop(0.55, `hsl(${196 + Math.cos(tFrame * 0.018) * 24}, 72%, 11%)`);
-          grad.addColorStop(1, '#05060b');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          ctx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
-          ctx.lineWidth = 1;
-          const scanY = (tFrame * 2.4) % h;
-          ctx.beginPath();
-          ctx.moveTo(0, scanY);
-          ctx.lineTo(w, scanY);
-          ctx.stroke();
-
-          tFrame += 1;
-          tvCanvasRaf = requestAnimationFrame(render);
-        }
-
-        if (tvCanvasRaf) cancelAnimationFrame(tvCanvasRaf);
-        tvCanvasRaf = requestAnimationFrame(render);
-      }
-
-      function getUiAudioCtx() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        if (!uiAudioCtx) {
-          try { uiAudioCtx = new AudioCtx(); } catch (_) { return null; }
-        }
-        if (uiAudioCtx && uiAudioCtx.state === 'suspended') {
-          uiAudioCtx.resume().catch(() => {});
-        }
-        return uiAudioCtx;
-      }
-
-      function ensureYouTubeApiScript() {
-        if (window.YT && window.YT.Player) {
-          ytApiReady = true;
-          return;
-        }
-        if (document.getElementById('cvYtApiScript')) return;
-        const prevReady = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = () => {
-          ytApiReady = true;
-          if (typeof prevReady === 'function') {
-            try { prevReady(); } catch (_) {}
-          }
-        };
-        const tag = document.createElement('script');
-        tag.id = 'cvYtApiScript';
-        tag.src = 'https://www.youtube.com/iframe_api';
-        tag.async = true;
-        document.head.appendChild(tag);
-      }
-
-      function triggerYtUnmute(targetVol = 100) {
-        const vol = Math.max(1, Math.min(100, Number(targetVol) || 100));
-        userAudioUnlocked = true;
-        applyVolumeToPlayer(vol, true);
-      }
-
-      // PS3 (XMB)-inspired Web Audio API cues (with smooth "wow" formant sweep on focus)
-      function playXmbSound(type) {
-        try {
-          const ctx = getUiAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-
-          // Subtle output compressor/limiter so boosted UI cues stay punchy without clipping
-          const outBus = ctx.createDynamicsCompressor ? ctx.createDynamicsCompressor() : null;
-          if (outBus) {
-            outBus.threshold.setValueAtTime(-10, now);
-            outBus.knee.setValueAtTime(14, now);
-            outBus.ratio.setValueAtTime(6, now);
-            outBus.attack.setValueAtTime(0.003, now);
-            outBus.release.setValueAtTime(0.12, now);
-            outBus.connect(ctx.destination);
-          }
-          const destination = outBus || ctx.destination;
-
-          if (type === 'focus') {
-            // Smooth "wow" sweep: low-to-mid glide through a resonant bandpass formant filter
-            const masterGain = ctx.createGain();
-            masterGain.gain.setValueAtTime(0.0001, now);
-            masterGain.gain.linearRampToValueAtTime(0.16, now + 0.045);
-            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
-
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'bandpass';
-            filter.Q.setValueAtTime(4.2, now);
-            filter.frequency.setValueAtTime(340, now);
-            filter.frequency.exponentialRampToValueAtTime(1180, now + 0.11);
-            filter.frequency.exponentialRampToValueAtTime(520, now + 0.23);
-
-            const osc1 = ctx.createOscillator();
-            osc1.type = 'triangle';
-            osc1.frequency.setValueAtTime(210, now);
-            osc1.frequency.exponentialRampToValueAtTime(330, now + 0.14);
-            osc1.frequency.exponentialRampToValueAtTime(255, now + 0.24);
-
-            const osc2 = ctx.createOscillator();
-            osc2.type = 'sine';
-            osc2.frequency.setValueAtTime(420, now);
-            osc2.frequency.exponentialRampToValueAtTime(660, now + 0.13);
-            osc2.frequency.exponentialRampToValueAtTime(490, now + 0.24);
-
-            const osc2Gain = ctx.createGain();
-            osc2Gain.gain.setValueAtTime(0.42, now);
-
-            osc1.connect(filter);
-            osc2.connect(osc2Gain);
-            osc2Gain.connect(filter);
-            filter.connect(masterGain);
-            masterGain.connect(destination);
-
-            osc1.start(now);
-            osc2.start(now);
-            osc1.stop(now + 0.26);
-            osc2.stop(now + 0.26);
-            return;
-          }
-
-          if (type === 'back') {
-            const masterGain = ctx.createGain();
-            masterGain.gain.setValueAtTime(0.0001, now);
-            masterGain.gain.linearRampToValueAtTime(0.17, now + 0.02);
-            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.Q.setValueAtTime(1.8, now);
-            filter.frequency.setValueAtTime(1400, now);
-            filter.frequency.exponentialRampToValueAtTime(360, now + 0.17);
-
-            const osc = ctx.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(250, now + 0.16);
-
-            osc.connect(filter);
-            filter.connect(masterGain);
-            masterGain.connect(destination);
-            osc.start(now);
-            osc.stop(now + 0.19);
-            return;
-          }
-
-          if (type === 'launch') {
-            [293.66, 440.0, 587.33, 739.99, 880.0].forEach((freq, idx) => {
-              const t0 = now + idx * 0.05;
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-              osc.frequency.setValueAtTime(freq, t0);
-              gain.gain.setValueAtTime(0.0001, t0);
-              gain.gain.linearRampToValueAtTime(0.13, t0 + 0.04);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
-              osc.connect(gain);
-              gain.connect(destination);
-              osc.start(t0);
-              osc.stop(t0 + 0.7);
-            });
-            return;
-          }
-
-          const masterGain = ctx.createGain();
-          masterGain.gain.setValueAtTime(0.0001, now);
-          masterGain.gain.linearRampToValueAtTime(0.18, now + 0.015);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.Q.setValueAtTime(2.4, now);
-          filter.frequency.setValueAtTime(900, now);
-          filter.frequency.exponentialRampToValueAtTime(1950, now + 0.12);
-
-          [987.77, 1318.51].forEach((freq, idx) => {
-            const t0 = now + idx * 0.032;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, t0);
-            gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(0.16, t0 + 0.012);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
-            osc.connect(gain);
-            gain.connect(filter);
-            filter.connect(masterGain);
-            masterGain.connect(destination);
-            osc.start(t0);
-            osc.stop(t0 + 0.17);
-          });
-        } catch (_) {}
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toastBox');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('opacity-0', 'translate-y-4');
-        el.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.remove('opacity-100', 'translate-y-0');
-          el.classList.add('opacity-0', 'translate-y-4');
-        }, 2400);
-      }
-
-      function showSeekBadge(deltaSeconds) {
-        const badge = document.getElementById('cvSeekToast');
-        if (!badge) return;
-        badge.textContent = deltaSeconds < 0 ? `${deltaSeconds} sn` : `+${deltaSeconds} sn`;
-        badge.style.opacity = '1';
-        clearTimeout(seekToastTimer);
-        seekToastTimer = setTimeout(() => { badge.style.opacity = '0'; }, 650);
-      }
-
-      function triggerMrPuzzlesEasterEgg() {
-        const overlay = document.getElementById('cvEasterEgg');
-        if (!overlay || easterEggTriggeredThisLoad || easterEggActive) return;
-
-        easterEggTriggeredThisLoad = true;
-        easterEggActive = true;
-        playXmbSound('launch');
-
-        overlay.classList.remove('is-visible', 'is-leaving');
-        void overlay.offsetWidth;
-        overlay.classList.add('is-entering');
-
-        clearTimeout(easterEggHoldTimer);
-        clearTimeout(easterEggHideTimer);
-
-        easterEggHoldTimer = setTimeout(() => {
-          overlay.classList.remove('is-entering');
-          overlay.classList.add('is-visible');
-
-          easterEggHideTimer = setTimeout(() => {
-            overlay.classList.remove('is-visible');
-            overlay.classList.add('is-leaving');
-
-            easterEggHideTimer = setTimeout(() => {
-              overlay.classList.remove('is-entering', 'is-visible', 'is-leaving');
-              easterEggActive = false;
-            }, 680);
-          }, EASTER_EGG_HOLD_MS);
-        }, 720);
-      }
-
-      function registerBrandLogoClick() {
-        if (easterEggTriggeredThisLoad) return;
-        brandClickCount += 1;
-        clearTimeout(brandClickResetTimer);
-        brandClickResetTimer = setTimeout(() => { brandClickCount = 0; }, 1800);
-
-        if (brandClickCount >= EASTER_EGG_CLICKS_REQUIRED) {
-          brandClickCount = 0;
-          clearTimeout(brandClickResetTimer);
-          triggerMrPuzzlesEasterEgg();
-        }
-      }
-
-      function showChangelog(force = false) {
-        try {
-          const seenVersion = localStorage.getItem(CHANGELOG_STORAGE_KEY);
-          if (!force && seenVersion === APP_VERSION) return;
-        } catch (_) {
-          if (!force) return;
-        }
-        if (document.getElementById('changelogOverlay')) return;
-
-        const lang = currentLang === 'tr' ? 'tr' : 'en';
-        const data = CHANGELOG_NOTES[lang] || CHANGELOG_NOTES.en;
-
-        const overlay = document.createElement('div');
-        overlay.id = 'changelogOverlay';
-        overlay.setAttribute('role', 'dialog');
-        overlay.setAttribute('aria-modal', 'true');
-        overlay.style.cssText = [
-          'position: fixed',
-          'inset: 0',
-          'z-index: 9999',
-          'display: flex',
-          'align-items: center',
-          'justify-content: center',
-          'padding: 1rem',
-          'background: rgba(6, 7, 12, 0.78)',
-          'backdrop-filter: blur(10px)'
-        ].join(';');
-
-        overlay.innerHTML = `
-          <div class="w-full max-w-md rounded-3xl border border-cyan-400/35 bg-[#0e1019]/95 p-6 text-white shadow-2xl">
-            <div class="mb-2 font-mono-tv text-[11px] font-bold uppercase tracking-widest text-cyan-300">CreativeVision+ • ${APP_VERSION}</div>
-            <h2 class="text-xl font-black tracking-tight text-white">${data.title}</h2>
-            <ul class="mt-4 space-y-2 pl-5 text-sm leading-relaxed text-zinc-200 list-disc">
-              ${data.items.map(item => `<li>${item}</li>`).join('')}
-            </ul>
-            <button
-              type="button"
-              id="changelogCloseBtn"
-              class="cv-btn mt-6 w-full rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 hover:brightness-110"
-            >${data.button}</button>
-          </div>
-        `;
-
-        document.body.appendChild(overlay);
-        const closeBtn = document.getElementById('changelogCloseBtn');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', () => {
-            playXmbSound('select');
-            try { localStorage.setItem(CHANGELOG_STORAGE_KEY, APP_VERSION); } catch (_) {}
-            overlay.remove();
           });
         }
       }
 
       function startTvZapperLoop() {
         if (tvSliceTimer) clearInterval(tvSliceTimer);
-        tvZapCount = 0;
         tvSliceTimer = setInterval(() => {
-          const shell = document.getElementById('watchShell');
-          if (shell && shell.classList.contains('is-open')) return;
+          const latestPool = EPISODES.filter(ep => NEWLY_ADDED_IDS.includes(ep.id));
           tvZapCount += 1;
-          if (tvZapCount % 5 === 0) {
-            const featuredIds = ['wotfi-6', 'pv-1', ...EPISODES.slice(-2).map(item => item.id)];
-            const latestThree = EPISODES.filter(item => featuredIds.includes(item.id));
-            const featuredEp = latestThree[latestTvCursor % latestThree.length];
+          if (tvZapCount % 5 === 0 && latestPool.length) {
+            const pick = latestPool[latestTvCursor % latestPool.length];
             latestTvCursor += 1;
-            updateTvSlice(true, featuredEp);
+            updateTvSlice(true, pick);
           } else {
             updateTvSlice(true);
           }
         }, 5000);
       }
 
+      function startTvCanvasLoop() {
+        const canvas = document.getElementById('tvCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const render = () => {
+          const w = canvas.width = canvas.clientWidth || 320;
+          const h = canvas.height = canvas.clientHeight || 240;
+          if (ctx) {
+            ctx.fillStyle = '#070912';
+            ctx.fillRect(0, 0, w, h);
+          }
+          tvCanvasRaf = requestAnimationFrame(render);
+        };
+        if (tvCanvasRaf) cancelAnimationFrame(tvCanvasRaf);
+        tvCanvasRaf = requestAnimationFrame(render);
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('opacity-0', 'translate-y-4');
+        box.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', 'translate-y-4');
+        }, 2600);
+      }
+
+      function renderLatestVideos() {
+        const grid = document.getElementById('latestGrid');
+        if (!grid) return;
+        const latest = NEWLY_ADDED_IDS
+          .map(id => EPISODES.find(ep => ep.id === id))
+          .filter(Boolean);
+        grid.innerHTML = latest.map(ep => {
+          const series = getSeriesById(ep.seriesId);
+          const sText = getSeriesText(series);
+          const epText = getEpisodeText(ep);
+          return `
+            <button type="button" data-action="open-intro" data-ep-id="${ep.id}" class="episode-card group flex flex-col rounded-2xl text-left">
+              <div class="relative aspect-video w-full overflow-hidden bg-black">
+                <img data-thumb-ep="${ep.id}" alt="${epText.title}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute left-2.5 top-2.5 rounded-full border border-amber-400/50 bg-black/75 px-2.5 py-0.5 font-mono-tv text-[10px] font-bold uppercase text-amber-300 backdrop-blur-sm">${t('tvNew')}</span>
+                <span class="absolute bottom-2 right-2 rounded-md border border-white/20 bg-black/75 px-2 py-0.5 font-mono-tv text-[10px] font-bold text-cyan-200">${ep.code}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-3.5">
+                <div class="text-sm font-extrabold text-white line-clamp-1">${epText.title}</div>
+                <div class="mt-1 font-mono-tv text-[11px] text-zinc-400 line-clamp-1">${sText.title} • ${epText.description}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        grid.querySelectorAll('[data-thumb-ep]').forEach(img => {
+          const ep = EPISODES.find(e => e.id === img.getAttribute('data-thumb-ep'));
+          if (ep) resolveEpisodeThumb(img, ep);
+        });
+      }
+
       function renderSeriesCards() {
         const grid = document.getElementById('seriesGrid');
         if (!grid) return;
         grid.innerHTML = SERIES.map(series => {
-          const count = EPISODES.filter(e => e.seriesId === series.id).length;
-          const isActive = activeSeriesId === series.id;
           const sText = getSeriesText(series);
-          const countLabel = isMovieLikeSeries(series.id)
-            ? (currentLang === 'en' ? `${count} Movies` : `${count} Film`)
-            : (currentLang === 'en' ? `${count} Episodes` : `${count} Bölüm`);
-          const ctaLabel = series.id === 'movies'
-            ? (currentLang === 'en' ? 'View Movies' : 'Filmleri Gör')
-            : series.id === 'wotfi'
-              ? (currentLang === 'en' ? 'View Series' : 'Seriyi Gör')
-              : (currentLang === 'en' ? 'View Seasons' : 'Sezonları Gör');
+          const isActive = activeSeriesId === series.id;
           return `
-            <button type="button" data-action="select-series" data-series="${series.id}" class="series-card ${isActive ? 'active' : ''} flex flex-col justify-between rounded-3xl p-5 text-left">
+            <button type="button" data-action="select-series" data-series="${series.id}" class="series-card flex flex-col justify-between rounded-2xl p-4 text-left ${isActive ? 'active' : ''}">
               <div>
-                <div class="flex items-start justify-between gap-2">
-                  <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${series.badgeClass}">${sText.badge}</span>
-                  <span class="font-mono-tv text-xs text-zinc-300">${countLabel}</span>
+                <div class="mb-3 flex items-center justify-between gap-2">
+                  <span class="rounded-full border px-2.5 py-0.5 font-mono-tv text-[10px] font-bold uppercase ${series.badgeClass}">${sText.badge}</span>
+                  <span class="font-mono-tv text-[11px] text-zinc-400">${t('openAction')}</span>
                 </div>
-                <h3 class="mt-4 text-base font-extrabold text-white sm:text-lg">${sText.title}</h3>
+                <div class="text-base font-extrabold text-white">${sText.title}</div>
                 <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${sText.desc}</p>
               </div>
-              <div class="mt-4 flex items-center gap-1.5 font-mono-tv text-[11px] font-semibold text-cyan-300"><span>${ctaLabel}</span><span>→</span></div>
             </button>
           `;
         }).join('');
       }
 
-      function selectSeries(seriesId, shouldScroll) {
+      function renderEpisodeCards(episodes) {
+        const grid = document.getElementById('episodeGrid');
+        if (!grid) return;
+        grid.innerHTML = episodes.map(ep => {
+          const epText = getEpisodeText(ep);
+          return `
+            <button type="button" data-action="open-intro" data-ep-id="${ep.id}" class="episode-card group flex flex-col rounded-2xl text-left">
+              <div class="relative aspect-video w-full overflow-hidden bg-black">
+                <img data-thumb-ep="${ep.id}" alt="${epText.title}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute bottom-2 right-2 rounded-md border border-white/20 bg-black/75 px-2 py-0.5 font-mono-tv text-[10px] font-bold text-cyan-200">${ep.code}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-3.5">
+                <div class="text-sm font-extrabold text-white line-clamp-1">${epText.title}</div>
+                <p class="mt-1 text-xs text-zinc-400 line-clamp-2">${epText.description}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+        grid.querySelectorAll('[data-thumb-ep]').forEach(img => {
+          const ep = EPISODES.find(e => e.id === img.getAttribute('data-thumb-ep'));
+          if (ep) resolveEpisodeThumb(img, ep);
+        });
+      }
+
+      function selectSeries(seriesId, scroll = false) {
         activeSeriesId = seriesId;
         activeSeason = null;
         renderSeriesCards();
-        if (isMovieLikeSeries(seriesId)) { selectSeason(1, shouldScroll); return; }
+        const series = getSeriesById(seriesId);
+        const sText = getSeriesText(series);
         const panel = document.getElementById('episodePanel');
+        const heading = document.getElementById('activeSeriesHeading');
+        const sub = document.getElementById('activeSeriesSub');
+        const accent = document.getElementById('activeSeriesAccent');
         const seasonGrid = document.getElementById('seasonGrid');
         const epGrid = document.getElementById('episodeGrid');
+        const backBtn = document.getElementById('backToAllSeriesBtn');
         const panelBackBtn = document.getElementById('panelBackBtn');
-        const seriesMeta = getSeriesById(seriesId);
-        const sText = getSeriesText(seriesMeta);
-        const s1Count = EPISODES.filter(e => e.seriesId === seriesId && (e.season || 1) === 1).length;
-        document.getElementById('activeSeriesHeading').textContent = sText.title;
-        document.getElementById('activeSeriesSub').textContent = t('seriesSeasonSub');
-        document.getElementById('activeSeriesAccent').style.backgroundColor = seriesMeta.accent;
-        document.getElementById('backToAllSeriesBtn').classList.remove('hidden');
-        panelBackBtn.textContent = t('backToSeries');
-        panelBackBtn.setAttribute('data-action', 'clear-series');
-        const pvMovieEp = EPISODES.find(e => e.id === 'movie-pv');
-        const pvMovieText = pvMovieEp ? getEpisodeText(pvMovieEp) : null;
-        seasonGrid.innerHTML = `
-          <button type="button" data-action="select-season" data-season="1" class="season-card flex flex-col justify-between rounded-2xl p-5 text-left">
-            <div>
-              <div class="mb-3 flex items-center justify-between gap-2">
-                <span class="rounded-lg border px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider ${seriesMeta.badgeClass}">${t('seasonBadge')}</span>
-                <span class="font-mono-tv text-xs text-emerald-400">${t('seasonEpisodes', { count: s1Count })}</span>
-              </div>
-              <h4 class="text-base font-extrabold text-white sm:text-lg">${t('seasonBadge')}</h4>
-              <p class="mt-1.5 text-xs text-zinc-400">${t('seasonDesc', { title: sText.title })}</p>
-            </div>
-            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>${t('openEpisodes')}</span><span>→</span></div>
-          </button>
-          ${seriesId === 'puzzlevision' && pvMovieEp ? `
-            <button type="button" data-action="open-intro" data-ep-id="movie-pv" class="season-card flex flex-col justify-between rounded-2xl p-5 text-left">
-              <div>
-                <div class="mb-3 flex items-center justify-between gap-2">
-                  <span class="rounded-lg border border-emerald-400/45 bg-emerald-500/20 px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider text-emerald-200">${t('pvMovieBadge')}</span>
-                  <span class="font-mono-tv text-xs text-cyan-300">${pvMovieEp.code}</span>
+
+        if (panel) panel.classList.remove('hidden');
+        if (backBtn) backBtn.classList.remove('hidden');
+        if (heading) heading.textContent = sText.title;
+        if (accent) accent.style.backgroundColor = series.accent;
+
+        if (seriesId === 'puzzlevision') {
+          if (sub) sub.textContent = t('seriesSeasonSub');
+          if (panelBackBtn) {
+            panelBackBtn.setAttribute('data-action', 'clear-series');
+            panelBackBtn.textContent = t('backToSeries');
+          }
+          if (seasonGrid) {
+            seasonGrid.classList.remove('hidden');
+            const s1Count = EPISODES.filter(e => e.seriesId === 'puzzlevision' && e.season === 1).length;
+            const s2Count = EPISODES.filter(e => e.seriesId === 'puzzlevision' && e.season === 2).length;
+            seasonGrid.innerHTML = `
+              <button type="button" data-action="select-season" data-season="1" class="season-card rounded-2xl p-5 text-left">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="rounded-full border border-purple-400/45 bg-purple-500/20 px-2.5 py-0.5 font-mono-tv text-[10px] font-bold text-purple-200">${t('seasonBadge')}</span>
+                  <span class="font-mono-tv text-[11px] text-zinc-400">${t('seasonEpisodes', { count: s1Count })}</span>
                 </div>
-                <h4 class="text-base font-extrabold text-white sm:text-lg">${pvMovieText.title}</h4>
-                <p class="mt-1.5 text-xs text-zinc-400">${t('pvMovieDesc')}</p>
-              </div>
-              <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-emerald-300"><span>${t('introMenuCta')}</span><span>→</span></div>
-            </button>
-            <button type="button" data-action="coming-soon-season" aria-disabled="true" class="season-card flex flex-col justify-between rounded-2xl border-dashed border-white/20 p-5 text-left opacity-80">
-              <div>
-                <div class="mb-3 flex items-center justify-between gap-2">
-                  <span class="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 font-mono-tv text-[10px] font-bold uppercase tracking-wider text-zinc-200">${t('season2Badge')}</span>
-                  <span class="rounded-md border border-amber-400/45 bg-amber-500/20 px-2 py-0.5 font-mono-tv text-[10px] font-bold uppercase text-amber-300">${t('comingSoonBadge')}</span>
+                <div class="text-lg font-extrabold text-white">${sText.title} — ${t('seasonBadge')}</div>
+                <p class="mt-1 text-xs text-zinc-400">${t('seasonDesc', { title: sText.title })}</p>
+              </button>
+              <button type="button" data-action="select-season" data-season="2" class="season-card rounded-2xl p-5 text-left">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="rounded-full border border-amber-400/45 bg-amber-500/20 px-2.5 py-0.5 font-mono-tv text-[10px] font-bold text-amber-200">${t('season2Badge')}</span>
+                  <span class="font-mono-tv text-[11px] text-zinc-400">${t('seasonEpisodes', { count: s2Count })}</span>
                 </div>
-                <h4 class="text-base font-extrabold text-white sm:text-lg">${t('season2Title')}</h4>
-                <p class="mt-1.5 text-xs text-zinc-400">${t('season2Desc', { title: sText.title })}</p>
-              </div>
-              <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-amber-300"><span>${t('comingSoonBadge')}</span><span>⏳</span></div>
-            </button>
-          ` : ''}
-        `;
-        seasonGrid.classList.remove('hidden');
-        epGrid.classList.add('hidden');
-        panel.classList.remove('hidden');
-        if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                <div class="text-lg font-extrabold text-white">${sText.title} — ${t('season2Title')}</div>
+                <p class="mt-1 text-xs text-zinc-400">${t('season2Desc', { title: sText.title })}</p>
+              </button>
+            `;
+          }
+          if (epGrid) epGrid.classList.add('hidden');
+        } else {
+          const list = EPISODES.filter(e => e.seriesId === seriesId);
+          if (sub) sub.textContent = t('itemsListing', { count: list.length, unit: isMovieLikeSeries(seriesId) ? t('unitMovie') : t('unitEpisode') });
+          if (panelBackBtn) {
+            panelBackBtn.setAttribute('data-action', 'clear-series');
+            panelBackBtn.textContent = t('backToSeries');
+          }
+          if (seasonGrid) seasonGrid.classList.add('hidden');
+          if (epGrid) {
+            epGrid.classList.remove('hidden');
+            renderEpisodeCards(list);
+          }
+        }
+
+        if (scroll && panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      function selectSeason(seasonNum, shouldScroll) {
-        if (!activeSeriesId) return;
-        const movieLike = isMovieLikeSeries(activeSeriesId);
-        activeSeason = movieLike ? null : (Number(seasonNum) || 1);
-        const panel = document.getElementById('episodePanel');
+      function selectSeason(seasonNum, scroll = false) {
+        activeSeason = seasonNum;
+        const series = getSeriesById(activeSeriesId || 'puzzlevision');
+        const sText = getSeriesText(series);
+        const list = EPISODES.filter(e => e.seriesId === 'puzzlevision' && e.season === seasonNum);
+        const sub = document.getElementById('activeSeriesSub');
         const seasonGrid = document.getElementById('seasonGrid');
         const epGrid = document.getElementById('episodeGrid');
         const panelBackBtn = document.getElementById('panelBackBtn');
-        const seriesMeta = getSeriesById(activeSeriesId);
-        const sText = getSeriesText(seriesMeta);
-        const list = movieLike
-          ? EPISODES.filter(e => e.seriesId === activeSeriesId)
-          : EPISODES.filter(e => e.seriesId === activeSeriesId && (e.season || 1) === activeSeason);
-        document.getElementById('activeSeriesHeading').textContent = movieLike ? sText.title : `${sText.title} — ${t('seasonTag', { season: activeSeason })}`;
-        document.getElementById('activeSeriesSub').textContent = t('itemsListing', { count: list.length, unit: movieLike ? t('unitMovie') : t('unitEpisode') });
-        panelBackBtn.textContent = movieLike ? t('backToSeries') : t('backToSeasons');
-        panelBackBtn.setAttribute('data-action', movieLike ? 'clear-series' : 'back-to-seasons');
-        epGrid.innerHTML = list.map(ep => {
-          const epText = getEpisodeText(ep);
-          return `
-            <button type="button" data-action="open-intro" data-ep-id="${ep.id}" class="episode-card flex flex-col justify-between rounded-2xl p-4 text-left">
-              <div>
-                <div class="mb-3 flex items-center justify-between gap-2">
-                  <span class="rounded-md bg-white/10 px-2 py-0.5 font-mono-tv text-[10px] font-bold text-zinc-100">${ep.code}</span>
-                  <span class="font-mono-tv text-[10px] font-semibold text-emerald-400">${t('liveBadge')}</span>
-                </div>
-                <h4 class="text-sm font-bold text-white sm:text-base">${epText.title}</h4>
-                <p class="mt-1.5 line-clamp-2 text-xs text-zinc-400">${epText.description}</p>
-              </div>
-              <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono-tv text-[11px] text-cyan-300"><span>${t('introMenuCta')}</span><span>${t('openAction')}</span></div>
-            </button>
-          `;
-        }).join('');
-        seasonGrid.classList.add('hidden');
-        epGrid.classList.remove('hidden');
-        panel.classList.remove('hidden');
-        if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (sub) sub.textContent = `${t('seasonTag', { season: seasonNum })} • ${t('seasonEpisodes', { count: list.length })}`;
+        if (panelBackBtn) {
+          panelBackBtn.setAttribute('data-action', 'back-to-seasons');
+          panelBackBtn.textContent = t('backToSeasons');
+        }
+        if (seasonGrid) seasonGrid.classList.add('hidden');
+        if (epGrid) {
+          epGrid.classList.remove('hidden');
+          renderEpisodeCards(list);
+        }
+        if (scroll && epGrid) epGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       function clearSeriesSelection() {
         activeSeriesId = null;
         activeSeason = null;
+        const panel = document.getElementById('episodePanel');
+        const backBtn = document.getElementById('backToAllSeriesBtn');
+        if (panel) panel.classList.add('hidden');
+        if (backBtn) backBtn.classList.add('hidden');
         renderSeriesCards();
-        document.getElementById('episodePanel').classList.add('hidden');
-        document.getElementById('backToAllSeriesBtn').classList.add('hidden');
-      }
-
-      function startIntroBgCanvas() {
-        const canvas = document.getElementById('introBgCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-        let tFrame = 0;
-        function loop() {
-          const w = (canvas.width = 640), h = (canvas.height = 360);
-          const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, `hsl(${265 + Math.sin(tFrame * 0.015) * 30}, 65%, 14%)`);
-          grad.addColorStop(0.55, `hsl(${198 + Math.cos(tFrame * 0.012) * 26}, 70%, 11%)`);
-          grad.addColorStop(1, '#06070c');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-          tFrame++;
-          introCanvasRaf = requestAnimationFrame(loop);
-        }
-        if (introCanvasRaf) cancelAnimationFrame(introCanvasRaf);
-        introCanvasRaf = requestAnimationFrame(loop);
       }
 
       function openIntro(epId) {
-        closeSettingsPopover();
         const ep = EPISODES.find(e => e.id === epId);
         if (!ep) return;
+        clearTimeout(introCloseTimer);
         currentIntroEpisode = ep;
-        const loadToken = ++introLoadToken;
         const series = getSeriesById(ep.seriesId);
         const sText = getSeriesText(series);
         const epText = getEpisodeText(ep);
-        const movieLike = isMovieLikeSeries(ep.seriesId);
         const overlay = document.getElementById('introView');
-        const img = document.getElementById('introBgImg');
-        document.getElementById('introSeriesBadge').textContent = movieLike ? sText.title : `${sText.title} • ${t('seasonTag', { season: ep.season || 1 })}`;
-        document.getElementById('introEpBadge').textContent = ep.code;
-        document.getElementById('introTitle').textContent = epText.title;
-        document.getElementById('introDesc').textContent = epText.description;
+        const sBadge = document.getElementById('introSeriesBadge');
+        const eBadge = document.getElementById('introEpBadge');
+        const titleEl = document.getElementById('introTitle');
+        const descEl = document.getElementById('introDesc');
+        const bgImg = document.getElementById('introBgImg');
 
-        startIntroBgCanvas();
-        img.classList.remove('is-visible');
-        if (ep.ytId) {
-          resolveEpisodeThumb(img, ep, {
-            token: loadToken,
-            isCurrent: () => introLoadToken === loadToken && currentIntroEpisode === ep,
-            onSuccess: () => img.classList.add('is-visible'),
-            onExhausted: () => img.classList.remove('is-visible')
+        if (sBadge) sBadge.textContent = isMovieLikeSeries(ep.seriesId) ? sText.title : `${sText.title} • ${t('seasonTag', { season: ep.season || 1 })}`;
+        if (eBadge) eBadge.textContent = ep.code;
+        if (titleEl) titleEl.textContent = epText.title;
+        if (descEl) descEl.textContent = epText.description;
+
+        if (bgImg) {
+          const token = ++introLoadToken;
+          bgImg.classList.remove('is-visible');
+          resolveEpisodeThumb(bgImg, ep, {
+            token,
+            isCurrent: () => token === introLoadToken,
+            onSuccess: () => {
+              requestAnimationFrame(() => bgImg.classList.add('is-visible'));
+            }
           });
         }
-        overlay.classList.remove('is-preparing');
-        overlay.style.display = 'flex';
-        void overlay.offsetWidth;
-        requestAnimationFrame(() => overlay.classList.add('is-open'));
+        if (overlay) {
+          overlay.classList.remove('is-preparing', 'is-closing', 'is-open');
+          void overlay.offsetWidth;
+          requestAnimationFrame(() => overlay.classList.add('is-open'));
+        }
       }
 
-      function closeIntro() {
-        if (watchTransitionTimer) { clearTimeout(watchTransitionTimer); watchTransitionTimer = null; }
-        isTransitioningToWatch = false;
-        introLoadToken += 1;
-        if (introCanvasRaf) { cancelAnimationFrame(introCanvasRaf); introCanvasRaf = null; }
+      function closeIntro(immediate = false) {
         const overlay = document.getElementById('introView');
-        const img = document.getElementById('introBgImg');
+        if (!overlay) return;
+        clearTimeout(introCloseTimer);
+        if (immediate || !overlay.classList.contains('is-open')) {
+          overlay.classList.remove('is-open', 'is-closing', 'is-preparing');
+          return;
+        }
         overlay.classList.remove('is-preparing');
-        img.onload = null;
-        img.onerror = null;
-        img.classList.remove('is-visible');
-        overlay.classList.remove('is-open');
-        setTimeout(() => { if (!overlay.classList.contains('is-open')) overlay.style.display = 'none'; }, 320);
+        overlay.classList.add('is-closing');
+        introCloseTimer = setTimeout(() => {
+          overlay.classList.remove('is-open', 'is-closing');
+        }, 290);
+      }
+
+      function launchWatchTransition(ep, sourceEl = null) {
+        if (!ep || isTransitioningToWatch) return;
+        isTransitioningToWatch = true;
+        clearTimeout(watchTransitionTimer);
+
+        if (sourceEl) {
+          sourceEl.classList.add('deck-launch');
+          setTimeout(() => sourceEl.classList.remove('deck-launch'), 260);
+        }
+
+        const intro = document.getElementById('introView');
+        const hasIntro = intro && intro.classList.contains('is-open');
+        if (hasIntro) {
+          intro.classList.add('is-preparing');
+        }
+
+        playXmbSound('launch');
+
+        watchTransitionTimer = setTimeout(() => {
+          isTransitioningToWatch = false;
+          openWatch(ep);
+        }, hasIntro ? 320 : 140);
       }
 
       function openWatch(ep) {
-        if (!ep || isTransitioningToWatch) return;
-        closeSettingsPopover();
+        if (!ep) return;
+        clearTimeout(watchTransitionTimer);
+        isTransitioningToWatch = false;
+        currentWatchEpisode = ep;
+        autoNextTriggering = false;
         hideAutoNextCard(true);
         hideSponsorPrompt();
-        autoNextCancelledForEpId = null;
-        isTransitioningToWatch = true;
-        if (watchTransitionTimer) { clearTimeout(watchTransitionTimer); watchTransitionTimer = null; }
 
-        userAudioUnlocked = true;
-        try { getUiAudioCtx(); } catch (_) {}
-
-        const volBar = document.getElementById('volumeBar');
-        if (volBar && Number(volBar.value) <= 0) {
-          volBar.value = '100';
-        }
-        syncMuteButtonState();
-
-        const overlay = document.getElementById('introView');
-        const enterWatch = () => {
-          closeIntro();
-          currentWatchEpisode = ep;
-          const epText = getEpisodeText(ep);
-          lastKnownYtTime = 0;
-          lastKnownYtDuration = 0;
-          lastKnownYtState = -1;
-          const shell = document.getElementById('watchShell');
-          document.getElementById('watchEpisodeTitle').textContent = `${ep.code} — ${epText.title}`;
-
+        const shell = document.getElementById('watchShell');
+        const wTitle = document.getElementById('watchEpisodeTitle');
+        const epText = getEpisodeText(ep);
+        if (wTitle) wTitle.textContent = `${ep.code} — ${epText.title}`;
+        closeIntro();
+        if (shell) {
           shell.classList.remove('is-entered', 'is-hud-hidden');
           shell.classList.add('is-open');
-          void shell.offsetWidth;
-          requestAnimationFrame(() => requestAnimationFrame(() => shell.classList.add('is-entered')));
-          armFirstGestureAudioUnlock();
-          bumpHudActivity();
-          if (ep.ytId) {
-            stopWatchSimulation();
-            mountYtPlayer(ep.ytId);
-          } else {
-            destroyYtPlayer();
-            startWatchSimulation(ep);
-          }
-          showSponsorPromptIfNeeded(ep);
-        };
-
-        if (overlay && overlay.classList.contains('is-open')) {
-          overlay.classList.add('is-preparing');
-          playXmbSound('launch');
-          watchTransitionTimer = setTimeout(() => { watchTransitionTimer = null; enterWatch(); }, 950);
-        } else {
-          playXmbSound('launch');
-          enterWatch();
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => shell.classList.add('is-entered'));
+          });
         }
+        createYtPlayer(ep);
+        bumpHudActivity();
+        showSponsorPromptIfNeeded(ep);
       }
 
-      function clearPlaybackTimers() {
-        if (playbackFallbackTimer) { clearTimeout(playbackFallbackTimer); playbackFallbackTimer = null; }
-        playbackRetryTimers.forEach((id) => clearTimeout(id));
-        playbackRetryTimers = [];
-      }
-
-      function clearCaptionGuardTimers() {
-        if (captionGuardTimer) { clearTimeout(captionGuardTimer); captionGuardTimer = null; }
-        if (captionGuardInterval) { clearInterval(captionGuardInterval); captionGuardInterval = null; }
-      }
-
-      function disableYtCaptions(targetPlayer = null) {
-        const player = targetPlayer || window.cvYtPlayer;
-        if (!player) return;
-
-        ['captions', 'cc'].forEach((moduleName) => {
-          try {
-            if (typeof player.unloadModule === 'function') {
-              player.unloadModule(moduleName);
-            }
-          } catch (_) {}
-        });
-
-        try {
-          if (typeof player.setOption === 'function') {
-            player.setOption('captions', 'track', {});
-            player.setOption('cc', 'track', {});
-          }
-        } catch (_) {}
-
-        sendYtCommand('unloadModule', ['captions']);
-        sendYtCommand('unloadModule', ['cc']);
-      }
-
-      function scheduleCaptionGuard(targetPlayer = null) {
-        clearCaptionGuardTimers();
-        disableYtCaptions(targetPlayer);
-
-        captionGuardTimer = setTimeout(() => {
-          disableYtCaptions(targetPlayer);
-        }, 750);
-
-        captionGuardInterval = setInterval(() => {
-          const shell = document.getElementById('watchShell');
-          if (!shell || !shell.classList.contains('is-open')) {
-            clearCaptionGuardTimers();
-            return;
-          }
-          disableYtCaptions(targetPlayer);
-        }, 2500);
-      }
-
-      function sendYtCommand(func, args = [], targetIframe = null) {
-        const iframe = targetIframe || document.querySelector('#ytPlayerHost iframe');
-        if (!iframe || !iframe.contentWindow) return;
-        try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {}
-      }
-
-      if (!window.__cvYtMessageBound) {
-        window.__cvYtMessageBound = true;
-        window.addEventListener('message', (event) => {
-          if (typeof event.data !== 'string') return;
-          let payload = null;
-          try { payload = JSON.parse(event.data); } catch (_) { return; }
-          const info = payload && payload.info;
-          if (info && typeof info === 'object') {
-            if (typeof info.currentTime === 'number' && Number.isFinite(info.currentTime)) lastKnownYtTime = info.currentTime;
-            if (typeof info.duration === 'number' && Number.isFinite(info.duration) && info.duration > 0) lastKnownYtDuration = info.duration;
-            if (typeof info.playerState === 'number') {
-              lastKnownYtState = info.playerState;
-              const playBtn = document.getElementById('togglePlayBtn');
-              if (playBtn) playBtn.textContent = info.playerState === 1 ? 'Duraklat' : 'Oynat';
-              if (info.playerState === 1) clearPlaybackTimers();
-            }
-          }
-        });
-      }
-
-      function applyVolumeToPlayer(targetVol, allowPlay = false) {
-        const vol = Math.max(0, Math.min(100, Number(targetVol)));
-        const player = window.cvYtPlayer;
-        getUiAudioCtx();
-        try {
-          if (player) {
-            if (vol === 0) {
-              if (typeof player.mute === 'function') player.mute();
-            } else {
-              if (typeof player.unMute === 'function') player.unMute();
-              if (typeof player.setVolume === 'function') player.setVolume(vol);
-              if (allowPlay && typeof player.playVideo === 'function') player.playVideo();
-            }
-          }
-        } catch (_) {}
-        if (vol === 0) {
-          sendYtCommand('mute');
-        } else {
-          sendYtCommand('unMute');
-          sendYtCommand('setVolume', [vol]);
-          if (allowPlay) sendYtCommand('playVideo');
-        }
-        const volBar = document.getElementById('volumeBar');
-        if (volBar && document.activeElement !== volBar) volBar.value = String(vol);
-        syncMuteButtonState();
-      }
-
-      function isPlayerMuted() {
-        try {
-          const p = window.cvYtPlayer;
-          if (p && typeof p.isMuted === 'function') return Boolean(p.isMuted());
-        } catch (_) {}
-        const volBar = document.getElementById('volumeBar');
-        return volBar ? Number(volBar.value) === 0 : false;
-      }
-
-      function syncMuteButtonState() {
-        const btn = document.getElementById('toggleMuteBtn');
-        if (!btn) return;
-        const muted = isPlayerMuted();
-        btn.textContent = muted ? '🔇' : '🔊';
-        btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-        btn.title = muted ? t('muteTitleOff') : t('muteTitleOn');
-      }
-
-      function toggleMuteState() {
-        const volBar = document.getElementById('volumeBar');
-        if (isPlayerMuted()) {
-          const targetVol = volBar && Number(volBar.value) > 0 ? Number(volBar.value) : 100;
-          triggerYtUnmute(targetVol);
-          showToast(t('audioUnmuted'));
-        } else {
-          applyVolumeToPlayer(0, false);
-          showToast(t('audioMuted'));
-        }
-      }
-
-      function armFirstGestureAudioUnlock() {
+      function closeWatchToIntro() {
         const shell = document.getElementById('watchShell');
-        if (!shell) return;
-        const unlock = (event) => {
-          if (!shell.classList.contains('is-open')) return;
-          if (event && event.target && event.target.closest('button, input')) return;
-          const volBar = document.getElementById('volumeBar');
-          const v = volBar ? Number(volBar.value) : 100;
-          triggerYtUnmute(v > 0 ? v : 100);
-          bumpHudActivity();
-        };
-        shell.addEventListener('pointerdown', unlock, { once: true, capture: true });
-        shell.addEventListener('touchstart', unlock, { once: true, capture: true, passive: true });
-        window.addEventListener('keydown', unlock, { once: true, capture: true });
-      }
-
-      function isPlayerActuallyPlaying() {
-        try {
-          const p = window.cvYtPlayer;
-          if (p && typeof p.getPlayerState === 'function' && window.YT) {
-            return p.getPlayerState() === window.YT.PlayerState.PLAYING;
-          }
-        } catch (_) {}
-        return lastKnownYtState === 1;
-      }
-
-      function startPlaybackController(targetIframe = null, isPlayerReady = false, resumeTime = null) {
-        const shell = document.getElementById('watchShell');
-        if (!shell || !shell.classList.contains('is-open')) return;
-        clearPlaybackTimers();
-        const token = ++playbackTriggerToken;
-
-        const attemptPlay = (muted) => {
-          if (token !== playbackTriggerToken) return;
-          const currentShell = document.getElementById('watchShell');
-          if (!currentShell || !currentShell.classList.contains('is-open')) return;
-          const volBar = document.getElementById('volumeBar');
-          const desiredVol = volBar ? Math.max(1, Math.min(100, Number(volBar.value) || 100)) : 100;
-          const playBtn = document.getElementById('togglePlayBtn');
-
-          if (volBar && Number(volBar.value) === 0) {
-            volBar.value = String(desiredVol);
-          }
-
-          sendYtCommand('listening', [], targetIframe);
-
-          if (typeof resumeTime === 'number' && Number.isFinite(resumeTime) && resumeTime > 0.5) {
-            try {
-              if (window.cvYtPlayer && typeof window.cvYtPlayer.seekTo === 'function') {
-                window.cvYtPlayer.seekTo(resumeTime, true);
-              }
-            } catch (_) {}
-            sendYtCommand('seekTo', [resumeTime, true], targetIframe);
-          }
-
-          if (muted) {
-            sendYtCommand('mute', [], targetIframe);
-          } else {
-            sendYtCommand('unMute', [], targetIframe);
-            sendYtCommand('setVolume', [desiredVol], targetIframe);
-          }
-          sendYtCommand('playVideo', [], targetIframe);
-
-          try {
-            const p = window.cvYtPlayer;
-            if (p && isPlayerReady) {
-              if (muted && typeof p.mute === 'function') p.mute();
-              else if (!muted) {
-                if (typeof p.unMute === 'function') p.unMute();
-                if (typeof p.setVolume === 'function') p.setVolume(desiredVol);
-              }
-              if (typeof p.playVideo === 'function') p.playVideo();
-            }
-          } catch (_) {}
-
-          syncMuteButtonState();
-          if (playBtn) playBtn.textContent = 'Duraklat';
-        };
-
-        const shouldTryUnmutedFirst = true;
-        attemptPlay(!shouldTryUnmutedFirst);
-
-        [350, 900, 1800].forEach((delay) => {
-          const id = setTimeout(() => {
-            if (token !== playbackTriggerToken) return;
-            if (isPlayerActuallyPlaying()) {
-              clearPlaybackTimers();
-              return;
-            }
-            attemptPlay(false);
-          }, delay);
-          playbackRetryTimers.push(id);
-        });
-
-        playbackFallbackTimer = setTimeout(() => {
-          if (token !== playbackTriggerToken) return;
-          if (isPlayerActuallyPlaying()) return;
-          const simCanvas = document.getElementById('watchSimCanvas');
-          if (simCanvas && simCanvas.classList.contains('hidden')) {
-            showToast(t('embedBlocked'));
-            destroyYtPlayer();
-            startWatchSimulation(currentWatchEpisode || EPISODES[0]);
-          }
-        }, 5500);
-      }
-
-      function mountYtPlayer(ytId) {
-        const host = document.getElementById('ytPlayerHost');
-        const stage = document.getElementById('watchStage');
-        const simCanvas = document.getElementById('watchSimCanvas');
-        if (!host) return;
-        if (stage) stage.classList.add('is-yt-framed');
-        if (simCanvas) simCanvas.classList.add('hidden');
-        host.innerHTML = '';
-
-        const safeOrigin = (window.location.origin && window.location.origin !== 'null')
-          ? window.location.origin
-          : '';
-        const originParam = safeOrigin ? `&origin=${encodeURIComponent(safeOrigin)}` : '';
-
-        const buildFallbackIframe = () => {
-          const iframe = document.createElement('iframe');
-          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=0&fs=0&disablekb=1&iv_load_policy=3&cc_load_policy=0${originParam}`;
-          iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-          iframe.allowFullscreen = true;
-          host.appendChild(iframe);
-          iframe.addEventListener('load', () => {
-            startPlaybackController(iframe, false, lastKnownYtTime);
-            scheduleCaptionGuard();
-          }, { once: true });
-        };
-
-        ensureYouTubeApiScript();
-        if (window.YT && typeof window.YT.Player === 'function') {
-          try {
-            const playerVars = {
-              autoplay: 1,
-              controls: 0,
-              fs: 0,
-              disablekb: 1,
-              rel: 0,
-              modestbranding: 1,
-              playsinline: 1,
-              cc_load_policy: 0,
-              iv_load_policy: 3
-            };
-            if (safeOrigin) playerVars.origin = safeOrigin;
-            window.cvYtPlayer = new window.YT.Player(host, {
-              videoId: ytId,
-              playerVars,
-              events: {
-                onReady: (ev) => {
-                  const iframe = host.querySelector('iframe');
-                  disableYtCaptions(ev.target);
-                  scheduleCaptionGuard(ev.target);
-                  try {
-                    const volBar = document.getElementById('volumeBar');
-                    const vol = volBar && Number(volBar.value) > 0 ? Number(volBar.value) : 100;
-                    if (volBar) volBar.value = String(vol);
-                    ev.target.unMute();
-                    ev.target.setVolume(vol);
-                    ev.target.playVideo();
-                  } catch (_) {}
-                  syncMuteButtonState();
-                  startPlaybackController(iframe, true, lastKnownYtTime);
-                },
-                onStateChange: (ev) => {
-                  const playBtn = document.getElementById('togglePlayBtn');
-                  if (ev.data === window.YT.PlayerState.PLAYING) {
-                    lastKnownYtState = 1;
-                    clearPlaybackTimers();
-                    disableYtCaptions(ev.target);
-                    scheduleCaptionGuard(ev.target);
-                    if (playBtn) playBtn.textContent = t('pauseBtn');
-                  } else if (ev.data === window.YT.PlayerState.PAUSED) {
-                    lastKnownYtState = 2;
-                    clearAutoNextCountdown();
-                    if (playBtn) playBtn.textContent = t('playBtn');
-                  } else if (ev.data === window.YT.PlayerState.ENDED) {
-                    lastKnownYtState = 0;
-                    const nextEp = getNextEpisode(currentWatchEpisode);
-                    if (nextEp && autoNextCancelledForEpId !== (currentWatchEpisode && currentWatchEpisode.id)) {
-                      if (autoNextCountdownTimer) {
-                        advanceToNextEpisode(nextEp);
-                      } else {
-                        startAutoNextCountdown(nextEp, 5);
-                      }
-                    } else {
-                      hideAutoNextCard(true);
-                    }
-                  }
-                },
-                onError: () => {
-                  showToast(t('embedBlocked'));
-                  destroyYtPlayer();
-                  startWatchSimulation(currentWatchEpisode || EPISODES[0]);
-                }
-              }
-            });
-            return;
-          } catch (_) {}
-        }
-        buildFallbackIframe();
+        if (shell) shell.classList.remove('is-open', 'is-entered', 'is-hud-hidden');
+        clearHudTimer();
+        hideAutoNextCard(true);
+        hideSponsorPrompt();
+        destroyYtPlayer();
+        stopWatchSimulation();
+        if (currentWatchEpisode) openIntro(currentWatchEpisode.id);
       }
 
       function destroyYtPlayer() {
-        clearPlaybackTimers();
-        clearCaptionGuardTimers();
-        playbackTriggerToken += 1;
-        const stage = document.getElementById('watchStage');
-        if (stage) stage.classList.remove('is-yt-framed');
         try {
           if (window.cvYtPlayer && typeof window.cvYtPlayer.destroy === 'function') {
             window.cvYtPlayer.destroy();
           }
         } catch (_) {}
         window.cvYtPlayer = null;
-        const host = document.getElementById('ytPlayerHost');
-        if (host) host.innerHTML = '';
-      }
-
-      function startWatchSimulation(ep) {
-        const simCanvas = document.getElementById('watchSimCanvas');
-        if (!simCanvas) return;
-        simCanvas.classList.remove('hidden');
-        watchSimPlaying = true;
-        const playBtn = document.getElementById('togglePlayBtn');
-        if (playBtn) playBtn.textContent = t('pauseBtn');
-
-        const ctx = simCanvas.getContext('2d');
-        if (!ctx) return;
-
-        if (watchSimRaf) {
-          cancelAnimationFrame(watchSimRaf);
-          watchSimRaf = null;
-        }
-
-        let lastTs = performance.now();
-        const epText = getEpisodeText(ep || EPISODES[0]);
-        const label = `${(ep && ep.code) || 'CV+'} — ${epText.title}`;
-
-        const tick = (now) => {
-          const dt = Math.min(0.25, Math.max(0, (now - lastTs) / 1000));
-          lastTs = now;
-          if (watchSimPlaying) {
-            watchSimTime = Math.min(WATCH_SIM_DURATION, watchSimTime + (dt * currentPlaybackRate));
-          }
-
-          const w = (simCanvas.width = 960);
-          const h = (simCanvas.height = 540);
-          const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, '#0b0e1d');
-          grad.addColorStop(0.55, '#17132c');
-          grad.addColorStop(1, '#06070c');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          ctx.fillStyle = '#22d3ee';
-          ctx.font = '700 18px "JetBrains Mono", monospace';
-          ctx.fillText(watchSimPlaying ? t('simLive') : t('simPaused'), 48, 84);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 34px Inter, sans-serif';
-          ctx.fillText(label, 48, 136);
-
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 20px "JetBrains Mono", monospace';
-          ctx.fillText(`${formatTime(watchSimTime)} / ${formatTime(WATCH_SIM_DURATION)} • ${currentPlaybackRate}x`, 48, 182);
-
-          watchSimRaf = requestAnimationFrame(tick);
-        };
-
-        watchSimRaf = requestAnimationFrame(tick);
       }
 
       function stopWatchSimulation() {
@@ -3146,276 +2592,410 @@
           cancelAnimationFrame(watchSimRaf);
           watchSimRaf = null;
         }
-        const simCanvas = document.getElementById('watchSimCanvas');
-        if (simCanvas) simCanvas.classList.add('hidden');
       }
 
-      function seekBySeconds(delta) {
-        const step = Number(delta) || 0;
-        const player = window.cvYtPlayer;
-        const simCanvas = document.getElementById('watchSimCanvas');
-        const isSim = simCanvas && !simCanvas.classList.contains('hidden');
-        if (!isSim && player && typeof player.getCurrentTime === 'function' && typeof player.seekTo === 'function') {
-          const cur = Number(player.getCurrentTime()) || lastKnownYtTime || 0;
-          const next = Math.max(0, cur + step);
-          player.seekTo(next, true);
-          lastKnownYtTime = next;
-        } else if (!isSim) {
-          const next = Math.max(0, (lastKnownYtTime || 0) + step);
-          sendYtCommand('seekTo', [next, true]);
-          lastKnownYtTime = next;
-        } else {
-          watchSimTime = Math.max(0, Math.min(WATCH_SIM_DURATION, watchSimTime + step));
-        }
-        showSeekBadge(step);
-        bumpHudActivity();
+      function ensureYouTubeApiScript() {
+        if (document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(s);
       }
 
-      function applyPlaybackSpeed(rate) {
-        const speed = Number(rate) || 1;
-        currentPlaybackRate = speed;
-        try {
-          if (window.cvYtPlayer && typeof window.cvYtPlayer.setPlaybackRate === 'function') {
-            window.cvYtPlayer.setPlaybackRate(speed);
-          }
-        } catch (_) {}
-        sendYtCommand('setPlaybackRate', [speed]);
-
-        const speedBtn = document.getElementById('watchSpeedBtn');
-        if (speedBtn) speedBtn.textContent = `${speed}x`;
-
-        document.querySelectorAll('.cv-speed-opt').forEach((opt) => {
-          const active = Number(opt.getAttribute('data-speed')) === speed;
-          opt.classList.toggle('text-cyan-300', active);
-          opt.classList.toggle('font-bold', active);
-          opt.classList.toggle('text-zinc-200', !active);
-        });
-
-        showToast(`${speed} hızında ayarlandı`);
-      }
-
-      function togglePlayState() {
-        const simCanvas = document.getElementById('watchSimCanvas');
-        const isSim = simCanvas && !simCanvas.classList.contains('hidden');
-        const playBtn = document.getElementById('togglePlayBtn');
-        if (isSim) {
-          watchSimPlaying = !watchSimPlaying;
-          if (playBtn) playBtn.textContent = watchSimPlaying ? t('pauseBtn') : t('playBtn');
-          return;
-        }
-        const player = window.cvYtPlayer;
-        if (isPlayerActuallyPlaying()) {
-          try { if (player && typeof player.pauseVideo === 'function') player.pauseVideo(); } catch (_) {}
-          sendYtCommand('pauseVideo');
-          lastKnownYtState = 2;
-          if (playBtn) playBtn.textContent = t('playBtn');
-        } else {
-          try { if (player && typeof player.playVideo === 'function') player.playVideo(); } catch (_) {}
-          sendYtCommand('playVideo');
-          lastKnownYtState = 1;
-          if (playBtn) playBtn.textContent = t('pauseBtn');
-        }
-      }
-
-      function isAnyFullscreenActive() {
-        return Boolean(
-          document.fullscreenElement ||
-          document.webkitFullscreenElement ||
-          document.mozFullScreenElement ||
-          document.msFullscreenElement
-        );
-      }
-
-      function requestElementFullscreen(el) {
-        if (!el) return Promise.resolve(false);
-        const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
-        if (typeof fn !== 'function') return Promise.resolve(false);
-        try {
-          const res = fn.call(el);
-          if (res && typeof res.catch === 'function') return res.then(() => true).catch(() => false);
-          return Promise.resolve(true);
-        } catch (_) {
-          return Promise.resolve(false);
-        }
-      }
-
-      function syncHomeFullscreenButton() {
-        const btn = document.getElementById('homeFullscreenBtn');
-        if (!btn) return;
-        const active = isAnyFullscreenActive();
-        btn.textContent = active ? t('fsExit') : t('fsEnter');
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      }
-
-      function toggleHomeFullscreen() {
-        if (isAnyFullscreenActive()) {
-          stickyFullscreen = false;
-          const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
-          if (typeof exitFn === 'function') {
-            try {
-              const res = exitFn.call(document);
-              if (res && typeof res.catch === 'function') res.catch(() => {});
-            } catch (_) {}
-          }
-          syncHomeFullscreenButton();
-          return;
-        }
-        stickyFullscreen = true;
-        requestElementFullscreen(document.documentElement).then((ok) => {
-          if (!ok) {
-            stickyFullscreen = false;
-            showToast(t('fsUnsupported'));
-          }
-          syncHomeFullscreenButton();
-        });
-      }
-
-      function toggleFullscreen() {
-        toggleHomeFullscreen();
-      }
-
-      function closeWatchToIntro() {
-        clearHudTimer();
-        hideAutoNextCard(true);
-        hideSponsorPrompt();
-        autoNextCancelledForEpId = null;
-        destroyYtPlayer();
-        stopWatchSimulation();
-        const shell = document.getElementById('watchShell');
-        if (shell) {
-          shell.classList.remove('is-entered', 'is-hud-hidden');
-          shell.classList.remove('is-open');
-        }
-        const epToReopen = currentWatchEpisode || currentIntroEpisode;
-        currentWatchEpisode = null;
-        if (stickyFullscreen && !isAnyFullscreenActive()) {
-          clearTimeout(fullscreenReenterTimer);
-          fullscreenReenterTimer = setTimeout(() => {
-            if (stickyFullscreen && !isAnyFullscreenActive()) {
-              requestElementFullscreen(document.documentElement).then(syncHomeFullscreenButton);
-            }
-          }, 120);
-        }
-        if (epToReopen) openIntro(epToReopen.id);
-      }
-
-      function openSettingsPopover() {
-        const popover = document.getElementById('settingsPopover');
-        const btn = document.getElementById('settingsBtn');
-        if (!popover) return;
-        if (settingsCloseTimer) { clearTimeout(settingsCloseTimer); settingsCloseTimer = null; }
-        popover.classList.remove('hidden', 'is-genie-closing');
-        void popover.offsetWidth;
-        popover.classList.add('is-genie-open');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
-      }
-
-      function closeSettingsPopover() {
-        const popover = document.getElementById('settingsPopover');
-        const btn = document.getElementById('settingsBtn');
-        if (!popover) return;
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (popover.classList.contains('hidden')) return;
-        if (settingsCloseTimer) { clearTimeout(settingsCloseTimer); settingsCloseTimer = null; }
-        popover.classList.remove('is-genie-open');
-        popover.classList.add('is-genie-closing');
-        settingsCloseTimer = setTimeout(() => {
-          settingsCloseTimer = null;
-          popover.classList.remove('is-genie-closing');
-          popover.classList.add('hidden');
-        }, 280);
-      }
-
-      function toggleSettingsPopover() {
-        const popover = document.getElementById('settingsPopover');
-        if (!popover) return;
-        const isOpen = !popover.classList.contains('hidden') && !popover.classList.contains('is-genie-closing');
-        if (isOpen) {
-          playXmbSound('back');
-          closeSettingsPopover();
-        } else {
-          playXmbSound('select');
-          openSettingsPopover();
+      function sendYtCommand(func, args = []) {
+        const iframe = document.querySelector('#ytPlayerHost iframe');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
         }
       }
 
       function setCrtEnabled(enabled) {
         crtEnabled = Boolean(enabled);
         document.body.classList.toggle('crt-off', !crtEnabled);
-        const toggleBtn = document.getElementById('crtToggleBtn');
-        const statusEl = document.getElementById('settingsCrtStatus');
-        if (toggleBtn) {
-          toggleBtn.textContent = crtEnabled ? t('crtOn') : t('crtOff');
-          toggleBtn.setAttribute('aria-pressed', crtEnabled ? 'true' : 'false');
+        const btn = document.getElementById('crtToggleBtn');
+        const status = document.getElementById('settingsCrtStatus');
+        if (btn) {
+          btn.textContent = crtEnabled ? t('crtOn') : t('crtOff');
+          btn.setAttribute('aria-pressed', String(crtEnabled));
         }
-        if (statusEl) {
-          statusEl.textContent = crtEnabled ? t('crtStatusOn') : t('crtStatusOff');
+        if (status) status.textContent = crtEnabled ? t('crtStatusOn') : t('crtStatusOff');
+      }
+
+      function toggleSettingsPopover() {
+        const pop = document.getElementById('settingsPopover');
+        const btn = document.getElementById('settingsBtn');
+        if (!pop) return;
+        const isOpen = !pop.classList.contains('hidden') && !pop.classList.contains('is-genie-closing');
+        if (isOpen) {
+          closeSettingsPopover();
+        } else {
+          clearTimeout(settingsCloseTimer);
+          pop.classList.remove('hidden', 'is-genie-closing');
+          pop.classList.add('is-genie-open');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
         }
       }
 
+      function closeSettingsPopover() {
+        const pop = document.getElementById('settingsPopover');
+        const btn = document.getElementById('settingsBtn');
+        if (!pop || pop.classList.contains('hidden')) return;
+        pop.classList.remove('is-genie-open');
+        pop.classList.add('is-genie-closing');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        clearTimeout(settingsCloseTimer);
+        settingsCloseTimer = setTimeout(() => {
+          pop.classList.add('hidden');
+          pop.classList.remove('is-genie-closing');
+        }, 280);
+      }
+
+      function isAnyFullscreenActive() {
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      }
+
+      function requestElementFullscreen(el) {
+        if (!el) return Promise.resolve();
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+        return fn ? Promise.resolve(fn.call(el)).catch(() => {}) : Promise.resolve();
+      }
+
+      function toggleHomeFullscreen() {
+        if (isAnyFullscreenActive()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        } else {
+          requestElementFullscreen(document.documentElement);
+        }
+      }
+
+      function toggleFullscreen() {
+        toggleHomeFullscreen();
+      }
+
+      function syncHomeFullscreenButton() {
+        const btn = document.getElementById('homeFullscreenBtn');
+        if (btn) btn.textContent = isAnyFullscreenActive() ? t('fsExit') : t('fsEnter');
+      }
+
+      function togglePlayState() {
+        const p = window.cvYtPlayer;
+        if (p && typeof p.getPlayerState === 'function') {
+          if (p.getPlayerState() === 1) p.pauseVideo();
+          else p.playVideo();
+        }
+      }
+
+      function toggleMuteState() {
+        const p = window.cvYtPlayer;
+        if (p && typeof p.isMuted === 'function') {
+          if (p.isMuted()) { p.unMute(); showToast(t('audioUnmuted')); }
+          else { p.mute(); showToast(t('audioMuted')); }
+        }
+      }
+
+      function applyVolumeToPlayer(val, showNotice = false) {
+        const p = window.cvYtPlayer;
+        if (p && typeof p.setVolume === 'function') {
+          p.setVolume(val);
+          if (val === 0) p.mute();
+          else p.unMute();
+        }
+        if (showNotice) showToast(`${val}%`);
+      }
+
+      function applyPlaybackSpeed(speed) {
+        currentPlaybackRate = Number(speed) || 1;
+        const btn = document.getElementById('watchSpeedBtn');
+        if (btn) btn.textContent = `${currentPlaybackRate}x`;
+        const p = window.cvYtPlayer;
+        if (p && typeof p.setPlaybackRate === 'function') p.setPlaybackRate(currentPlaybackRate);
+      }
+
+      function seekBySeconds(delta) {
+        const p = window.cvYtPlayer;
+        if (p && typeof p.getCurrentTime === 'function' && typeof p.seekTo === 'function') {
+          const cur = Number(p.getCurrentTime()) || lastKnownYtTime || 0;
+          p.seekTo(Math.max(0, cur + delta), true);
+        } else {
+          watchSimTime = Math.max(0, Math.min(WATCH_SIM_DURATION, watchSimTime + delta));
+        }
+        showSeekBadge(delta);
+      }
+
+      function showSeekBadge(delta) {
+        const toast = document.getElementById('cvSeekToast');
+        if (!toast) return;
+        toast.textContent = delta >= 0 ? `+${Math.round(delta)}s` : `${Math.round(delta)}s`;
+        toast.style.opacity = '1';
+        clearTimeout(seekToastTimer);
+        seekToastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 700);
+      }
+
+      // Web Audio API XMB / CRT sound effects (no external audio files needed)
+      function getAudioCtx() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!uiAudioCtx) uiAudioCtx = new Ctx();
+          if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume().catch(() => {});
+          return uiAudioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playXmbSound(type = 'select') {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+
+          // v1.4.4 tactile UI key sound: crisp harmonic chime + subtle low-pass body
+          const triggerKeyTone = (startAt, freq, endFreq, duration, peakGain, wave = 'triangle') => {
+            const osc = ctx.createOscillator();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, startAt);
+            osc.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration);
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(freq * 3.2, startAt);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(240, endFreq * 1.8), startAt + duration);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.linearRampToValueAtTime(peakGain, startAt + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startAt);
+            osc.stop(startAt + duration + 0.02);
+          };
+
+          if (type === 'back') {
+            triggerKeyTone(now, 540, 310, 0.14, 0.08, 'sine');
+          } else if (type === 'launch') {
+            triggerKeyTone(now, 520, 780, 0.11, 0.075, 'triangle');
+            triggerKeyTone(now + 0.075, 780, 1040, 0.16, 0.07, 'sine');
+          } else {
+            triggerKeyTone(now, 660, 880, 0.09, 0.07, 'triangle');
+          }
+        } catch (_) {}
+      }
+
+      function triggerEasterEgg() {
+        if (easterEggTriggeredThisLoad || easterEggActive) return;
+        easterEggTriggeredThisLoad = true;
+        easterEggActive = true;
+        const egg = document.getElementById('cvEasterEgg');
+        if (!egg) return;
+
+        clearTimeout(easterEggHoldTimer);
+        clearTimeout(easterEggHideTimer);
+        egg.classList.remove('is-leaving', 'is-visible');
+        egg.classList.add('is-entering');
+        playXmbSound('launch');
+
+        easterEggHoldTimer = setTimeout(() => {
+          egg.classList.remove('is-entering');
+          egg.classList.add('is-visible');
+        }, 720);
+
+        easterEggHideTimer = setTimeout(() => {
+          egg.classList.remove('is-visible');
+          egg.classList.add('is-leaving');
+          setTimeout(() => {
+            egg.classList.remove('is-entering', 'is-visible', 'is-leaving');
+            easterEggActive = false;
+          }, 700);
+        }, 720 + EASTER_EGG_HOLD_MS);
+      }
+
+      function registerBrandLogoClick() {
+        if (easterEggTriggeredThisLoad) return;
+        brandClickCount += 1;
+        clearTimeout(brandClickResetTimer);
+        if (brandClickCount >= EASTER_EGG_CLICKS_REQUIRED) {
+          brandClickCount = 0;
+          triggerEasterEgg();
+          return;
+        }
+        brandClickResetTimer = setTimeout(() => { brandClickCount = 0; }, 1600);
+      }
+
+      function showChangelog(force = false) {
+        const notes = CHANGELOG_NOTES[currentLang] || CHANGELOG_NOTES.en;
+        let seen = '';
+        try { seen = localStorage.getItem(CHANGELOG_STORAGE_KEY) || ''; } catch (_) {}
+        if (!force && seen === APP_VERSION) return;
+
+        let card = document.getElementById('cvChangelogModal');
+        if (!card) {
+          card = document.createElement('aside');
+          card.id = 'cvChangelogModal';
+          card.setAttribute('role', 'status');
+          card.setAttribute('aria-live', 'polite');
+          card.className = 'fixed right-3.5 top-16 z-[95] w-[min(calc(100vw-1.75rem),21rem)] rounded-2xl border border-cyan-400/45 bg-[#0b0d16]/95 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 sm:right-6 sm:top-[4.25rem]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+              <h3 id="cvChangelogTitle" class="font-mono-tv text-xs font-bold uppercase tracking-wider text-cyan-300"></h3>
+              <button type="button" id="cvChangelogCloseX" aria-label="Kapat" class="cv-btn rounded-lg px-2 py-0.5 text-xs font-bold text-zinc-300 hover:bg-white/10 hover:text-white">✕</button>
+            </div>
+            <ul id="cvChangelogList" class="mt-3 space-y-1.5 text-xs text-zinc-200"></ul>
+            <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+              <div id="cvChangelogBar" class="h-full w-full origin-left bg-gradient-to-r from-purple-500 to-cyan-400 transition-transform duration-[5000ms] ease-linear"></div>
+            </div>
+          `;
+          document.body.appendChild(card);
+
+          const dismiss = (withSound = true) => {
+            clearTimeout(changelogAutoCloseTimer);
+            try { localStorage.setItem(CHANGELOG_STORAGE_KEY, APP_VERSION); } catch (_) {}
+            if (withSound) playXmbSound('back');
+            card.classList.add('opacity-0', 'translate-x-4');
+            setTimeout(() => card.remove(), 260);
+          };
+
+          card.querySelector('#cvChangelogCloseX').addEventListener('click', () => dismiss(true));
+          card._dismiss = dismiss;
+        }
+
+        const titleEl = card.querySelector('#cvChangelogTitle');
+        const listEl = card.querySelector('#cvChangelogList');
+        if (titleEl) titleEl.textContent = notes.title;
+        if (listEl) {
+          listEl.innerHTML = notes.items.map(item => `
+            <li class="flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5">
+              <span class="text-cyan-300">▸</span>
+              <span>${item}</span>
+            </li>
+          `).join('');
+        }
+
+        clearTimeout(changelogAutoCloseTimer);
+        const bar = card.querySelector('#cvChangelogBar');
+        if (bar) {
+          bar.style.transition = 'none';
+          bar.style.transform = 'scaleX(1)';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bar.style.transition = 'transform 5000ms linear';
+              bar.style.transform = 'scaleX(0)';
+            });
+          });
+        }
+
+        changelogAutoCloseTimer = setTimeout(() => {
+          if (card && typeof card._dismiss === 'function') card._dismiss(false);
+        }, 5000);
+      }
+
+      // Animated CRT & Intro canvas loops
+      function drawRetroNoiseFrame(ctx, w, h, timeSec, accentHue = 195) {
+        ctx.fillStyle = '#050711';
+        ctx.fillRect(0, 0, w, h);
+
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 12, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+        grad.addColorStop(0, `hsla(${accentHue}, 85%, 45%, 0.22)`);
+        grad.addColorStop(0.6, 'rgba(18, 12, 38, 0.45)');
+        grad.addColorStop(1, 'rgba(4, 5, 10, 0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const barY = ((timeSec * 48) % (h + 36)) - 18;
+        const barGrad = ctx.createLinearGradient(0, barY - 14, 0, barY + 14);
+        barGrad.addColorStop(0, 'rgba(34, 211, 238, 0)');
+        barGrad.addColorStop(0.5, 'rgba(34, 211, 238, 0.14)');
+        barGrad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        ctx.fillStyle = barGrad;
+        ctx.fillRect(0, barY - 14, w, 28);
+
+        const step = 6;
+        for (let y = 0; y < h; y += step * 2) {
+          const jitter = Math.sin(timeSec * 9 + y * 0.15) * 18;
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.02 + (Math.abs(Math.sin(timeSec * 3.1 + y)) * 0.03)})`;
+          ctx.fillRect(jitter, y, w, 2);
+        }
+      }
+
+      function startTvCanvasLoop() {
+        const canvas = document.getElementById('tvCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const render = (now) => {
+          const w = canvas.width = canvas.clientWidth || 320;
+          const h = canvas.height = canvas.clientHeight || 240;
+          if (ctx) drawRetroNoiseFrame(ctx, w, h, (now || 0) / 1000, 192);
+          tvCanvasRaf = requestAnimationFrame(render);
+        };
+        if (tvCanvasRaf) cancelAnimationFrame(tvCanvasRaf);
+        tvCanvasRaf = requestAnimationFrame(render);
+      }
+
+      function startIntroCanvasLoop() {
+        const canvas = document.getElementById('introBgCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const render = (now) => {
+          const w = canvas.width = canvas.clientWidth || window.innerWidth || 1280;
+          const h = canvas.height = canvas.clientHeight || window.innerHeight || 720;
+          if (ctx) drawRetroNoiseFrame(ctx, w, h, (now || 0) / 1000, 268);
+          introCanvasRaf = requestAnimationFrame(render);
+        };
+        if (introCanvasRaf) cancelAnimationFrame(introCanvasRaf);
+        introCanvasRaf = requestAnimationFrame(render);
+      }
+
       function applyLanguage(lang, notify = false) {
-        currentLang = I18N[lang] ? lang : 'tr';
+        currentLang = I18N[lang] ? lang : 'en';
         document.documentElement.lang = currentLang;
         try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
 
-        const brandTitle = t('brandTitle');
-        document.title = brandTitle;
-        const brandLogoBtn = document.getElementById('brandLogoBtn');
-        if (brandLogoBtn) {
-          brandLogoBtn.innerHTML = `<span data-text="${brandTitle}" class="glitch-title brand-glitch">${brandTitle.replace(/\+$/, '')}<span class="text-cyan-400">+</span></span>`;
-        }
-        const heroTitle = document.getElementById('heroTitle');
-        if (heroTitle) {
-          heroTitle.setAttribute('data-text', brandTitle);
-          heroTitle.textContent = brandTitle;
-        }
-
-        document.querySelectorAll('[data-i18n]').forEach(el => {
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
           if (key) el.textContent = t(key);
         });
 
-        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-          const key = el.getAttribute('data-i18n-alt');
-          if (key) el.setAttribute('alt', t(key));
-        });
-
-        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
           const key = el.getAttribute('data-i18n-aria');
           if (key) el.setAttribute('aria-label', t(key));
         });
 
-        const popover = document.getElementById('settingsPopover');
-        if (popover) popover.setAttribute('aria-label', t('settingsAria'));
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-alt');
+          if (key) el.setAttribute('alt', t(key));
+        });
 
-        const openChangelogBtn = document.getElementById('openChangelogBtn');
-        if (openChangelogBtn) {
-          const clLang = currentLang === 'tr' ? 'tr' : 'en';
-          openChangelogBtn.textContent = CHANGELOG_NOTES[clLang].menuLabel;
+        const brandBtn = document.getElementById('brandLogoBtn');
+        if (brandBtn) {
+          const titleText = t('brandTitle');
+          const baseTitle = titleText.endsWith('+') ? titleText.slice(0, -1) : titleText;
+          brandBtn.innerHTML = `<span data-text="${baseTitle}" class="glitch-title brand-glitch">${baseTitle}</span><span class="brand-glitch text-cyan-400">+</span>`;
+        }
+
+        const heroTitle = document.getElementById('heroTitle');
+        if (heroTitle) {
+          const titleText = t('brandTitle');
+          const baseTitle = titleText.endsWith('+') ? titleText.slice(0, -1) : titleText;
+          heroTitle.setAttribute('data-text', titleText);
+          heroTitle.innerHTML = `${baseTitle}<span class="text-cyan-400">+</span>`;
         }
 
         setCrtEnabled(crtEnabled);
         syncHomeFullscreenButton();
-        syncMuteButtonState();
+        renderLatestVideos();
         renderSeriesCards();
 
         if (activeSeriesId) {
-          if (activeSeason !== null || isMovieLikeSeries(activeSeriesId)) {
-            selectSeason(activeSeason || 1, false);
-          } else {
-            selectSeries(activeSeriesId, false);
-          }
+          if (activeSeason) selectSeason(activeSeason, false);
+          else selectSeries(activeSeriesId, false);
         }
 
         if (currentTvEpisode) {
-          const series = getSeriesById(currentTvEpisode.seriesId);
-          const sText = getSeriesText(series);
-          const epText = getEpisodeText(currentTvEpisode);
-          const titleEl = document.getElementById('tvPreviewTitle');
-          const metaEl = document.getElementById('tvPreviewMeta');
-          syncTvStatusBadge(currentTvEpisode);
-          if (titleEl) titleEl.textContent = epText.title;
-          if (metaEl) metaEl.textContent = sText.title;
+          updateTvSlice(false, currentTvEpisode);
         }
 
         if (currentIntroEpisode) {
@@ -3442,6 +3022,73 @@
 
         if (notify) showToast(t('langToast'));
       }
+
+      function createYtPlayer(ep) {
+        if (!ep || !ep.ytId) return;
+        destroyYtPlayer();
+        lastKnownYtTime = 0;
+        lastKnownYtDuration = 0;
+        lastKnownYtState = -1;
+
+        const host = document.getElementById('ytPlayerHost');
+        const stage = document.getElementById('watchStage');
+        if (!host) return;
+        host.innerHTML = '<div id="ytPlayerMount"></div>';
+        if (stage) stage.classList.add('is-yt-framed');
+
+        const mountFallbackEmbed = () => {
+          const origin = encodeURIComponent(window.location.origin && window.location.origin !== 'null' ? window.location.origin : 'https://www.youtube-nocookie.com');
+          host.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ep.ytId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${origin}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        };
+
+        if (window.YT && typeof window.YT.Player === 'function') {
+          try {
+            window.cvYtPlayer = new window.YT.Player('ytPlayerMount', {
+              videoId: ep.ytId,
+              playerVars: {
+                autoplay: 1,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                iv_load_policy: 3
+              },
+              events: {
+                onReady: (ev) => {
+                  try {
+                    const dur = Number(ev.target.getDuration());
+                    if (Number.isFinite(dur) && dur > 0) lastKnownYtDuration = dur;
+                    ev.target.setPlaybackRate(currentPlaybackRate);
+                    ev.target.playVideo();
+                  } catch (_) {}
+                },
+                onStateChange: (ev) => {
+                  lastKnownYtState = ev.data;
+                  const btn = document.getElementById('togglePlayBtn');
+                  if (btn) btn.textContent = ev.data === 1 ? t('pauseBtn') : t('playBtn');
+                  if (ev.data === 0) {
+                    const nextEp = getNextEpisode(currentWatchEpisode);
+                    if (nextEp && autoNextCancelledForEpId !== currentWatchEpisode.id) {
+                      advanceToNextEpisode(nextEp);
+                    }
+                  }
+                },
+                onError: () => {
+                  showToast(t('embedBlocked'));
+                }
+              }
+            });
+            return;
+          } catch (_) {
+            mountFallbackEmbed();
+            return;
+          }
+        }
+        mountFallbackEmbed();
+      }
+
+      window.onYouTubeIframeAPIReady = () => {
+        ytApiReady = true;
+      };
 
       function spawnRipple(el, event) {
         if (!el) return;
@@ -3543,16 +3190,13 @@
               return;
             }
             if (action === 'watch-intro-episode') {
-              if (currentIntroEpisode) openWatch(currentIntroEpisode);
+              if (currentIntroEpisode) launchWatchTransition(currentIntroEpisode, actionEl);
               return;
             }
             if (action === 'watch-episode') {
               const epId = actionEl.getAttribute('data-ep-id');
               const ep = EPISODES.find(e => e.id === epId);
-              if (ep) {
-                playXmbSound('select');
-                openWatch(ep);
-              }
+              if (ep) launchWatchTransition(ep, actionEl);
               return;
             }
             if (action === 'coming-soon-season') {
@@ -3803,10 +3447,14 @@
         syncHomeFullscreenButton();
         ensureYouTubeApiScript();
         startTvCanvasLoop();
-        updateTvSlice(false, EPISODES.find(item => item.id === 'wotfi-6') || EPISODES[EPISODES.length - 1]);
+        startIntroCanvasLoop();
+        updateTvSlice(false, EPISODES.find(item => item.id === 'pv2-11') || EPISODES[EPISODES.length - 1]);
         EPISODES.forEach(ep => prefetchEpisodeThumb(ep));
         startTvZapperLoop();
         bindWatchControls();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => document.body.classList.add('is-home-ready'));
+        });
         setTimeout(() => showChangelog(false), 350);
       });
     })();
